@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bgUc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1015"/>
+      <stop offset="52%" stop-color="#141812"/>
+      <stop offset="100%" stop-color="#0b141a"/>
+    </linearGradient>
+    <radialGradient id="glowUc" cx="55%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.26"/>
+      <stop offset="58%" stop-color="#10b981" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0b1015" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardUc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221d12"/>
+      <stop offset="55%" stop-color="#12161c"/>
+      <stop offset="100%" stop-color="#0e1b1e"/>
+    </linearGradient>
+    <linearGradient id="borderUc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#eab308" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="chipUc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <filter id="shUc" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#020617" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgUc)"/>
+  <rect width="640" height="360" fill="url(#glowUc)"/>
+
+  <!-- Tilted Mobile UC Card Mockup -->
+  <g transform="translate(320, 182) rotate(5) translate(-205, -124)" filter="url(#shUc)">
+    <rect width="410" height="248" rx="22" fill="url(#cardUc)" stroke="url(#borderUc)" stroke-width="2"/>
+    <polygon points="0,0 165,0 60,248 0,248" fill="#ffffff" fill-opacity="0.032"/>
+    <path d="M 315,0 L 410,0 L 410,92 Z" fill="#eab308" fill-opacity="0.14"/>
+
+    <!-- Gold Smart Chip -->
+    <g transform="translate(32, 34)">
+      <rect width="44" height="32" rx="6" fill="url(#chipUc)" opacity="0.92"/>
+      <line x1="0" y1="16" x2="44" y2="16" stroke="#713f12" stroke-width="1"/>
+      <line x1="15" y1="0" x2="15" y2="32" stroke="#713f12" stroke-width="1"/>
+      <line x1="29" y1="0" x2="29" y2="32" stroke="#713f12" stroke-width="1"/>
+    </g>
+
+    <!-- Original Hexagonal Energy Coin Emblem -->
+    <g transform="translate(68, 126)">
+      <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="#eab308" fill-opacity="0.2" stroke="#fde047" stroke-width="1.8"/>
+      <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#34d399" fill-opacity="0.22" stroke="#6ee7b7" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="5" fill="#fef08a"/>
+    </g>
+
+    <!-- Typography -->
+    <text x="116" y="132" fill="#f8fafc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">60 UC</text>
+    <text x="118" y="156" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">MOBİL OYUN PARASI · ANINDA KOD</text>
+
+    <!-- Corner Bilemezsinki ? Seal -->
+    <g transform="translate(362, 46)">
+      <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#0d9488" fill-opacity="0.22" stroke="#5eead4" stroke-width="1.3"/>
+      <text x="0" y="6" text-anchor="middle" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">?</text>
+    </g>
+
+    <!-- Bottom Strip & Barcode -->
+    <line x1="28" y1="186" x2="382" y2="186" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="32" y="218" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">UC60-XXXX-XXXX-BS2</text>
+    <g transform="translate(292, 198)" fill="#cbd5e1" opacity="0.72">
+      <rect x="0" width="2" height="28"/>
+      <rect x="5" width="3" height="28"/>
+      <rect x="11" width="1.5" height="28"/>
+      <rect x="16" width="4" height="28"/>
+      <rect x="23" width="2" height="28"/>
+      <rect x="28" width="4" height="28"/>
+      <rect x="35" width="1.5" height="28"/>
+      <rect x="40" width="3" height="28"/>
+      <rect x="46" width="2" height="28"/>
+      <rect x="52" width="4" height="28"/>
+      <rect x="59" width="1.5" height="28"/>
+      <rect x="65" width="3" height="28"/>
+      <rect x="72" width="4" height="28"/>
+    </g>
+  </g>
+</svg>

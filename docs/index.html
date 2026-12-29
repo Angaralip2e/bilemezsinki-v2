@@ -386,12 +386,75 @@
           </div>
           <div id="matchesList" class="p-4 space-y-2.5"></div>
         </div>
+
+        <!-- ÖNE ÇIKAN TURNUVA & ÖDÜL KATALOĞU VİTRİNİ -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white">Öne Çıkan Turnuva &amp; Ödül Kataloğu</h2>
+              <p class="text-xs text-slate-400">Ücretsiz tahminle CH ve Sanal KP biriktir, anında dijital ödül kodlarına çevir.</p>
+            </div>
+            <button type="button" onclick="openTab('oduller')" class="text-xs font-semibold text-cyan-300 hover:underline cursor-pointer whitespace-nowrap">
+              Tüm Kataloğu Gör →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+            <button type="button" onclick="openTab('turnuva')" class="group text-left rounded-2xl bg-[#0e1324] border border-slate-800 hover:border-amber-400/50 transition overflow-hidden cursor-pointer">
+              <div class="hero-dark-surface relative h-28 w-full overflow-hidden bg-[#0a0d12]">
+                <img src="./assets/tourn-hero-arena.jpg" alt="Haftalık Derbi Turnuvası" class="w-full h-full object-cover object-right group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-[#0e1324]/25 to-black/20"></div>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-amber-400/35 text-[10px] font-mono font-semibold text-amber-300">CANLI</span>
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-emerald-400/35 text-[10px] font-mono font-semibold text-emerald-400">5.000 CH + 1.500 KP</span>
+              </div>
+              <div class="p-3 space-y-0.5">
+                <div class="text-xs font-bold text-white truncate">Haftalık Derbi Turnuvası</div>
+                <div class="text-[11px] text-slate-400 truncate">Ücretsiz katıl · İlk 10 ödüllü</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="openTab('oduller')" class="group text-left rounded-2xl bg-[#0e1324] border border-slate-800 hover:border-teal-400/50 transition overflow-hidden cursor-pointer">
+              <div class="hero-dark-surface relative h-28 w-full overflow-hidden bg-[#0a0d12]">
+                <img src="./assets/shop-gaming-pin.svg" alt="Valorant 375 VP" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-transparent to-black/20"></div>
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-teal-500/40 text-[10px] font-mono font-bold text-cyan-300">100 CH</span>
+              </div>
+              <div class="p-3 space-y-0.5">
+                <div class="text-xs font-bold text-white truncate">Valorant 375 VP</div>
+                <div class="text-[11px] text-slate-400 truncate">Anında E-Pin teslim</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="openTab('oduller')" class="group text-left rounded-2xl bg-[#0e1324] border border-slate-800 hover:border-teal-400/50 transition overflow-hidden cursor-pointer">
+              <div class="hero-dark-surface relative h-28 w-full overflow-hidden bg-[#0a0d12]">
+                <img src="./assets/shop-steam-card.svg" alt="Steam $5 Cüzdan Kodu" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-transparent to-black/20"></div>
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-teal-500/40 text-[10px] font-mono font-bold text-cyan-300">180 CH</span>
+              </div>
+              <div class="p-3 space-y-0.5">
+                <div class="text-xs font-bold text-white truncate">Steam $5 Cüzdan Kodu</div>
+                <div class="text-[11px] text-slate-400 truncate">Anında dijital kod</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="openTab('oduller')" class="group text-left rounded-2xl bg-[#0e1324] border border-slate-800 hover:border-amber-400/50 transition overflow-hidden cursor-pointer">
+              <div class="hero-dark-surface relative h-28 w-full overflow-hidden bg-[#0a0d12]">
+                <img src="./assets/shop-mobile-uc.svg" alt="PUBG Mobile 60 UC" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-transparent to-black/20"></div>
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-amber-400/40 text-[10px] font-mono font-bold text-amber-300">90 CH</span>
+              </div>
+              <div class="p-3 space-y-0.5">
+                <div class="text-xs font-bold text-white truncate">PUBG Mobile 60 UC</div>
+                <div class="text-[11px] text-slate-400 truncate">Mobil oyun E-Pin kodu</div>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- SEKME 2: TURNUVAN & CANLI DERBİ ARENASI -->
       <div id="tab-turnuva" class="tab-panel hidden space-y-4">
         <!-- Turnuva Hero Banner -->
-        <div class="hero-dark-surface relative rounded-2xl border border-slate-800 overflow-hidden p-5 sm:p-6" style="background: linear-gradient(115deg, rgba(11,17,28,0.93) 44%, rgba(15,23,39,0.72) 100%), url('./assets/hero-tournament-banner.svg') right center / cover no-repeat;">
+        <div class="hero-dark-surface relative rounded-2xl border border-slate-800 overflow-hidden p-5 sm:p-6 min-h-[210px] flex flex-col justify-between" style="background: linear-gradient(95deg, rgba(10,13,18,0.94) 36%, rgba(10,13,18,0.46) 68%, rgba(10,13,18,0.14) 100%), url('./assets/tourn-hero-arena.jpg') right center / cover no-repeat;">
           <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
             <div class="max-w-xl space-y-2.5">
               <div class="flex flex-wrap items-center gap-2">
@@ -454,18 +517,23 @@
         <!-- 2 Sütunlu Üye Toplama & Sponsor Gelir Kartları -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Sol Kart: Viral Derbi Meydan Okuması -->
-          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-cyan-300">
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                Üye Toplama Motoru
+          <div class="group bg-[#12172b] border border-slate-800 hover:border-teal-500/40 transition rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="hero-dark-surface relative h-28 w-full overflow-hidden bg-[#080e16]">
+                <img src="./assets/tourn-invite-visual.svg" alt="Viral Derbi Meydan Okuması" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#12172b] via-[#12172b]/25 to-black/20"></div>
+                <span class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur border border-teal-400/35 text-[10px] font-mono font-semibold text-cyan-300">
+                  Üye Toplama · %25 Ortaklık
+                </span>
               </div>
-              <h3 class="text-sm font-bold text-white">Viral Derbi Meydan Okuması</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Arkadaşını derbi turnuvasına davet et: her aktif katılımda <strong class="text-emerald-400">+120 TP + 80 GP + 20 CH</strong> kazan, ayrıca arkadaşının görevlerinden <strong class="text-cyan-300">%25 gelir ortaklığı</strong> al.
-              </p>
+              <div class="p-4 pb-2 space-y-1.5">
+                <h3 class="text-sm font-bold text-white">Viral Derbi Meydan Okuması</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Arkadaşını derbi turnuvasına davet et: her aktif katılımda <strong class="text-emerald-400">+120 TP + 80 GP + 20 CH</strong> kazan, ayrıca arkadaşının görevlerinden <strong class="text-cyan-300">%25 gelir ortaklığı</strong> al.
+                </p>
+              </div>
             </div>
-            <div class="space-y-2 pt-1">
+            <div class="px-4 pb-4 space-y-2 pt-1">
               <div class="flex items-center justify-between text-[11px] font-mono px-3 py-1.5 rounded-lg bg-[#0e1324] border border-slate-800">
                 <span class="text-slate-400">Turnuva Davetin</span>
                 <span id="tournInviteCount" class="text-white font-semibold">0 davet</span>
@@ -482,21 +550,26 @@
           </div>
 
           <!-- Sağ Kart: Sponsorlu Derbi Sorusu ($0.05 CPVA) -->
-          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-amber-300">
-                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-                  Sponsorlu Derbi Sorusu
+          <div class="group bg-[#12172b] border border-slate-800 hover:border-amber-400/40 transition rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="hero-dark-surface relative h-28 w-full overflow-hidden bg-[#0b0e14]">
+                <img src="./assets/tourn-sponsor-visual.svg" alt="Sponsorlu Derbi Sorusu" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#12172b] via-[#12172b]/25 to-black/20"></div>
+                <span class="absolute top-2.5 left-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur border border-amber-400/35 text-[10px] font-mono font-semibold text-amber-300">
+                  Sponsorlu Soru
                 </span>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-semibold text-emerald-400">+$0.05 CPVA · %55 Kasa</span>
+                <span class="absolute top-2.5 right-3 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur border border-emerald-400/40 text-[10px] font-mono font-semibold text-emerald-400">
+                  +$0.05 CPVA · %55 Kasa
+                </span>
               </div>
-              <h3 id="tournSponsorPrompt" class="text-sm font-bold text-white">Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Marka sponsorlu soruyu tek tıkla yanıtla: sana <strong class="text-emerald-400">+100 TP + 25 CH + 35 GP</strong>, kasaya ise %55 net kâr yazılır.
-              </p>
+              <div class="p-4 pb-2 space-y-1.5">
+                <h3 id="tournSponsorPrompt" class="text-sm font-bold text-white">Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Marka sponsorlu soruyu tek tıkla yanıtla: sana <strong class="text-emerald-400">+100 TP + 25 CH + 35 GP</strong>, kasaya ise %55 net kâr yazılır.
+                </p>
+              </div>
             </div>
-            <div class="space-y-2 pt-1">
+            <div class="px-4 pb-4 space-y-2 pt-1">
               <div id="tournSponsorOptions" class="grid grid-cols-3 gap-1.5"></div>
               <div id="tournSponsorStatus" class="text-[11px] font-mono text-slate-400">Haftada 1 kez · Yanıtla ve anında ödülü al.</div>
             </div>
@@ -687,23 +760,34 @@
 
       <!-- SEKME 4: ÖDÜLLER -->
       <div id="tab-oduller" class="tab-panel hidden space-y-4">
-        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-bold text-white">Sanal KP → CH Çevrim &amp; +18 KYC</h2>
-            <p class="text-xs text-slate-400">KP şu an %100 sanaldır (1 KP = 1 CH). İleride Sırbistan onayıyla kripto/token çıkışı açılabilir.</p>
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Dijital Ödül Kataloğu, Sanal KP → CH &amp; +18 KYC</h2>
+              <p class="text-xs text-slate-400">KP şu an %100 sanaldır (1 KP = 1 CH). Oyun E-Pinleri, hediye kartları ve çekiliş biletleri tek vitrinde.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnConvert25" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">25 KP → 25 CH</button>
+              <button id="btnKycToggle" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">+18 KYC Doğrula</button>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="btnConvert25" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">25 KP → 25 CH</button>
-            <button id="btnKycToggle" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">+18 KYC Doğrula</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <div id="shopFilterBar" class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" data-sfilter="ALL" class="sfilter-btn px-3 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Tümü (6)</button>
+              <button type="button" data-sfilter="epin" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Oyun E-Pin</button>
+              <button type="button" data-sfilter="gift" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Hediye &amp; Yayın</button>
+              <button type="button" data-sfilter="special" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Çekiliş &amp; PRO</button>
+            </div>
+            <span id="shopVisibleCount" class="text-[11px] font-mono text-slate-400">6 ürün</span>
           </div>
         </div>
-        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
       </div>
 
       <!-- SEKME 5: PROFİLİM, KUPONLARIM & BAŞARIM ROZETLERİ -->
       <div id="tab-profil" class="tab-panel hidden space-y-4">
         <!-- Profil Kimlik Kartı -->
-        <div class="hero-dark-surface relative overflow-hidden rounded-2xl border border-slate-800 p-5 sm:p-6" style="background: linear-gradient(120deg, rgba(11,17,28,0.92), rgba(14,22,36,0.78)), url('./assets/hero-profile-banner.svg') center/cover no-repeat;">
+        <div class="hero-dark-surface relative overflow-hidden rounded-2xl border border-slate-800 p-5 sm:p-6" style="background: linear-gradient(95deg, rgba(11,17,28,0.93) 40%, rgba(11,17,28,0.24) 100%), url('./assets/hero-profile-banner.svg') center/cover no-repeat;">
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4 min-w-0">
               <div class="relative shrink-0">
@@ -1400,10 +1484,12 @@
         { name: 'CyberHash', members: 9, power: 11200, rewardKp: 1500 }
       ],
       shop: [
-        { id: 'vp', title: 'Valorant 375 VP', mode: 'ch', price: 100, tag: 'Anında Kod · %10 Toptan İskonto' },
-        { id: 'steam', title: 'Steam $5 Kodu', mode: 'ch', price: 180, tag: 'Anında Dijital Kod' },
-        { id: 'tkt', title: 'Haftalık Çekiliş Bileti', mode: 'ch', price: 25, tag: 'CH Yakımı ($0 Maliyet)' },
-        { id: 'kp_pack', title: 'Özel PRO Rozet & 500 CH', mode: 'kp', price: 100, tag: 'Sanal KP Mağaza Paketi' }
+        { id: 'vp', cat: 'epin', title: 'Valorant 375 VP', mode: 'ch', price: 100, tag: 'Anında Kod · %10 Toptan İskonto' },
+        { id: 'uc', cat: 'epin', title: 'PUBG Mobile 60 UC', mode: 'ch', price: 90, tag: 'Mobil Oyun E-Pin · Anında Kod' },
+        { id: 'steam', cat: 'gift', title: 'Steam $5 Kodu', mode: 'ch', price: 180, tag: 'Anında Dijital Kod' },
+        { id: 'media', cat: 'gift', title: 'Dijital Yayın & Müzik 1 Ay', mode: 'ch', price: 150, tag: 'Anında Hediye Kartı Kodu' },
+        { id: 'tkt', cat: 'special', title: 'Haftalık Çekiliş Bileti', mode: 'ch', price: 25, tag: 'CH Yakımı ($0 Maliyet)' },
+        { id: 'kp_pack', cat: 'special', title: 'Özel PRO Rozet & 500 CH', mode: 'kp', price: 100, tag: 'Sanal KP Mağaza Paketi' }
       ]
     };
 
@@ -1431,6 +1517,7 @@
     };
     state.quests = { video: false, wheel: false, crypto: false, coupon: false };
     state.dailyBonusClaimed = false;
+    state.shopFilter = 'ALL';
     state.couponFilter = 'ALL';
     state.cryptoRoundsPlayed = 1;
     state.serverProfile = null;
@@ -1945,31 +2032,52 @@
         </div>
       `).join('');
 
-      // Mağaza (Projeye Özel Tasarlanmış Dijital Kart & Rozet Görselleri)
+      // Mağaza (Projeye Özel Tasarlanmış 6 Ürünlü Filtrelenebilir Dijital Katalog)
       const SHOP_IMAGES = {
         vp: './assets/shop-gaming-pin.svg',
+        uc: './assets/shop-mobile-uc.svg',
         steam: './assets/shop-steam-card.svg',
+        media: './assets/shop-digital-gift.svg',
         tkt: './assets/shop-raffle-ticket.svg',
+        kp_pack: './assets/shop-pro-badge.svg',
         pro: './assets/shop-pro-badge.svg'
       };
+      const SHOP_CAT_LABELS = {
+        epin: 'Oyun E-Pin',
+        gift: 'Hediye & Yayın',
+        special: 'Çekiliş & PRO'
+      };
+      document.querySelectorAll('.sfilter-btn').forEach(btn => {
+        const active = btn.dataset.sfilter === state.shopFilter;
+        btn.className = active
+          ? 'sfilter-btn px-3 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition'
+          : 'sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition';
+      });
+      const filteredShop = state.shopFilter === 'ALL'
+        ? state.shop
+        : state.shop.filter(item => item.cat === state.shopFilter);
+      const visCountEl = document.getElementById('shopVisibleCount');
+      if (visCountEl) visCountEl.textContent = `${filteredShop.length} ürün`;
+
       document.getElementById('btnKycToggle').textContent = state.kycVerified ? '+18 KYC Doğrulandı ✓' : '+18 KYC Doğrula';
       const sg = document.getElementById('shopGrid');
       sg.innerHTML = '';
-      state.shop.forEach(item => {
+      filteredShop.forEach(item => {
         const imgSrc = SHOP_IMAGES[item.id] || './assets/shop-pro-badge.svg';
+        const catLabel = SHOP_CAT_LABELS[item.cat] || (item.mode === 'ch' ? 'Dijital Kod' : 'Sanal KP Paketi');
         const card = document.createElement('div');
-        card.className = 'group rounded-2xl bg-[#12172b] border border-slate-800 hover:border-slate-600 transition overflow-hidden flex flex-col justify-between';
+        card.className = 'group rounded-2xl bg-[#12172b] border border-slate-800 hover:border-teal-500/45 transition overflow-hidden flex flex-col justify-between';
         card.innerHTML = `
           <div>
-            <div class="relative h-40 w-full overflow-hidden bg-[#0a0d12]">
-              <img src="${imgSrc}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="hero-dark-surface relative h-40 w-full overflow-hidden bg-[#0a0d12]">
+              <img src="${imgSrc}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#11161f] via-transparent to-black/30"></div>
-              <span class="absolute top-3 left-3 text-[10px] px-2 py-0.5 rounded-md bg-black/65 backdrop-blur border border-white/10 text-slate-200 font-medium">${item.mode === 'ch' ? 'Dijital Kod / E-Pin' : 'Sanal KP Paketi'}</span>
-              <span class="absolute top-3 right-3 font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-black/70 backdrop-blur border border-teal-500/40 text-cyan-300">${item.price} ${item.mode.toUpperCase()}</span>
+              <span class="absolute top-3 left-3 text-[10px] px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-white/10 text-slate-200 font-medium">${catLabel}</span>
+              <span class="absolute top-3 right-3 font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-black/75 backdrop-blur border border-teal-500/40 text-cyan-300">${item.price} ${item.mode.toUpperCase()}</span>
             </div>
             <div class="p-4 pb-3 space-y-1">
-              <div class="text-sm font-bold text-white">${item.title}</div>
-              <div class="text-xs text-slate-400">${item.tag}</div>
+              <div class="text-sm font-bold text-white">${escapeHtml(item.title)}</div>
+              <div class="text-xs text-slate-400">${escapeHtml(item.tag)}</div>
             </div>
           </div>
           <div class="px-4 pb-4">
@@ -1980,7 +2088,7 @@
         `;
         card.querySelector('.rdm-btn').addEventListener('click', async () => {
           if (apiConnected && item.mode === 'ch') {
-            const rewardMap = { vp: 'vp_375', steam: 'steam_5', tkt: 'raffle_ticket' };
+            const rewardMap = { vp: 'vp_375', uc: 'uc_60', steam: 'steam_5', media: 'gift_media_1m', tkt: 'raffle_ticket' };
             const res = await apiPost('/api/shop/redeem', { userId: API_USER_ID, rewardId: rewardMap[item.id] || item.id, paymentMode: 'ch' });
             toast(res.ok ? `${item.title} (API) onaylandı ve teslim edildi!` : res.reason);
             await syncFromServer();
@@ -3744,28 +3852,36 @@
         joinBtn.className = 'px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer transition whitespace-nowrap';
       }
 
-      // Derbi kartları
+      // Derbi kartları (Özel Kapak Görselli Katalog Kartları)
+      const DERBY_IMAGES = {
+        derby_fb_gs: './assets/derby-superlig.svg',
+        derby_ucl: './assets/derby-ucl.svg',
+        derby_btc_close: './assets/derby-btc.svg'
+      };
       grid.innerHTML = t.derbies.map(d => {
         const picked = d.userPick;
         const ptsPreview = boost2x ? d.basePoints * 2 : d.basePoints;
         const topOpt = d.options.reduce((best, o) => (o.votePct > best.votePct ? o : best), d.options[0] || { key: '-', votePct: 0 });
+        const imgSrc = DERBY_IMAGES[d.id] || './assets/derby-superlig.svg';
         return `
-          <div class="p-3.5 rounded-xl bg-[#0e1324] border ${picked ? 'border-emerald-500/45' : 'border-slate-800 hover:border-slate-600'} transition flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
-                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700 truncate">${escapeHtml(d.league)}</span>
-                <span data-derby-timer="${escapeHtml(d.id)}" data-closes-at="${escapeHtml(d.closesAt)}" class="text-cyan-300 whitespace-nowrap shrink-0">${formatRemainingShort(d.closesAt)}</span>
+          <div class="group rounded-2xl bg-[#0e1324] border ${picked ? 'border-emerald-500/45' : 'border-slate-800 hover:border-teal-500/45'} transition overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="hero-dark-surface relative h-36 w-full overflow-hidden bg-[#070a10]">
+                <img src="${imgSrc}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-[#0e1324]/30 to-black/25"></div>
+                <span class="absolute top-2.5 left-2.5 max-w-[58%] truncate px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-amber-400/35 text-[10px] font-mono font-semibold text-amber-300">${escapeHtml(d.league)}</span>
+                <span data-derby-timer="${escapeHtml(d.id)}" data-closes-at="${escapeHtml(d.closesAt)}" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-slate-600/70 text-[10px] font-mono text-cyan-300 whitespace-nowrap">${formatRemainingShort(d.closesAt)}</span>
+                <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur border border-emerald-400/35 text-[10px] font-mono font-semibold text-emerald-400">${picked ? `Kilitlendi: +${picked.pointsEarned} TP` : `+${ptsPreview} TP${boost2x ? ' (2x)' : ''}`}</span>
+                <span class="absolute bottom-2 right-2.5 text-[10px] font-mono text-slate-200 bg-black/60 backdrop-blur px-1.5 py-0.5 rounded">${d.totalVotes} oy</span>
               </div>
-              <div class="text-[13px] font-bold text-white leading-snug">${escapeHtml(d.title)}</div>
-              <div class="flex items-center justify-between text-[11px] font-mono">
-                <span class="text-emerald-400 font-semibold">${picked ? `Kilitlendi: +${picked.pointsEarned} TP` : `+${ptsPreview} TP${boost2x ? ' (2x)' : ''}`}</span>
-                <span class="text-slate-400">${d.totalVotes} oy</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden" title="En çok seçilen: ${escapeHtml(topOpt.key)} (%${topOpt.votePct})">
-                <div class="h-full rounded-full ${picked ? 'bg-emerald-400' : 'bg-teal-500'}" style="width:${topOpt.votePct}%"></div>
+              <div class="p-3.5 pb-2.5 space-y-2">
+                <div class="text-[13px] font-bold text-white leading-snug">${escapeHtml(d.title)}</div>
+                <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden" title="En çok seçilen: ${escapeHtml(topOpt.key)} (%${topOpt.votePct})">
+                  <div class="h-full rounded-full ${picked ? 'bg-emerald-400' : 'bg-teal-500'}" style="width:${topOpt.votePct}%"></div>
+                </div>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
+            <div class="px-3.5 pb-3.5 grid grid-cols-2 gap-1.5">
               ${d.options.map(o => {
                 const isMine = picked && picked.pick === o.key;
                 const disabledAttr = picked ? 'disabled' : '';
@@ -3953,6 +4069,13 @@
       addXp(25);
       toast('Yeni derbi daveti kaydedildi: +120 TP, +80 GP, +20 CH ve %25 gelir ortaklığı!');
       render();
+    });
+
+    document.querySelectorAll('.sfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shopFilter = btn.dataset.sfilter || 'ALL';
+        render();
+      });
     });
 
     addRevenue('b2b_sponsor', 40.0);

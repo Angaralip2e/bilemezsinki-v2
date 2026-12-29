@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skySL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070a10"/>
+      <stop offset="48%" stop-color="#0e141f"/>
+      <stop offset="100%" stop-color="#0c1c17"/>
+    </linearGradient>
+    <linearGradient id="turfSL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a281d"/>
+      <stop offset="45%" stop-color="#0d3526"/>
+      <stop offset="100%" stop-color="#06140f"/>
+    </linearGradient>
+    <radialGradient id="amberFlood" cx="20%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#d97706" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealFlood" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#0f766e" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ballShade" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </radialGradient>
+    <radialGradient id="ballRim" cx="50%" cy="50%" r="50%">
+      <stop offset="65%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.35"/>
+    </radialGradient>
+    <filter id="blurGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Night Sky & Ambient Floods -->
+  <rect width="640" height="360" fill="url(#skySL)"/>
+  <rect width="640" height="360" fill="url(#amberFlood)"/>
+  <rect width="640" height="360" fill="url(#tealFlood)"/>
+
+  <!-- Stadium Crowd Bokeh Lights -->
+  <g opacity="0.55" filter="url(#blurGlow)">
+    <circle cx="70" cy="118" r="18" fill="#fbbf24"/>
+    <circle cx="155" cy="126" r="14" fill="#fde68a"/>
+    <circle cx="245" cy="112" r="20" fill="#10b981"/>
+    <circle cx="395" cy="114" r="19" fill="#2dd4bf"/>
+    <circle cx="490" cy="126" r="16" fill="#5eead4"/>
+    <circle cx="575" cy="116" r="20" fill="#fbbf24"/>
+  </g>
+  <g opacity="0.32">
+    <circle cx="52" cy="96" r="4" fill="#fde68a"/><circle cx="94" cy="106" r="3" fill="#fef08a"/>
+    <circle cx="136" cy="98" r="4.5" fill="#fbbf24"/><circle cx="192" cy="110" r="3" fill="#f8fafc"/>
+    <circle cx="448" cy="108" r="3.5" fill="#99f6e4"/><circle cx="508" cy="96" r="4" fill="#5eead4"/>
+    <circle cx="556" cy="104" r="3" fill="#f8fafc"/><circle cx="598" cy="94" r="4.5" fill="#2dd4bf"/>
+  </g>
+
+  <!-- Architectural Stadium Roof Curve -->
+  <path d="M 0,148 Q 320,88 640,148 L 640,178 L 0,178 Z" fill="#0d131d" opacity="0.92"/>
+  <path d="M 0,148 Q 320,88 640,148" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.7"/>
+  <path d="M 0,162 Q 320,104 640,162" fill="none" stroke="#fbbf24" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Volumetric Floodlight Beams -->
+  <polygon points="95,0 165,0 385,360 155,360" fill="url(#beamL)"/>
+  <polygon points="545,0 475,0 255,360 485,360" fill="url(#beamR)"/>
+
+  <!-- Perspective Night Pitch -->
+  <rect y="176" width="640" height="184" fill="url(#turfSL)"/>
+  <!-- Mowed Grass Stripes -->
+  <g opacity="0.24">
+    <polygon points="0,206 640,206 640,226 0,226" fill="#34d399"/>
+    <polygon points="0,254 640,254 640,282 0,282" fill="#34d399"/>
+    <polygon points="0,318 640,318 640,360 0,360" fill="#04100b"/>
+  </g>
+  <!-- Center Line & Perspective Circle -->
+  <line x1="0" y1="266" x2="640" y2="266" stroke="#ecfdf5" stroke-opacity="0.34" stroke-width="2"/>
+  <ellipse cx="320" cy="266" rx="185" ry="44" fill="none" stroke="#ecfdf5" stroke-opacity="0.32" stroke-width="2.2"/>
+  <ellipse cx="320" cy="266" rx="10" ry="3.5" fill="#ecfdf5" fill-opacity="0.45"/>
+
+  <!-- Subtle Glow Reflection under Ball -->
+  <ellipse cx="320" cy="272" rx="68" ry="15" fill="#020617" opacity="0.72"/>
+  <ellipse cx="320" cy="270" rx="52" ry="11" fill="#fbbf24" opacity="0.14"/>
+
+  <!-- 3D Shaded Classic Match Ball (Zero Logos / Text) -->
+  <g transform="translate(320, 224)">
+    <circle r="48" fill="url(#ballShade)"/>
+    <circle r="48" fill="url(#ballRim)"/>
+    <!-- Crisp Geometric Panel Seams -->
+    <polygon points="0,-16 15,-5 9,13 -9,13 -15,-5" fill="#1e293b"/>
+    <path d="M 0,-16 L 0,-48 M 15,-5 L 44,-18 M 9,13 L 31,37 M -9,13 L -31,37 M -15,-5 L -44,-18" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="0,-48 16,-44 0,-32 -16,-44" fill="#0f172a" opacity="0.9"/>
+    <polygon points="44,-18 47,-1 35,-6 32,-22" fill="#0f172a" opacity="0.88"/>
+    <polygon points="-44,-18 -47,-1 -35,-6 -32,-22" fill="#0f172a" opacity="0.88"/>
+    <polygon points="31,37 16,45 14,30 27,24" fill="#0f172a" opacity="0.85"/>
+    <polygon points="-31,37 -16,45 -14,30 -27,24" fill="#0f172a" opacity="0.85"/>
+    <!-- Highlight Specular -->
+    <ellipse cx="-16" cy="-22" rx="14" ry="8" transform="rotate(-24 -16 -22)" fill="#ffffff" opacity="0.48"/>
+  </g>
+
+  <!-- Corner Floodlight Towers -->
+  <circle cx="116" cy="44" r="6" fill="#fef3c7"/>
+  <circle cx="116" cy="44" r="18" fill="#fbbf24" opacity="0.25"/>
+  <circle cx="524" cy="44" r="6" fill="#ccfbf1"/>
+  <circle cx="524" cy="44" r="18" fill="#2dd4bf" opacity="0.25"/>
+
+  <!-- Subtle Floating Dust / Stadium Mist Particles -->
+  <g fill="#fde68a" opacity="0.5">
+    <circle cx="230" cy="194" r="1.6"/><circle cx="268" cy="168" r="1.2"/><circle cx="386" cy="182" r="1.5"/>
+    <circle cx="422" cy="212" r="1.2"/><circle cx="204" cy="236" r="1.1"/><circle cx="456" cy="176" r="1.3"/>
+  </g>
+
+  <!-- Bottom Edge Dark Vignette for UI Readability -->
+  <rect width="640" height="360" fill="none" stroke="#1e293b" stroke-opacity="0.35" stroke-width="2"/>
+</svg>

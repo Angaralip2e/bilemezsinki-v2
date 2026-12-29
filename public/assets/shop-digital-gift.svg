@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bgDg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1019"/>
+      <stop offset="52%" stop-color="#11162a"/>
+      <stop offset="100%" stop-color="#0b181b"/>
+    </linearGradient>
+    <radialGradient id="glowDg" cx="55%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#14b8a6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b1019" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardDg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191d36"/>
+      <stop offset="55%" stop-color="#111726"/>
+      <stop offset="100%" stop-color="#0e2024"/>
+    </linearGradient>
+    <linearGradient id="borderDg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.65"/>
+    </linearGradient>
+    <filter id="shDg" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#020617" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgDg)"/>
+  <rect width="640" height="360" fill="url(#glowDg)"/>
+
+  <!-- Tilted Digital Media Gift Card Mockup -->
+  <g transform="translate(320, 182) rotate(-4) translate(-205, -124)" filter="url(#shDg)">
+    <rect width="410" height="248" rx="22" fill="url(#cardDg)" stroke="url(#borderDg)" stroke-width="2"/>
+    <polygon points="0,0 165,0 60,248 0,248" fill="#ffffff" fill-opacity="0.032"/>
+    <path d="M 320,0 L 410,0 L 410,90 Z" fill="#6366f1" fill-opacity="0.18"/>
+
+    <!-- Minimal Equalizer Wave Motif -->
+    <g transform="translate(34, 34)" fill="#5eead4" opacity="0.88">
+      <rect x="0" y="14" width="5" height="14" rx="2.5"/>
+      <rect x="9" y="6" width="5" height="22" rx="2.5" fill="#a5b4fc"/>
+      <rect x="18" y="0" width="5" height="28" rx="2.5"/>
+      <rect x="27" y="9" width="5" height="19" rx="2.5" fill="#a5b4fc"/>
+      <rect x="36" y="4" width="5" height="24" rx="2.5"/>
+    </g>
+
+    <!-- Original Play Diamond Icon -->
+    <g transform="translate(68, 126)">
+      <circle cx="0" cy="0" r="26" fill="#6366f1" fill-opacity="0.22" stroke="#a5b4fc" stroke-width="1.6"/>
+      <polygon points="-7,-11 13,0 -7,11" fill="#5eead4"/>
+    </g>
+
+    <!-- Typography -->
+    <text x="116" y="130" fill="#f8fafc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">1 AY KOD</text>
+    <text x="118" y="156" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="600" letter-spacing="1.1">DİJİTAL YAYIN &amp; MÜZİK KARTI</text>
+
+    <!-- Corner Bilemezsinki ? Seal -->
+    <g transform="translate(362, 46)">
+      <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#0d9488" fill-opacity="0.22" stroke="#5eead4" stroke-width="1.3"/>
+      <text x="0" y="6" text-anchor="middle" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">?</text>
+    </g>
+
+    <!-- Bottom Strip & Barcode -->
+    <line x1="28" y1="186" x2="382" y2="186" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="32" y="218" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">PLAY-XXXX-XXXX-BS2</text>
+    <g transform="translate(292, 198)" fill="#cbd5e1" opacity="0.72">
+      <rect x="0" width="3" height="28"/>
+      <rect x="6" width="2" height="28"/>
+      <rect x="12" width="4" height="28"/>
+      <rect x="19" width="1.5" height="28"/>
+      <rect x="24" width="3" height="28"/>
+      <rect x="30" width="2" height="28"/>
+      <rect x="36" width="4.5" height="28"/>
+      <rect x="44" width="1.5" height="28"/>
+      <rect x="49" width="3" height="28"/>
+      <rect x="55" width="2" height="28"/>
+      <rect x="61" width="4" height="28"/>
+      <rect x="69" width="2" height="28"/>
+      <rect x="74" width="3" height="28"/>
+    </g>
+  </g>
+</svg>

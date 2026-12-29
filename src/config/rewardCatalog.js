@@ -52,6 +52,26 @@ export const BILEMEZSINKI_REWARD_CATALOG = [
     supplierCostUsd: 5.00,
     minGrossRevenueBackedUsd: 10.00,
     delivery: 'LISANSLI_PAYOUT'
+  },
+  {
+    id: 'uc_60',
+    category: 'epin',
+    title: 'PUBG Mobile 60 UC (Anında Kod)',
+    costCh: 90,
+    costUsdt: 0.99,
+    supplierCostUsd: 0.99,
+    minGrossRevenueBackedUsd: 2.00,
+    delivery: 'ANINDA_KOD'
+  },
+  {
+    id: 'gift_media_1m',
+    category: 'epin',
+    title: 'Dijital Yayın & Müzik 1 Ay Kodu',
+    costCh: 150,
+    costUsdt: 3.50,
+    supplierCostUsd: 3.50,
+    minGrossRevenueBackedUsd: 7.00,
+    delivery: 'ANINDA_KOD'
   }
 ];
 
