@@ -64,6 +64,11 @@ import {
   joinTournament,
   submitDerbyPick
 } from './services/tournamentService.js';
+import {
+  getBulletinFeed,
+  toggleMatchAlarm,
+  toggleMatchFavorite
+} from './services/bulletinService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -433,6 +438,28 @@ export function createAddonServer({
         const result = claimSponsoredTournamentBonus(store, json);
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/bulletin') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        const category = url.searchParams.get('category') || 'Tümü';
+        const q = url.searchParams.get('q') || '';
+        const sort = url.searchParams.get('sort') || 'popular';
+        return sendJson(res, 200, getBulletinFeed(store, { userId: uid, category, q, sort }));
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/bulletin/alarm') {
+        const { json } = await readJsonBody(req);
+        const result = toggleMatchAlarm(store, { userId: json.userId || 'u_demo', matchId: json.matchId });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/bulletin/favorite') {
+        const { json } = await readJsonBody(req);
+        const result = toggleMatchFavorite(store, { userId: json.userId || 'u_demo', matchId: json.matchId });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/comments') {

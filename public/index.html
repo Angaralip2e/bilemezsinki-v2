@@ -384,6 +384,25 @@
             </div>
             <span id="activeCatPill" class="text-xs px-2.5 py-1 rounded-full bg-black/60 backdrop-blur border border-slate-700 text-cyan-300 font-medium">Tümü</span>
           </div>
+          <!-- CANLI ARAMA, SIRALAMA & ALARM ARAÇ ÇUBUĞU -->
+          <div class="px-4 py-3 border-b border-slate-800 bg-[#0d121c]/70 flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[180px]">
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="matchSearchInput" type="text" placeholder="Takım, lig veya finans ara..." class="w-full pl-8 pr-8 py-1.5 rounded-xl bg-[#0e1324] border border-slate-700 focus:border-teal-400 focus:outline-none text-xs text-white placeholder:text-slate-500 transition" />
+              <button id="btnClearMatchSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-1 text-slate-400 hover:text-white text-xs cursor-pointer" title="Aramayı temizle">×</button>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <select id="matchSortSelect" class="px-2.5 py-1.5 rounded-xl bg-[#0e1324] border border-slate-700 focus:border-teal-400 focus:outline-none text-xs text-slate-200 cursor-pointer">
+                <option value="popular">En Popüler</option>
+                <option value="closing">Yakında Kapanan</option>
+                <option value="odds">En Yüksek Oran</option>
+              </select>
+              <button id="activeAlarmBadge" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/12 border border-amber-400/35 text-amber-300 text-xs font-mono font-semibold hover:bg-amber-500/20 cursor-pointer transition whitespace-nowrap" title="Kapanış alarmı kurulu etkinlikleri göster">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></svg>
+                <span id="activeAlarmCount">1 Alarm</span>
+              </button>
+            </div>
+          </div>
           <div id="matchesList" class="p-4 space-y-2.5"></div>
         </div>
 
@@ -1037,18 +1056,23 @@
   <div id="detailModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="glass-card border border-slate-700 rounded-2xl max-w-lg w-full p-5 space-y-3 max-h-[88vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
-        <div>
+        <div class="min-w-0">
           <div id="dmLeague" class="text-[11px] text-cyan-300 font-mono"></div>
-          <h3 id="dmTitle" class="text-base font-bold text-white"></h3>
+          <h3 id="dmTitle" class="text-base font-bold text-white leading-snug"></h3>
         </div>
-        <button id="dmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="dmAlarmBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:border-amber-400 cursor-pointer transition">Alarm</button>
+          <button id="dmClose" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
+        </div>
       </div>
 
-      <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-2">
-        <div class="flex justify-between text-xs">
-          <span class="text-slate-400">Son 24s Katılım Trendi</span>
-          <span id="dmParticipants" class="font-mono text-emerald-400 font-semibold">1,420 Katılımcı</span>
+      <div class="p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 space-y-2.5">
+        <div class="flex justify-between items-center text-xs gap-2">
+          <span class="text-slate-400">İstatistik &amp; Topluluk Analizi</span>
+          <span id="dmParticipants" class="font-mono text-emerald-400 font-semibold">0 Katılımcı</span>
         </div>
+        <div id="dmStatsLine" class="text-xs font-medium text-cyan-300 bg-teal-500/10 border border-teal-500/25 rounded-lg px-2.5 py-1.5"></div>
+        <div id="dmFormRow" class="flex flex-wrap items-center justify-between gap-2 text-[11px]"></div>
         <div class="chart-well rounded-xl px-2 py-1.5">
           <svg viewBox="0 0 260 66" class="w-full h-16 block">
             <defs>
@@ -1068,12 +1092,16 @@
             <circle cx="254" cy="10" r="1.3" fill="#ffffff" />
           </svg>
         </div>
-        <div class="flex justify-between text-[11px] text-slate-400">
-          <span id="dmSentLeft" class="text-emerald-400">%61 Ev Sahibi</span>
-          <span id="dmSentRight" class="text-slate-400">%39 Beraberlik / Deplasman</span>
+        <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+          <span id="dmSentLeft" class="text-emerald-400">%56 Ev Sahibi</span>
+          <span id="dmSentRight" class="text-slate-400">%44 Diğer</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-          <div class="h-full bg-teal-500 rounded-full" style="width:61%"></div>
+          <div id="dmSentimentBar" class="h-full bg-teal-500 rounded-full transition-all" style="width:56%"></div>
+        </div>
+        <div class="pt-1 space-y-1.5">
+          <div class="text-[11px] text-slate-400">Tek Tık Kupona Ekle</div>
+          <div id="dmQuickOdds" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
@@ -1412,7 +1440,11 @@
       user: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
       trophy: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
       megaphone: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
-      timer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>'
+      timer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>',
+      bell: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+      bellRing: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></svg>',
+      search: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+      sliders: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>'
     };
 
     const CATEGORIES = [
@@ -1434,6 +1466,9 @@
       raffleTickets: 1,
       activeDetailMatchId: null,
       favorites: new Set(['m1']),
+      alarms: new Set(['m1']),
+      matchSearch: '',
+      matchSort: 'popular',
       comments: {
         m1: [
           { author: 'GoaldirMaster', text: 'KG Var oranı çok dengeli, kuponuma ekledim.' },
@@ -1462,12 +1497,16 @@
         { symbol: 'TON', name: 'TON / USDT', price: 6.48, chg: '+5.2%', upPct: 71, pts: [23, 21, 22, 19, 18, 16, 17, 14, 13, 11, 9, 7] }
       ],
       matches: [
-        { id: 'm1', cat: 'Futbol', closingSoon: true, league: 'Trendyol Süper Lig · 42 dk kaldı', title: 'Galatasaray — Fenerbahçe', options: [{ k: 'MS 1', o: 2.05 }, { k: 'X', o: 3.60 }, { k: 'MS 2', o: 3.10 }, { k: 'KG Var', o: 1.55 }] },
-        { id: 'm2', cat: 'Futbol', closingSoon: false, league: 'UEFA Şampiyonlar Ligi · 22:00', title: 'Real Madrid — Bayern Münih', options: [{ k: 'MS 1', o: 2.10 }, { k: 'X', o: 3.40 }, { k: 'MS 2', o: 2.95 }] },
-        { id: 'm3', cat: 'Basketbol', closingSoon: true, league: 'EuroLeague · 28 dk kaldı', title: 'Fenerbahçe Beko — Real Madrid', options: [{ k: 'MS 1', o: 1.85 }, { k: 'MS 2', o: 1.95 }] },
-        { id: 'm4', cat: 'Voleybol', closingSoon: false, league: 'Sultanlar Ligi · 19:00', title: 'VakıfBank — Eczacıbaşı', options: [{ k: 'MS 1', o: 1.72 }, { k: 'MS 2', o: 2.10 }] },
-        { id: 'm5', cat: 'E-Spor', closingSoon: true, league: 'VCT Valorant · 19 dk kaldı', title: 'FUT Esports — Fnatic', options: [{ k: 'MS 1', o: 2.25 }, { k: 'MS 2', o: 1.62 }] },
-        { id: 'm6', cat: 'Döviz', closingSoon: false, league: 'Hızlı Finans · Gün Sonu', title: 'Euro 56 TRY Üstünde Kapanır mı?', options: [{ k: 'EVET', o: 2.30 }, { k: 'HAYIR', o: 1.65 }] }
+        { id: 'm1', cat: 'Futbol', closingSoon: true, closesInMin: 42, participants: 2480, league: 'Trendyol Süper Lig · 42 dk kaldı', title: 'Galatasaray — Fenerbahçe', homeForm: ['G','G','B','G','G'], awayForm: ['G','G','G','M','G'], sentLeft: 56, sentLeftLabel: 'Ev Sahibi', sentRightLabel: 'Diğer', statLine: 'Son 5 derbide ort. 2.8 gol · KG Var %72', options: [{ k: 'MS 1', o: 2.05 }, { k: 'X', o: 3.60 }, { k: 'MS 2', o: 3.10 }, { k: 'KG Var', o: 1.55 }] },
+        { id: 'm2', cat: 'Futbol', closingSoon: false, closesInMin: 185, participants: 1940, league: 'UEFA Şampiyonlar Ligi · 22:00', title: 'Real Madrid — Bayern Münih', homeForm: ['G','G','G','B','G'], awayForm: ['G','M','G','G','G'], sentLeft: 61, sentLeftLabel: 'Ev Sahibi', sentRightLabel: 'Diğer', statLine: 'Son 6 karşılaşmada %83 2.5 Üst', options: [{ k: 'MS 1', o: 2.10 }, { k: 'X', o: 3.40 }, { k: 'MS 2', o: 2.95 }, { k: '2.5 Üst', o: 1.68 }] },
+        { id: 'm7', cat: 'Futbol', closingSoon: false, closesInMin: 130, participants: 1320, league: 'Trendyol Süper Lig · 20:00', title: 'Beşiktaş — Trabzonspor', homeForm: ['G','B','G','M','G'], awayForm: ['B','G','G','B','M'], sentLeft: 53, sentLeftLabel: 'Ev Sahibi', sentRightLabel: 'Diğer', statLine: 'İç sahada son 4 maçta 2.2 gol ort.', options: [{ k: 'MS 1', o: 1.92 }, { k: 'X', o: 3.45 }, { k: 'MS 2', o: 3.55 }, { k: 'KG Var', o: 1.62 }] },
+        { id: 'm3', cat: 'Basketbol', closingSoon: true, closesInMin: 28, participants: 1180, league: 'EuroLeague · 28 dk kaldı', title: 'Fenerbahçe Beko — Real Madrid', homeForm: ['G','G','G','M','G'], awayForm: ['G','M','G','G','G'], sentLeft: 58, sentLeftLabel: 'Ev Sahibi', sentRightLabel: 'Deplasman', statLine: 'Ev sahibi maç başı 84.6 sayı ort.', options: [{ k: 'MS 1', o: 1.85 }, { k: 'MS 2', o: 1.95 }, { k: '162.5 Üst', o: 1.78 }] },
+        { id: 'm8', cat: 'Basketbol', closingSoon: false, closesInMin: 165, participants: 940, league: 'EuroLeague · 21:30', title: 'Anadolu Efes — Panathinaikos', homeForm: ['G','M','G','G','G'], awayForm: ['G','G','M','G','G'], sentLeft: 49, sentLeftLabel: 'Ev Sahibi', sentRightLabel: 'Deplasman', statLine: 'Son 4 randevuda ortalama 166 sayı', options: [{ k: 'MS 1', o: 2.02 }, { k: 'MS 2', o: 1.82 }, { k: '165.5 Üst', o: 1.84 }] },
+        { id: 'm4', cat: 'Voleybol', closingSoon: false, closesInMin: 110, participants: 890, league: 'Sultanlar Ligi · 19:00', title: 'VakıfBank — Eczacıbaşı', homeForm: ['G','G','G','G','M'], awayForm: ['G','G','M','G','G'], sentLeft: 63, sentLeftLabel: 'Ev Sahibi', sentRightLabel: 'Deplasman', statLine: 'Son 5 derbinin 4’ü 4+ sette bitti', options: [{ k: 'MS 1', o: 1.72 }, { k: 'MS 2', o: 2.10 }, { k: '3.5 Set Üst', o: 1.65 }] },
+        { id: 'm5', cat: 'E-Spor', closingSoon: true, closesInMin: 19, participants: 1410, league: 'VCT Valorant · 19 dk kaldı', title: 'FUT Esports — Fnatic', homeForm: ['G','G','M','G','G'], awayForm: ['G','M','G','G','G'], sentLeft: 44, sentLeftLabel: 'FUT', sentRightLabel: 'Fnatic', statLine: 'Ascent haritasında FUT %70 galibiyet', options: [{ k: 'MS 1', o: 2.25 }, { k: 'MS 2', o: 1.62 }, { k: '2.5 Harita Üst', o: 1.88 }] },
+        { id: 'm9', cat: 'E-Spor', closingSoon: false, closesInMin: 145, participants: 1270, league: 'CS2 Major · 21:00', title: 'Natus Vincere — Team Vitality', homeForm: ['G','G','G','M','G'], awayForm: ['G','G','M','G','G'], sentLeft: 51, sentLeftLabel: 'NAVI', sentRightLabel: 'Vitality', statLine: 'Son 3 BO3 serisi karar haritasına gitti', options: [{ k: 'MS 1', o: 1.98 }, { k: 'MS 2', o: 1.84 }, { k: '2.5 Harita Üst', o: 1.90 }] },
+        { id: 'm6', cat: 'Döviz', closingSoon: false, closesInMin: 240, participants: 1650, league: 'Hızlı Finans · Gün Sonu', title: 'Euro 56 TRY Üstünde Kapanır mı?', homeForm: ['▲','▲','▼','▲','▲'], awayForm: [], sentLeft: 42, sentLeftLabel: 'EVET', sentRightLabel: 'HAYIR', statLine: 'Hedef aşım kuralı: yalnızca > 56.00 geçerli', options: [{ k: 'EVET', o: 2.30 }, { k: 'HAYIR', o: 1.65 }] },
+        { id: 'm10', cat: 'Döviz', closingSoon: true, closesInMin: 48, participants: 1820, league: 'Altın & Emtia · 48 dk kaldı', title: 'Ons Altın $2.750 Üstünü Görür mü?', homeForm: ['▲','▲','▲','▼','▲'], awayForm: [], sentLeft: 67, sentLeftLabel: 'EVET', sentRightLabel: 'HAYIR', statLine: 'Haftalık trend: +%1.9 · Yüksek talep', options: [{ k: 'EVET', o: 1.74 }, { k: 'HAYIR', o: 2.08 }] }
       ],
       tasks: [
         { id: 't1', title: 'Mobil Oyun: 5. Seviyeye Ulaş (Offerwall)', gross: 3.00, gp: 150, done: false },
@@ -1747,6 +1786,202 @@
       `;
     }
 
+    function renderFormBadges(arr, compact = false) {
+      if (!Array.isArray(arr) || !arr.length) return '';
+      const sz = compact ? 'w-4 h-4 text-[9px]' : 'w-5 h-5 text-[10px]';
+      return `<span class="inline-flex items-center gap-0.5">${arr.map(code => {
+        const cls = (code === 'G' || code === '▲')
+          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/35'
+          : (code === 'B')
+            ? 'bg-amber-500/20 text-amber-300 border-amber-400/35'
+            : 'bg-rose-500/20 text-rose-400 border-rose-500/35';
+        return `<span class="${sz} rounded border inline-flex items-center justify-center font-mono font-bold ${cls}">${escapeHtml(code)}</span>`;
+      }).join('')}</span>`;
+    }
+
+    function getCatMeta(catName) {
+      const found = CATEGORIES.find(c => c.id === catName);
+      return found || { icon: UI_ICONS.grid, tone: 'text-slate-400' };
+    }
+
+    function getCategoryCount(catId) {
+      if (catId === 'Tümü') return state.matches.length;
+      if (catId === 'Son1Saat') return state.matches.filter(m => m.closingSoon).length;
+      if (catId === 'Radarim') return state.matches.filter(m => state.favorites.has(m.id)).length;
+      if (catId === 'Kripto') return state.cryptos.length;
+      return state.matches.filter(m => m.cat === catId).length;
+    }
+
+    async function toggleFavoriteAction(match) {
+      if (apiConnected) {
+        const res = await apiPost('/api/bulletin/favorite', { userId: API_USER_ID, matchId: match.id }).catch(() => null);
+        if (res && res.ok) {
+          state.favorites = new Set(res.favoriteIds || []);
+          state.alarms = new Set(res.alarmIds || []);
+          toast(res.isFavorite ? `${match.title} Benim Radarım listene eklendi.` : `${match.title} radarından çıkarıldı.`);
+          render();
+          return;
+        }
+      }
+      if (state.favorites.has(match.id)) {
+        state.favorites.delete(match.id);
+        toast(`${match.title} radarından çıkarıldı.`);
+      } else {
+        state.favorites.add(match.id);
+        toast(`${match.title} Benim Radarım listene eklendi.`);
+      }
+      render();
+    }
+
+    async function toggleAlarmAction(match) {
+      if (apiConnected) {
+        const res = await apiPost('/api/bulletin/alarm', { userId: API_USER_ID, matchId: match.id }).catch(() => null);
+        if (res && res.ok) {
+          state.alarms = new Set(res.alarmIds || []);
+          state.favorites = new Set(res.favoriteIds || []);
+          toast(res.hasAlarm ? `Kapanış alarmı açıldı: ${match.title} (Benim Radarım listesine eklendi)` : `Kapanış alarmı kapatıldı: ${match.title}`);
+          render();
+          if (state.activeDetailMatchId === match.id) syncDetailAlarmBtn(match.id);
+          return;
+        }
+      }
+      if (state.alarms.has(match.id)) {
+        state.alarms.delete(match.id);
+        toast(`Kapanış alarmı kapatıldı: ${match.title}`);
+      } else {
+        state.alarms.add(match.id);
+        state.favorites.add(match.id);
+        toast(`Kapanış alarmı açıldı: ${match.title} (Benim Radarım listesine eklendi)`);
+      }
+      render();
+      if (state.activeDetailMatchId === match.id) syncDetailAlarmBtn(match.id);
+    }
+
+    function renderMatchesList() {
+      const ml = document.getElementById('matchesList');
+      if (!ml) return;
+
+      const alarmCountEl = document.getElementById('activeAlarmCount');
+      if (alarmCountEl) {
+        alarmCountEl.textContent = `${state.alarms.size} Alarm`;
+      }
+      const clearBtn = document.getElementById('btnClearMatchSearch');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !state.matchSearch);
+      }
+
+      let filteredMatches = [...state.matches];
+      if (state.activeCategory === 'Son1Saat') {
+        filteredMatches = filteredMatches.filter(m => m.closingSoon);
+      } else if (state.activeCategory === 'Radarim') {
+        filteredMatches = filteredMatches.filter(m => state.favorites.has(m.id));
+      } else if (state.activeCategory !== 'Tümü' && state.activeCategory !== 'Kripto') {
+        filteredMatches = filteredMatches.filter(m => m.cat === state.activeCategory);
+      }
+
+      const q = String(state.matchSearch || '').trim().toLocaleLowerCase('tr-TR');
+      if (q) {
+        filteredMatches = filteredMatches.filter(m => {
+          const hay = `${m.title} ${m.league} ${m.cat} ${m.statLine || ''}`.toLocaleLowerCase('tr-TR');
+          return hay.includes(q);
+        });
+      }
+
+      if (state.matchSort === 'closing') {
+        filteredMatches.sort((a, b) => (a.closesInMin || 999) - (b.closesInMin || 999));
+      } else if (state.matchSort === 'odds') {
+        const maxO = x => (x.options || []).reduce((mx, o) => Math.max(mx, Number(o.o) || 0), 0);
+        filteredMatches.sort((a, b) => maxO(b) - maxO(a));
+      } else {
+        filteredMatches.sort((a, b) => (b.participants || 0) - (a.participants || 0));
+      }
+
+      document.getElementById('activeCatPill').textContent = `${state.activeCategory} · ${filteredMatches.length}`;
+      ml.innerHTML = '';
+
+      if (!filteredMatches.length) {
+        ml.innerHTML = '<div class="p-4 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-xs text-slate-400 text-center">Aramana veya seçtiğin filtreye uygun etkinlik bulunamadı. Arama kutusunu temizleyip tekrar deneyebilirsin.</div>';
+        return;
+      }
+
+      filteredMatches.forEach(m => {
+        const isFav = state.favorites.has(m.id);
+        const hasAlarm = state.alarms.has(m.id);
+        const catMeta = getCatMeta(m.cat);
+        const sentLeft = Number(m.sentLeft ?? 55);
+        const sentRight = 100 - sentLeft;
+        const leftLbl = m.sentLeftLabel || 'Ev';
+        const rightLbl = m.sentRightLabel || 'Diğer';
+        const participantsText = `${Number(m.participants || 1000).toLocaleString('tr-TR')} kişi`;
+
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition space-y-2.5';
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex flex-wrap items-center gap-2 min-w-0 text-slate-400">
+              <span class="${catMeta.tone}">${catMeta.icon}</span>
+              <span class="truncate">${escapeHtml(m.league)}</span>
+              ${m.closingSoon ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-semibold whitespace-nowrap">Son 1 Saat</span>' : ''}
+              <span class="font-mono text-[10px] text-slate-400 whitespace-nowrap">${participantsText}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="fav-btn px-2 py-1 rounded-lg border text-[11px] leading-none cursor-pointer transition ${isFav ? 'bg-amber-500/15 border-amber-400/40 text-amber-300' : 'bg-[#12172b] border-slate-800 text-slate-500 hover:text-amber-300'}" title="Radarıma Ekle / Çıkar">★</button>
+              <button type="button" class="alm-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[10px] font-semibold cursor-pointer transition ${hasAlarm ? 'bg-amber-500/15 border-amber-400/40 text-amber-300' : 'bg-[#12172b] border-slate-800 text-slate-400 hover:text-amber-300'}" title="Kapanış Alarmı Kur / Kaldır">
+                ${hasAlarm ? UI_ICONS.bellRing : UI_ICONS.bell}
+                <span class="hidden sm:inline">${hasAlarm ? 'Alarm Açık' : 'Alarm'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[13px] font-semibold text-white">${escapeHtml(m.title)}</span>
+                <button type="button" class="det-btn text-[11px] text-cyan-400 hover:underline cursor-pointer whitespace-nowrap">Detay &amp; İstatistik</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                ${renderFormBadges(m.homeForm, true)}
+                ${m.awayForm && m.awayForm.length ? `<span class="text-slate-600">vs</span>${renderFormBadges(m.awayForm, true)}` : ''}
+                ${m.statLine ? `<span class="text-slate-400">· ${escapeHtml(m.statLine)}</span>` : ''}
+              </div>
+              <div class="max-w-sm space-y-1 pt-0.5">
+                <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                  <span class="text-emerald-400">%${sentLeft} ${escapeHtml(leftLbl)}</span>
+                  <span>%${sentRight} ${escapeHtml(rightLbl)}</span>
+                </div>
+                <div class="w-full h-1 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-teal-500 rounded-full" style="width:${sentLeft}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              ${m.options.map(op => {
+                const picked = state.slip.some(s => s.matchId === m.id && s.k === op.k);
+                return `<button type="button" data-k="${escapeHtml(op.k)}" data-o="${op.o}" class="pick-btn px-3 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition ${
+                  picked ? 'bg-teal-600 text-white border-teal-500 font-semibold' : 'bg-[#12172b] border-slate-700 text-slate-200 hover:border-slate-500'
+                }">${escapeHtml(op.k)} <span class="${picked ? 'text-teal-100' : 'text-slate-400'}">${Number(op.o).toFixed(2)}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        row.querySelector('.fav-btn').addEventListener('click', () => toggleFavoriteAction(m));
+        row.querySelector('.alm-btn').addEventListener('click', () => toggleAlarmAction(m));
+        row.querySelector('.det-btn').addEventListener('click', () => openMatchDetail(m));
+        row.querySelectorAll('.pick-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const existsSame = state.slip.some(s => s.matchId === m.id && s.k === b.dataset.k);
+            state.slip = state.slip.filter(s => s.matchId !== m.id);
+            if (!existsSame) {
+              state.slip.push({ matchId: m.id, title: m.title, k: b.dataset.k, o: Number(b.dataset.o) });
+            }
+            render();
+          });
+        });
+        ml.appendChild(row);
+      });
+    }
+
     function render() {
       const ranked = getRanked();
       const myRow = ranked.find(u => u.isMe);
@@ -1762,17 +1997,24 @@
       document.getElementById('streakLabel').textContent = `${u.streak} / 7`;
       document.getElementById('activeCatPill').textContent = state.activeCategory;
 
-      // Sol Kategoriler (Vektör İkonlu)
+      // Sol Kategoriler (Vektör İkonlu + Canlı Sayaç Rozeti)
       const cm = document.getElementById('categoryMenu');
       cm.innerHTML = '';
       CATEGORIES.forEach(cat => {
         const act = state.activeCategory === cat.id;
+        const cnt = getCategoryCount(cat.id);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
+        btn.className = `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
           act ? 'bg-teal-500/15 border border-teal-500/30 text-cyan-200 font-semibold' : 'text-slate-300 hover:bg-slate-800/60 border border-transparent'
         }`;
-        btn.innerHTML = `<span class="${act ? 'text-cyan-300' : cat.tone}">${cat.icon}</span><span class="truncate">${cat.label}</span>`;
+        btn.innerHTML = `
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span class="${act ? 'text-cyan-300' : cat.tone}">${cat.icon}</span>
+            <span class="truncate">${cat.label}</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] shrink-0 ${act ? 'bg-teal-500/20 text-cyan-200' : 'bg-[#0e1324] text-slate-400'}">${cnt}</span>
+        `;
         btn.addEventListener('click', () => {
           state.activeCategory = cat.id;
           openTab('tahmin');
@@ -1849,64 +2091,8 @@
         cg.appendChild(div);
       });
 
-      // Kategoriye göre filtrelenmiş Maçlar (Son 1 Saat & Benim Radarım dahil)
-      let filteredMatches = state.matches;
-      if (state.activeCategory === 'Son1Saat') {
-        filteredMatches = state.matches.filter(m => m.closingSoon);
-      } else if (state.activeCategory === 'Radarim') {
-        filteredMatches = state.matches.filter(m => state.favorites.has(m.id));
-      } else if (state.activeCategory !== 'Tümü' && state.activeCategory !== 'Kripto') {
-        filteredMatches = state.matches.filter(m => m.cat === state.activeCategory);
-      }
-
-      const ml = document.getElementById('matchesList');
-      ml.innerHTML = '';
-      if (!filteredMatches.length) {
-        ml.innerHTML = '<div class="p-4 rounded-xl bg-[#0e1324] border border-slate-800 text-xs text-slate-400">Bu filtrede henüz maç yok. Maçların yanındaki ★ yıldızına basarak Benim Radarım listene ekleyebilirsin.</div>';
-      }
-      filteredMatches.forEach(m => {
-        const isFav = state.favorites.has(m.id);
-        const row = document.createElement('div');
-        row.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap items-center justify-between gap-3';
-        row.innerHTML = `
-          <div class="flex items-start gap-2.5">
-            <button type="button" class="fav-btn text-sm leading-none mt-0.5 cursor-pointer transition ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}" title="Radarıma Ekle">★</button>
-            <div>
-              <div class="text-[11px] text-slate-400 flex items-center gap-2">
-                <span>${m.league}</span>
-                ${m.closingSoon ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-semibold">Son 1 Saat</span>' : ''}
-              </div>
-              <div class="flex items-center gap-2.5 mt-0.5">
-                <span class="text-[13px] font-semibold text-white">${m.title}</span>
-                <button type="button" class="det-btn text-[11px] text-cyan-400 hover:underline cursor-pointer">Detay</button>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${m.options.map(op => {
-              const picked = state.slip.some(s => s.matchId === m.id && s.k === op.k);
-              return `<button type="button" data-k="${op.k}" data-o="${op.o}" class="pick-btn px-3 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition ${
-                picked ? 'bg-teal-600 text-white border-teal-500 font-semibold' : 'bg-[#12172b] border-slate-700 text-slate-200 hover:border-slate-500'
-              }">${op.k} <span class="${picked ? 'text-teal-100' : 'text-slate-400'}">${op.o.toFixed(2)}</span></button>`;
-            }).join('')}
-          </div>
-        `;
-        row.querySelector('.fav-btn').addEventListener('click', () => {
-          if (state.favorites.has(m.id)) state.favorites.delete(m.id);
-          else state.favorites.add(m.id);
-          toast(state.favorites.has(m.id) ? `★ ${m.title} Benim Radarım listene eklendi.` : `${m.title} radarından çıkarıldı.`);
-          render();
-        });
-        row.querySelector('.det-btn').addEventListener('click', () => openMatchDetail(m));
-        row.querySelectorAll('.pick-btn').forEach(b => {
-          b.addEventListener('click', () => {
-            state.slip = state.slip.filter(s => s.matchId !== m.id);
-            state.slip.push({ matchId: m.id, title: m.title, k: b.dataset.k, o: Number(b.dataset.o) });
-            render();
-          });
-        });
-        ml.appendChild(row);
-      });
+      // Kategoriye göre filtrelenmiş, aramalı, sıralı ve istatistikli Maçlar
+      renderMatchesList();
 
       // Kuponum (Tek Tıkla Seçim Kaldırma + Ferah Boş Durum)
       document.getElementById('slipCount').textContent = `${state.slip.length} seçim`;
@@ -2227,11 +2413,12 @@
 
     async function syncFromServer() {
       try {
-        const [st, mkt, profRes, tournRes] = await Promise.all([
+        const [st, mkt, profRes, tournRes, bullRes] = await Promise.all([
           apiGet(`/api/state?userId=${API_USER_ID}`),
           apiGet('/api/market/prices').catch(() => null),
           apiGet(`/api/user/profile?userId=${API_USER_ID}`).catch(() => null),
-          apiGet(`/api/tournaments/active?userId=${API_USER_ID}`).catch(() => null)
+          apiGet(`/api/tournaments/active?userId=${API_USER_ID}`).catch(() => null),
+          apiGet(`/api/bulletin?userId=${API_USER_ID}`).catch(() => null)
         ]);
         if (profRes && profRes.ok && profRes.profile) {
           state.serverProfile = profRes.profile;
@@ -2241,6 +2428,11 @@
         }
         if (tournRes && tournRes.ok && tournRes.tournament) {
           state.serverTournament = tournRes.tournament;
+        }
+        if (bullRes && bullRes.ok && Array.isArray(bullRes.matches)) {
+          state.matches = bullRes.matches;
+          state.favorites = new Set(bullRes.favoriteIds || []);
+          state.alarms = new Set(bullRes.alarmIds || []);
         }
         apiConnected = true;
         const badge = document.getElementById('apiStatusBadge');
@@ -2546,13 +2738,93 @@
         : '<div class="text-slate-400">İlk yorumu sen yaz!</div>';
     }
 
+    function syncDetailAlarmBtn(matchId) {
+      const btn = document.getElementById('dmAlarmBtn');
+      if (!btn) return;
+      const on = state.alarms.has(matchId);
+      btn.innerHTML = `${on ? UI_ICONS.bellRing : UI_ICONS.bell}<span>${on ? 'Alarm Açık' : 'Alarm Kur'}</span>`;
+      btn.className = on
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/45 text-xs font-semibold text-amber-300 cursor-pointer transition'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:border-amber-400 cursor-pointer transition';
+    }
+
     function openMatchDetail(m) {
       state.activeDetailMatchId = m.id;
       document.getElementById('dmLeague').textContent = m.league;
       document.getElementById('dmTitle').textContent = m.title;
+      document.getElementById('dmParticipants').textContent = `${Number(m.participants || 1000).toLocaleString('tr-TR')} Katılımcı`;
+      document.getElementById('dmStatsLine').textContent = m.statLine || 'Canlı topluluk verileri aktif';
+
+      const formRow = document.getElementById('dmFormRow');
+      if (formRow) {
+        const homeHtml = m.homeForm && m.homeForm.length
+          ? `<div class="flex items-center gap-1.5"><span class="text-slate-400">${m.awayForm && m.awayForm.length ? 'Ev Formu:' : 'Son 5 Hareket:'}</span>${renderFormBadges(m.homeForm, false)}</div>`
+          : '';
+        const awayHtml = m.awayForm && m.awayForm.length
+          ? `<div class="flex items-center gap-1.5"><span class="text-slate-400">Deplasman:</span>${renderFormBadges(m.awayForm, false)}</div>`
+          : '';
+        formRow.innerHTML = homeHtml + awayHtml;
+      }
+
+      const leftPct = Number(m.sentLeft ?? 55);
+      const rightPct = 100 - leftPct;
+      document.getElementById('dmSentLeft').textContent = `%${leftPct} ${m.sentLeftLabel || 'Ev Sahibi'}`;
+      document.getElementById('dmSentRight').textContent = `%${rightPct} ${m.sentRightLabel || 'Diğer'}`;
+      document.getElementById('dmSentimentBar').style.width = `${leftPct}%`;
+
+      syncDetailAlarmBtn(m.id);
+
+      const quickOddsEl = document.getElementById('dmQuickOdds');
+      if (quickOddsEl) {
+        quickOddsEl.innerHTML = (m.options || []).map(op => {
+          const picked = state.slip.some(s => s.matchId === m.id && s.k === op.k);
+          return `<button type="button" data-k="${escapeHtml(op.k)}" data-o="${op.o}" class="dm-odd-btn px-3 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition ${
+            picked ? 'bg-teal-600 text-white border-teal-500 font-semibold' : 'bg-[#12172b] border-slate-700 text-slate-200 hover:border-teal-400'
+          }">${escapeHtml(op.k)} <span class="${picked ? 'text-teal-100' : 'text-slate-400'}">${Number(op.o).toFixed(2)}</span></button>`;
+        }).join('');
+        quickOddsEl.querySelectorAll('.dm-odd-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const existsSame = state.slip.some(s => s.matchId === m.id && s.k === b.dataset.k);
+            state.slip = state.slip.filter(s => s.matchId !== m.id);
+            if (!existsSame) {
+              state.slip.push({ matchId: m.id, title: m.title, k: b.dataset.k, o: Number(b.dataset.o) });
+              toast(`${m.title} · ${b.dataset.k} kuponuna eklendi!`);
+            }
+            render();
+            openMatchDetail(m);
+          });
+        });
+      }
+
       renderDetailComments(m.id);
       document.getElementById('detailModal').classList.remove('hidden');
     }
+
+    document.getElementById('dmAlarmBtn').addEventListener('click', () => {
+      const m = state.matches.find(x => x.id === state.activeDetailMatchId);
+      if (m) toggleAlarmAction(m);
+    });
+
+    document.getElementById('matchSearchInput').addEventListener('input', (e) => {
+      state.matchSearch = e.target.value || '';
+      renderMatchesList();
+    });
+    document.getElementById('btnClearMatchSearch').addEventListener('click', () => {
+      state.matchSearch = '';
+      const inp = document.getElementById('matchSearchInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+      renderMatchesList();
+    });
+    document.getElementById('matchSortSelect').addEventListener('change', (e) => {
+      state.matchSort = e.target.value || 'popular';
+      renderMatchesList();
+    });
+    document.getElementById('activeAlarmBadge').addEventListener('click', () => {
+      state.activeCategory = 'Radarim';
+      openTab('tahmin');
+      render();
+      toast(`Benim Radarım açıldı — ${state.alarms.size} etkinlikte kapanış alarmı aktif.`);
+    });
 
     document.getElementById('dmClose').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
     document.getElementById('dmCommentSend').addEventListener('click', async () => {

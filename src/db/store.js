@@ -170,6 +170,8 @@ export function createSystemStore() {
       userPicks: {},
       sponsorClaims: {}
     },
+    userFavorites: { u_demo: ['m1'] },
+    userAlarms: { u_demo: ['m1'] },
     ledgers: {
       revenue: [],
       power: [],
