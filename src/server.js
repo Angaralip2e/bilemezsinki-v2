@@ -252,6 +252,37 @@ export function createAddonServer({
         });
       }
 
+      if (req.method === 'GET' && url.pathname === '/api/user/history') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        const powerHistory = store.ledgers.power.filter(x => x.userId === uid).slice(-20).reverse();
+        const kpHistory = store.ledgers.usdt.filter(x => x.userId === uid).slice(-20).reverse();
+        return sendJson(res, 200, { ok: true, userId: uid, powerHistory, kpHistory });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/comments') {
+        const matchId = url.searchParams.get('matchId') || 'm1';
+        if (!store.comments) store.comments = [];
+        return sendJson(res, 200, { ok: true, comments: store.comments.filter(c => c.matchId === matchId) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/comments') {
+        const { json } = await readJsonBody(req);
+        if (!json.matchId || !json.text || String(json.text).trim().length < 2) {
+          return sendJson(res, 400, { ok: false, reason: 'Geçerli bir yorum metni gereklidir.' });
+        }
+        if (!store.comments) store.comments = [];
+        const comment = {
+          id: `cmt_${store.comments.length + 1}`,
+          matchId: json.matchId,
+          author: json.author || 'Sen',
+          text: String(json.text).trim().slice(0, 240),
+          ts: new Date().toISOString()
+        };
+        store.comments.unshift(comment);
+        persist();
+        return sendJson(res, 200, { ok: true, comment });
+      }
+
       if (req.method === 'GET' && url.pathname === '/api/admin/apml-report') {
         return sendJson(res, 200, { ok: true, report: generateApmlComplianceReport(store) });
       }

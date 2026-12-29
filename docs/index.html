@@ -63,12 +63,18 @@
         <button data-tab="kasa" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Admin Kasa</button>
       </nav>
 
-      <!-- BAKİYE HAPLARI & TEMA -->
+      <!-- BAKİYE HAPLARI, GEÇMİŞ & GOOGLE GİRİŞ -->
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
         <span id="apiStatusBadge" class="px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Bağlanıyor...</span>
         <span id="topKp" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">85 KP</span>
         <span id="topCh" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold">140 CH</span>
         <span id="topRank" class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold">Rank #4</span>
+        <button id="btnOpenHistory" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-cyan-400 cursor-pointer font-sans">
+          Geçmiş
+        </button>
+        <button id="btnGoogleAuth" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 font-bold hover:opacity-90 cursor-pointer font-sans">
+          G Google Giriş
+        </button>
         <button id="btnThemeSwitch" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-cyan-400 cursor-pointer font-sans">
           Mor/Turkuaz
         </button>
@@ -191,10 +197,60 @@
           </div>
           <div class="text-xs text-slate-400">Tahmin ve görev yaptıkça ücretsiz seviye atla, her seviyede +25 CH kazan.</div>
         </div>
+
+        <!-- HEDİYE MERKEZİ & HAFTALIK BÜYÜK ÇEKİLİŞ -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#12172b] border border-purple-500/40 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">🎟️ Haftalık Büyük Çekiliş</h3>
+              <span id="raffleTicketBadge" class="text-xs font-mono text-cyan-300 font-bold">Biletin: 1</span>
+            </div>
+            <p class="text-xs text-slate-400">25 CH yakarak haftalık büyük ödül havuzuna bilet al (CH yakımı kasa yükünü düşürür).</p>
+            <button id="btnBuyRaffle" class="w-full py-2 rounded-xl bg-purple-600 text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+              25 CH ile Çekiliş Bileti Al
+            </button>
+          </div>
+
+          <div class="bg-[#12172b] border border-emerald-500/40 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-emerald-300">🎁 Hediye Merkezi (Marka Kutusu)</h3>
+              <span class="text-xs font-mono text-emerald-400 font-bold">B2B Sponsor</span>
+            </div>
+            <p class="text-xs text-slate-400">Sponsor markaların açtığı ücretsiz sürpriz kutuyu 1 kısa video izleyip aç (+20 CH &amp; +30 GP).</p>
+            <button id="btnOpenGiftBox" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:opacity-90 cursor-pointer">
+              Sponsorlu Hediye Kutusunu Aç
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- SEKME 3: KOPYALA & SIRALAMA -->
       <div id="tab-topluluk" class="tab-panel hidden space-y-4">
+        <!-- PRO TAHMİNCİ KRİTER KARTI (bilemezsinki.com gerçek kuralları) -->
+        <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-white">🏆 PRO Tahminci Başarı Kriterleri (Ücretsiz Rozet)</h2>
+              <p class="text-xs text-slate-400">Parayla satılmaz — son 90 günde başarıyla hak edilir ve kalıcı <strong>+%20 GP çarpanı</strong> verir.</p>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 font-bold">İlerleme: %82</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
+              <div class="text-slate-400">Son 90 Gün Kupon</div>
+              <div class="font-mono font-bold text-white mt-0.5">16 / 20 Geçerli Kupon</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-emerald-500/40">
+              <div class="text-slate-400">İsabet Oranı (Hedef ≥%65)</div>
+              <div class="font-mono font-bold text-emerald-400 mt-0.5">%68.4 İsabet ✓</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
+              <div class="text-slate-400">Farklı Sonuç Günü</div>
+              <div class="font-mono font-bold text-cyan-300 mt-0.5">6 / 7 Gün</div>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
           <h2 class="text-sm sm:text-base font-bold">PRO Tahminci Kopya Kuponları</h2>
           <p class="text-xs text-slate-400">Kısa video izleyerek usta tahmincinin kuponunu kopyala: Sen +25 GP, PRO Tahminci +35 GP alır.</p>
@@ -335,6 +391,56 @@
 
   </main>
 
+  <!-- MODAL 1: TAHMİN DETAY + 24S TREND + YORUMLAR -->
+  <div id="detailModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div id="dmLeague" class="text-[11px] text-cyan-300 font-mono"></div>
+          <h3 id="dmTitle" class="text-base font-bold text-white"></h3>
+        </div>
+        <button id="dmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-400">Son 24s Katılım Trendi</span>
+          <span id="dmParticipants" class="font-mono text-emerald-400 font-bold">1,420 Katılımcı</span>
+        </div>
+        <svg viewBox="0 0 240 42" class="w-full h-11">
+          <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" points="0,36 35,30 70,32 105,22 140,24 175,14 210,16 240,6" />
+        </svg>
+        <div class="flex justify-between text-[11px] text-slate-400">
+          <span id="dmSentLeft" class="text-emerald-400">%61 Ev Sahibi</span>
+          <span id="dmSentRight" class="text-purple-300">%39 Beraberlik / Deplasman</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-purple-500/40 overflow-hidden">
+          <div class="h-full bg-emerald-400" style="width:61%"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-white">Topluluk Yorum Akışı</div>
+        <div id="dmComments" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="dmCommentInput" type="text" placeholder="Tahmin yorumunu yaz..." class="flex-1 px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-xs text-white" />
+          <button id="dmCommentSend" class="px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">Gönder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CH / KP / GP HAREKET GEÇMİŞİ -->
+  <div id="historyModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-[#12172b] border border-slate-700 rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">📊 CH / KP / GP Hareket Geçmişin</h3>
+        <button id="hmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
+      </div>
+      <div id="hmList" class="space-y-1.5 text-xs font-mono text-slate-300"></div>
+    </div>
+  </div>
+
   <script>
     const KP_PER_USD = 100;
     const SPLITS = {
@@ -345,7 +451,9 @@
 
     const CATEGORIES = [
       { id: 'Tümü', label: 'Tümü', icon: '✦' },
-      { id: 'Kripto', label: 'Kripto 15dk', icon: '🔥' },
+      { id: 'Son1Saat', label: 'Son 1 Saat 🔥', icon: '⏰' },
+      { id: 'Radarim', label: 'Benim Radarım', icon: '★' },
+      { id: 'Kripto', label: 'Kripto 15dk', icon: '⚡' },
       { id: 'Futbol', label: 'Futbol', icon: '⚽' },
       { id: 'Basketbol', label: 'Basketbol', icon: '🏀' },
       { id: 'Voleybol', label: 'Voleybol', icon: '🏐' },
@@ -356,6 +464,17 @@
     const state = {
       theme: 'purple',
       activeCategory: 'Tümü',
+      loggedInUser: null,
+      raffleTickets: 1,
+      activeDetailMatchId: null,
+      favorites: new Set(['m1']),
+      comments: {
+        m1: [
+          { author: 'GoaldirMaster', text: 'KG Var oranı çok dengeli, kuponuma ekledim.' },
+          { author: 'BTC_Kahini', text: 'İlk yarı tempolu başlar, MS 1 mantıklı duruyor.' }
+        ],
+        m2: [{ author: 'AnatolianBets', text: 'Şampiyonlar Ligi klasiği, 2.5 üst çok güçlü.' }]
+      },
       kycVerified: false,
       blockCountdown: 10,
       blockNum: 1048,
@@ -377,12 +496,12 @@
         { symbol: 'TON', name: 'TON / USDT', price: 6.48, chg: '+5.2%', upPct: 71, pts: [23, 20, 18, 15, 13, 10, 7] }
       ],
       matches: [
-        { id: 'm1', cat: 'Futbol', league: 'Trendyol Süper Lig · 21:00', title: 'Galatasaray — Fenerbahçe', options: [{ k: 'MS 1', o: 2.05 }, { k: 'X', o: 3.60 }, { k: 'MS 2', o: 3.10 }, { k: 'KG Var', o: 1.55 }] },
-        { id: 'm2', cat: 'Futbol', league: 'UEFA Şampiyonlar Ligi · 22:00', title: 'Real Madrid — Bayern Münih', options: [{ k: 'MS 1', o: 2.10 }, { k: 'X', o: 3.40 }, { k: 'MS 2', o: 2.95 }] },
-        { id: 'm3', cat: 'Basketbol', league: 'EuroLeague · 21:45', title: 'Fenerbahçe Beko — Real Madrid', options: [{ k: 'MS 1', o: 1.85 }, { k: 'MS 2', o: 1.95 }] },
-        { id: 'm4', cat: 'Voleybol', league: 'Sultanlar Ligi · 19:00', title: 'VakıfBank — Eczacıbaşı', options: [{ k: 'MS 1', o: 1.72 }, { k: 'MS 2', o: 2.10 }] },
-        { id: 'm5', cat: 'E-Spor', league: 'VCT Valorant · 20:30', title: 'FUT Esports — Fnatic', options: [{ k: 'MS 1', o: 2.25 }, { k: 'MS 2', o: 1.62 }] },
-        { id: 'm6', cat: 'Döviz', league: 'Hızlı Finans · Gün Sonu', title: 'Euro 56 TRY Üstünde Kapanır mı?', options: [{ k: 'EVET', o: 2.30 }, { k: 'HAYIR', o: 1.65 }] }
+        { id: 'm1', cat: 'Futbol', closingSoon: true, league: 'Trendyol Süper Lig · 42 dk kaldı', title: 'Galatasaray — Fenerbahçe', options: [{ k: 'MS 1', o: 2.05 }, { k: 'X', o: 3.60 }, { k: 'MS 2', o: 3.10 }, { k: 'KG Var', o: 1.55 }] },
+        { id: 'm2', cat: 'Futbol', closingSoon: false, league: 'UEFA Şampiyonlar Ligi · 22:00', title: 'Real Madrid — Bayern Münih', options: [{ k: 'MS 1', o: 2.10 }, { k: 'X', o: 3.40 }, { k: 'MS 2', o: 2.95 }] },
+        { id: 'm3', cat: 'Basketbol', closingSoon: true, league: 'EuroLeague · 28 dk kaldı', title: 'Fenerbahçe Beko — Real Madrid', options: [{ k: 'MS 1', o: 1.85 }, { k: 'MS 2', o: 1.95 }] },
+        { id: 'm4', cat: 'Voleybol', closingSoon: false, league: 'Sultanlar Ligi · 19:00', title: 'VakıfBank — Eczacıbaşı', options: [{ k: 'MS 1', o: 1.72 }, { k: 'MS 2', o: 2.10 }] },
+        { id: 'm5', cat: 'E-Spor', closingSoon: true, league: 'VCT Valorant · 19 dk kaldı', title: 'FUT Esports — Fnatic', options: [{ k: 'MS 1', o: 2.25 }, { k: 'MS 2', o: 1.62 }] },
+        { id: 'm6', cat: 'Döviz', closingSoon: false, league: 'Hızlı Finans · Gün Sonu', title: 'Euro 56 TRY Üstünde Kapanır mı?', options: [{ k: 'EVET', o: 2.30 }, { k: 'HAYIR', o: 1.65 }] }
       ],
       tasks: [
         { id: 't1', title: 'Mobil Oyun: 5. Seviyeye Ulaş (Offerwall)', gross: 3.00, gp: 150, done: false },
@@ -577,20 +696,38 @@
         cg.appendChild(div);
       });
 
-      // Kategoriye göre filtrelenmiş Maçlar
-      const filteredMatches = (state.activeCategory === 'Tümü' || state.activeCategory === 'Kripto')
-        ? state.matches
-        : state.matches.filter(m => m.cat === state.activeCategory);
+      // Kategoriye göre filtrelenmiş Maçlar (Son 1 Saat & Benim Radarım dahil)
+      let filteredMatches = state.matches;
+      if (state.activeCategory === 'Son1Saat') {
+        filteredMatches = state.matches.filter(m => m.closingSoon);
+      } else if (state.activeCategory === 'Radarim') {
+        filteredMatches = state.matches.filter(m => state.favorites.has(m.id));
+      } else if (state.activeCategory !== 'Tümü' && state.activeCategory !== 'Kripto') {
+        filteredMatches = state.matches.filter(m => m.cat === state.activeCategory);
+      }
 
       const ml = document.getElementById('matchesList');
       ml.innerHTML = '';
+      if (!filteredMatches.length) {
+        ml.innerHTML = '<div class="p-4 rounded-xl bg-[#0e1324] border border-slate-800 text-xs text-slate-400">Bu filtrede henüz maç yok. Maçların yanındaki ★ yıldızına basarak Benim Radarım listene ekleyebilirsin.</div>';
+      }
       filteredMatches.forEach(m => {
+        const isFav = state.favorites.has(m.id);
         const row = document.createElement('div');
         row.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
         row.innerHTML = `
-          <div>
-            <div class="text-[11px] text-slate-400">${m.league}</div>
-            <div class="text-xs font-bold text-white mt-0.5">${m.title}</div>
+          <div class="flex items-start gap-2">
+            <button type="button" class="fav-btn text-sm leading-none mt-0.5 cursor-pointer ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}" title="Radarıma Ekle">★</button>
+            <div>
+              <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                <span>${m.league}</span>
+                ${m.closingSoon ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">SON 1 SAAT</span>' : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-xs font-bold text-white">${m.title}</span>
+                <button type="button" class="det-btn text-[11px] text-cyan-300 hover:underline cursor-pointer">Detay &amp; Yorum</button>
+              </div>
+            </div>
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${m.options.map(op => {
@@ -601,6 +738,13 @@
             }).join('')}
           </div>
         `;
+        row.querySelector('.fav-btn').addEventListener('click', () => {
+          if (state.favorites.has(m.id)) state.favorites.delete(m.id);
+          else state.favorites.add(m.id);
+          toast(state.favorites.has(m.id) ? `★ ${m.title} Benim Radarım listene eklendi.` : `${m.title} radarından çıkarıldı.`);
+          render();
+        });
+        row.querySelector('.det-btn').addEventListener('click', () => openMatchDetail(m));
         row.querySelectorAll('.pick-btn').forEach(b => {
           b.addEventListener('click', () => {
             state.slip = state.slip.filter(s => s.matchId !== m.id);
@@ -1040,6 +1184,108 @@
       panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${id}`));
     }
     tabs.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+
+    // Yeni 6 Özellik Etkileşimleri: Detay Modal, Yorum, Geçmiş, Google Giriş, Çekiliş, Hediye Kutusu
+    function renderDetailComments(matchId) {
+      const list = state.comments[matchId] || [];
+      document.getElementById('dmComments').innerHTML = list.length
+        ? list.map(c => `<div class="p-2 rounded-lg bg-[#0e1324] border border-slate-800"><strong class="text-cyan-300">${c.author}:</strong> <span class="text-slate-200">${c.text}</span></div>`).join('')
+        : '<div class="text-slate-400">İlk yorumu sen yaz!</div>';
+    }
+
+    function openMatchDetail(m) {
+      state.activeDetailMatchId = m.id;
+      document.getElementById('dmLeague').textContent = m.league;
+      document.getElementById('dmTitle').textContent = m.title;
+      renderDetailComments(m.id);
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    document.getElementById('dmClose').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
+    document.getElementById('dmCommentSend').addEventListener('click', async () => {
+      const inp = document.getElementById('dmCommentInput');
+      const txt = inp.value.trim();
+      const mid = state.activeDetailMatchId;
+      if (!txt || !mid) return;
+      const author = state.loggedInUser || 'Sen';
+      if (!state.comments[mid]) state.comments[mid] = [];
+      state.comments[mid].unshift({ author, text: txt });
+      inp.value = '';
+      renderDetailComments(mid);
+      if (apiConnected) {
+        await apiPost('/api/comments', { matchId: mid, author, text: txt }).catch(() => {});
+      }
+      toast('Yorumun topluluk akışına eklendi!');
+    });
+
+    document.getElementById('btnOpenHistory').addEventListener('click', async () => {
+      const listEl = document.getElementById('hmList');
+      if (apiConnected) {
+        try {
+          const h = await apiGet(`/api/user/history?userId=${API_USER_ID}`);
+          const rows = [
+            ...(h.powerHistory || []).map(x => `[GP] ${x.delta >= 0 ? '+' : ''}${x.delta} GP · ${x.reason}`),
+            ...(h.kpHistory || []).map(x => `[KP] ${Math.round((x.deltaAvailable || 0) * KP_PER_USD)} KP · ${x.reason}`)
+          ];
+          listEl.innerHTML = rows.length
+            ? rows.map(r => `<div class="p-2 rounded-lg bg-[#0e1324] border border-slate-800">${r}</div>`).join('')
+            : '<div class="text-slate-400">Henüz kayıtlı hareket yok.</div>';
+        } catch {}
+      } else {
+        listEl.innerHTML = state.logs.length
+          ? state.logs.map(r => `<div class="p-2 rounded-lg bg-[#0e1324] border border-slate-800">${r}</div>`).join('')
+          : '<div class="text-slate-400">Henüz hareket yok.</div>';
+      }
+      document.getElementById('historyModal').classList.remove('hidden');
+    });
+    document.getElementById('hmClose').addEventListener('click', () => document.getElementById('historyModal').classList.add('hidden'));
+
+    document.getElementById('btnGoogleAuth').addEventListener('click', () => {
+      if (state.loggedInUser) {
+        state.loggedInUser = null;
+        document.getElementById('btnGoogleAuth').textContent = 'G Google Giriş';
+        toast('Oturum kapatıldı.');
+      } else {
+        state.loggedInUser = 'Kerem Y. ✓';
+        document.getElementById('btnGoogleAuth').textContent = '✓ Kerem Y.';
+        toast('Google ile 3 saniyede giriş yapıldı (OAuth hazır).');
+      }
+    });
+
+    document.getElementById('btnBuyRaffle').addEventListener('click', async () => {
+      const u = me();
+      if (apiConnected) {
+        const res = await apiPost('/api/shop/redeem', { userId: API_USER_ID, rewardId: 'raffle_ticket', paymentMode: 'ch' });
+        if (!res.ok) { toast(res.reason); return; }
+        state.raffleTickets += 1;
+        document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
+        toast('🎟️ 25 CH yakıldı, haftalık çekiliş biletin eklendi!');
+        await syncFromServer();
+        return;
+      }
+      if (u.ch < 25) { toast('Yetersiz CH (25 CH gerekli).'); return; }
+      u.ch -= 25;
+      state.raffleTickets += 1;
+      document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
+      state.logs.unshift('[ÇEKİLİŞ] 25 CH yakıldı → +1 Haftalık Çekiliş Bileti');
+      toast('🎟️ 25 CH ile haftalık çekiliş bileti aldın!');
+      render();
+    });
+
+    document.getElementById('btnOpenGiftBox').addEventListener('click', async () => {
+      if (apiConnected) {
+        await apiPost('/api/growth/watch-video', { userId: API_USER_ID });
+        toast('🎁 Sponsorlu Hediye Kutusu (API) açıldı: +15 CH ve +10 GP!');
+        await syncFromServer();
+        return;
+      }
+      addRevenue('rewarded_video', 0.025);
+      me().ch += 20;
+      me().power += 30;
+      addXp(20);
+      toast('🎁 Sponsorlu Hediye Kutusu açıldı: +20 CH ve +30 GP!');
+      render();
+    });
 
     addRevenue('b2b_sponsor', 40.0);
     openTab('tahmin');
