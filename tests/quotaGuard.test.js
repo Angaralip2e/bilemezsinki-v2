@@ -43,20 +43,20 @@ test('Adım 2 — Günlük limitler (5 çark, 15 video, 1 seri), 2 dk ban koruma
     });
     assert.equal(spFast.status, 429);
 
-    // 3. Gunluk 5 cark ve 15 video ust limiti (zaman aralikli dogrulama)
-    const t0 = Date.now();
-    for (let i = 2; i <= 5; i++) {
-      const ok = consumeDailyQuota(store, { userId: 'u_demo', action: 'wheel', nowMs: t0 + i * 3 * 60 * 1000 });
+    // 3. Gunluk 5 cark ve 15 video ust limiti (deterministik TR ogle zamani, gece yarisi sinirindan bagimsiz)
+    const t0 = Date.parse('2026-06-15T09:00:00Z');
+    for (let i = 1; i <= 5; i++) {
+      const ok = consumeDailyQuota(store, { userId: 'u_quota_unit', action: 'wheel', nowMs: t0 + i * 3 * 60 * 1000 });
       assert.equal(ok.ok, true);
     }
-    const overWheel = consumeDailyQuota(store, { userId: 'u_demo', action: 'wheel', nowMs: t0 + 20 * 60 * 1000 });
+    const overWheel = consumeDailyQuota(store, { userId: 'u_quota_unit', action: 'wheel', nowMs: t0 + 20 * 60 * 1000 });
     assert.equal(overWheel.ok, false);
 
     for (let i = 1; i <= 15; i++) {
-      const ok = consumeDailyQuota(store, { userId: 'u_demo', action: 'video', nowMs: t0 + i * 3 * 60 * 1000 });
+      const ok = consumeDailyQuota(store, { userId: 'u_quota_unit', action: 'video', nowMs: t0 + i * 3 * 60 * 1000 });
       assert.equal(ok.ok, true);
     }
-    const overVideo = consumeDailyQuota(store, { userId: 'u_demo', action: 'video', nowMs: t0 + 60 * 60 * 1000 });
+    const overVideo = consumeDailyQuota(store, { userId: 'u_quota_unit', action: 'video', nowMs: t0 + 60 * 60 * 1000 });
     assert.equal(overVideo.ok, false);
 
     // 4. Gunluk 1 giris serisi -> 2. deneme 429
@@ -75,8 +75,8 @@ test('Adım 2 — Günlük limitler (5 çark, 15 video, 1 seri), 2 dk ban koruma
 
     // 5. Ertesi gun limitlerin otomatik sifirlandigini dogrula
     const tomorrowMs = t0 + 25 * 60 * 60 * 1000;
-    assert.equal(consumeDailyQuota(store, { userId: 'u_demo', action: 'wheel', nowMs: tomorrowMs }).ok, true);
-    assert.equal(lockCryptoRoundSlot(store, { userId: 'u_demo', symbol: 'BTC', nowMs: tomorrowMs }).ok, true);
+    assert.equal(consumeDailyQuota(store, { userId: 'u_quota_unit', action: 'wheel', nowMs: tomorrowMs }).ok, true);
+    assert.equal(lockCryptoRoundSlot(store, { userId: 'u_demo', symbol: 'BTC', nowMs: Date.now() + 25 * 60 * 60 * 1000 }).ok, true);
   } finally {
     await new Promise(resolve => server.close(resolve));
   }

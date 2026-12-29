@@ -134,6 +134,7 @@
     body.theme-light #preFooterRules { background-color: #f8fafc !important; border-color: #cbd5e1 !important; color: #334155 !important; }
     body.theme-light #footerTrustCard { background-color: #f8fafc !important; border-color: #cbd5e1 !important; }
     body.theme-light #btnFooterLang { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    body.theme-light #siteFooter .bg-\[\#151c2b\] { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     body.theme-light input, body.theme-light select, body.theme-light textarea { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
     body.theme-light .hero-dark-surface .text-white,
     body.theme-light .hero-dark-surface .text-slate-100,
@@ -1397,7 +1398,7 @@
         </span>
         <div class="min-w-0">
           <div id="preFooterRulesTitle" class="font-bold text-white">Tahmin kuralları</div>
-          <div id="preFooterRulesDesc" class="text-[11.5px] text-slate-400">Bültenden seçim yapıp tahmin listeni oluşturabilirsin. CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.</div>
+          <div id="preFooterRulesDesc" data-i18n="preFooterDesc" class="text-[11.5px] text-slate-400">Bültenden seçim yapıp tahmin listeni oluşturabilirsin. CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.</div>
         </div>
       </div>
       <button id="btnPreFooterJoin" type="button" class="text-xs font-semibold text-cyan-300 hover:underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0">Aramıza katıl →</button>
@@ -1415,10 +1416,10 @@
           <button type="button" data-legal-slug="gizlilik" class="legal-open-btn text-left hover:text-cyan-300 transition cursor-pointer">Gizlilik Politikası</button>
           <button type="button" data-legal-slug="sss" class="legal-open-btn text-left hover:text-cyan-300 transition cursor-pointer">SSS</button>
           <button type="button" data-legal-slug="kullanim-sartlari" class="legal-open-btn text-left hover:text-cyan-300 transition cursor-pointer">Kullanım Şartları</button>
-          <button type="button" data-footer-tab="topluluk" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Liderlik Tablosu</button>
+          <button type="button" data-footer-tab="topluluk" data-i18n="fLeaderboard" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Liderlik Tablosu</button>
           <button type="button" data-legal-slug="uyum" class="legal-open-btn text-left hover:text-cyan-300 transition cursor-pointer leading-snug">Adil Oyun &amp; Güvenceler</button>
-          <button type="button" data-footer-tab="profil" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Ortaklık Programı</button>
-          <button type="button" data-footer-tab="oduller" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Ödül Mağazası</button>
+          <button type="button" data-footer-tab="profil" data-i18n="fPartner" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Ortaklık Programı</button>
+          <button type="button" data-footer-tab="oduller" data-i18n="fShop" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Ödül Mağazası</button>
           <button id="btnFooterSponsor" type="button" class="text-left text-cyan-300 hover:underline underline-offset-4 transition cursor-pointer font-medium">Sponsor Ol</button>
         </div>
       </div>
@@ -1427,18 +1428,18 @@
       <div class="lg:col-span-4 space-y-3">
         <div id="footerHeadCategories" class="text-[11px] font-extrabold uppercase tracking-widest text-white">TAHMİNLER &amp; ARENA</div>
         <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[12px]">
-          <button type="button" data-footer-cat="Spor" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Spor Tahminleri</button>
-          <button type="button" data-footer-cat="Kripto" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">7/24 Kripto Arenası</button>
-          <button type="button" data-footer-cat="Futbol" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Futbol</button>
-          <button type="button" data-footer-coin="BTC" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">BTC / USDT Tahmin</button>
-          <button type="button" data-footer-cat="Basketbol" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Basketbol</button>
-          <button type="button" data-footer-coin="ETH" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">ETH / USDT Tahmin</button>
-          <button type="button" data-footer-cat="Voleybol" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Voleybol</button>
-          <button type="button" data-footer-coin="SOL" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">SOL / USDT Tahmin</button>
-          <button type="button" data-footer-cat="E-Spor" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">E-Spor</button>
-          <button type="button" data-footer-coin="TON" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">TON / USDT Tahmin</button>
-          <button type="button" data-footer-cat="Son1Saat" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Son 1 Saat</button>
-          <button type="button" data-footer-cat="Döviz" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Döviz &amp; Gündem</button>
+          <button type="button" data-footer-cat="Spor" data-i18n="fSports" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Spor Tahminleri</button>
+          <button type="button" data-footer-cat="Kripto" data-i18n="fCryptoArena" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">7/24 Kripto Arenası</button>
+          <button type="button" data-footer-cat="Futbol" data-i18n="fFootball" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Futbol</button>
+          <button type="button" data-footer-coin="BTC" data-i18n="fBtc" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">BTC / USDT Tahmin</button>
+          <button type="button" data-footer-cat="Basketbol" data-i18n="fBasketball" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Basketbol</button>
+          <button type="button" data-footer-coin="ETH" data-i18n="fEth" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">ETH / USDT Tahmin</button>
+          <button type="button" data-footer-cat="Voleybol" data-i18n="fVolleyball" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Voleybol</button>
+          <button type="button" data-footer-coin="SOL" data-i18n="fSol" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">SOL / USDT Tahmin</button>
+          <button type="button" data-footer-cat="E-Spor" data-i18n="fEsports" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">E-Spor</button>
+          <button type="button" data-footer-coin="TON" data-i18n="fTon" class="footer-coin-btn text-left hover:text-cyan-300 transition cursor-pointer">TON / USDT Tahmin</button>
+          <button type="button" data-footer-cat="Son1Saat" data-i18n="fLastHour" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Son 1 Saat</button>
+          <button type="button" data-footer-cat="Döviz" data-i18n="fFx" class="footer-cat-btn text-left hover:text-cyan-300 transition cursor-pointer">Döviz &amp; Gündem</button>
         </div>
       </div>
 
@@ -1446,12 +1447,12 @@
       <div class="lg:col-span-2 space-y-3">
         <div id="footerHeadPlatform" class="text-[11px] font-extrabold uppercase tracking-widest text-white">PLATFORM</div>
         <div class="flex flex-col gap-2 text-[12px]">
-          <button type="button" data-footer-tab="tahmin" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Tahmin Et</button>
-          <button type="button" data-footer-tab="turnuva" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Turnuvalar</button>
-          <button type="button" data-footer-tab="kazan" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Kazanç Merkezi</button>
-          <button type="button" data-footer-tab="kazan" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Günlük Çekilişler</button>
-          <button id="btnFooterHistory" type="button" class="text-left hover:text-cyan-300 transition cursor-pointer">Puan Geçmişi</button>
-          <button type="button" data-footer-tab="profil" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Profilim</button>
+          <button type="button" data-footer-tab="tahmin" data-i18n="fPredict" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Tahmin Et</button>
+          <button type="button" data-footer-tab="turnuva" data-i18n="fTournaments" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Turnuvalar</button>
+          <button type="button" data-footer-tab="kazan" data-i18n="fEarnHub" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Kazanç Merkezi</button>
+          <button type="button" data-footer-tab="kazan" data-i18n="fRaffles" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Günlük Çekilişler</button>
+          <button id="btnFooterHistory" type="button" data-i18n="fHistory" class="text-left hover:text-cyan-300 transition cursor-pointer">Puan Geçmişi</button>
+          <button type="button" data-footer-tab="profil" data-i18n="fProfile" class="footer-tab-btn text-left hover:text-cyan-300 transition cursor-pointer">Profilim</button>
         </div>
       </div>
 
@@ -1464,7 +1465,7 @@
               <span class="text-sm font-extrabold tracking-tight text-white">BİLEMEZSİNKİ</span>
               <span class="text-[10px] font-bold text-cyan-400 px-1.5 py-0.5 rounded bg-cyan-500/10">2.0</span>
             </div>
-            <div class="text-[11px] text-slate-400">Tahmin et. Puan topla. Ödülleri keşfet.</div>
+            <div data-i18n="fTagline" class="text-[11px] text-slate-400">Tahmin et. Puan topla. Ödülleri keşfet.</div>
           </div>
         </div>
 
@@ -1488,10 +1489,10 @@
 
         <div id="footerTrustCard" class="p-3 rounded-xl bg-[#131926] border border-slate-800 space-y-1">
           <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-bold text-white">%100 ÜCRETSİZ ARENA</span>
+            <span data-i18n="fTrustTitle" class="font-bold text-white">%100 ÜCRETSİZ ARENA</span>
             <span class="text-amber-400 font-mono text-[11px] tracking-tighter">★★★★★</span>
           </div>
-          <div class="text-[10px] font-mono text-emerald-400">ŞEFFAF 10 DK HAVUZ · ZERO_THIRD_PARTY_LOGOS</div>
+          <div data-i18n="fTrustSub" class="text-[10px] font-mono text-emerald-400">ŞEFFAF 10 DK HAVUZ · ZERO_THIRD_PARTY_LOGOS</div>
         </div>
 
         <div class="flex lg:justify-end">
@@ -1507,8 +1508,8 @@
     <!-- EN ALT TELİF, SANAL PUAN & ÇEREZ ŞERİDİ -->
     <div class="border-t border-slate-800/80">
       <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-        <div>© 2026 Bilemezsinki. Tüm hakları saklıdır.</div>
-        <div class="text-center">CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.</div>
+        <div data-i18n="fCopyright">© 2026 Bilemezsinki. Tüm hakları saklıdır.</div>
+        <div data-i18n="fDisclaimer" class="text-center">CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.</div>
         <button id="btnFooterCookies" type="button" data-legal-slug="gizlilik" class="legal-open-btn hover:text-cyan-300 underline-offset-4 hover:underline cursor-pointer transition">Çerez tercihleri</button>
       </div>
     </div>
@@ -6227,7 +6228,18 @@
         legalCompliance: 'Adil Oyun & Güvenceler', legalComplianceTab: 'Adil Oyun & Güvenceler',
         footerSponsor: 'Sponsor Ol', footerLang: 'TÜRKÇE', footerCookies: 'Çerez tercihleri',
         footerHeadAbout: 'HAKKIMIZDA', footerHeadCategories: 'TAHMİNLER & ARENA', footerHeadPlatform: 'PLATFORM',
-        preFooterTitle: 'Tahmin kuralları', preFooterJoin: 'Aramıza katıl →'
+        preFooterTitle: 'Tahmin kuralları', preFooterJoin: 'Aramıza katıl →',
+        preFooterDesc: 'Bültenden seçim yapıp tahmin listeni oluşturabilirsin. CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.',
+        fLeaderboard: 'Liderlik Tablosu', fPartner: 'Ortaklık Programı', fShop: 'Ödül Mağazası',
+        fSports: 'Spor Tahminleri', fCryptoArena: '7/24 Kripto Arenası', fFootball: 'Futbol', fBasketball: 'Basketbol',
+        fVolleyball: 'Voleybol', fEsports: 'E-Spor', fLastHour: 'Son 1 Saat', fFx: 'Döviz & Gündem',
+        fBtc: 'BTC / USDT Tahmin', fEth: 'ETH / USDT Tahmin', fSol: 'SOL / USDT Tahmin', fTon: 'TON / USDT Tahmin',
+        fPredict: 'Tahmin Et', fTournaments: 'Turnuvalar', fEarnHub: 'Kazanç Merkezi', fRaffles: 'Günlük Çekilişler',
+        fHistory: 'Puan Geçmişi', fProfile: 'Profilim',
+        fTagline: 'Tahmin et. Puan topla. Ödülleri keşfet.',
+        fTrustTitle: '%100 ÜCRETSİZ ARENA', fTrustSub: 'ŞEFFAF 10 DK HAVUZ · ZERO_THIRD_PARTY_LOGOS',
+        fCopyright: '© 2026 Bilemezsinki. Tüm hakları saklıdır.',
+        fDisclaimer: 'CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.'
       },
       en: {
         tahmin: 'Predict', turnuva: 'Tournaments', kazan: 'Earn', topluluk: 'Ranking', oduller: 'Rewards', profil: 'Profile',
@@ -6237,7 +6249,18 @@
         legalCompliance: 'Fair Play & Safeguards', legalComplianceTab: 'Fair Play & Safeguards',
         footerSponsor: 'Advertise', footerLang: 'ENGLISH', footerCookies: 'Cookie preferences',
         footerHeadAbout: 'ABOUT', footerHeadCategories: 'PREDICTIONS & ARENA', footerHeadPlatform: 'PLATFORM',
-        preFooterTitle: 'Prediction rules', preFooterJoin: 'Join us →'
+        preFooterTitle: 'Prediction rules', preFooterJoin: 'Join us →',
+        preFooterDesc: 'Pick events from the bulletin to build your free slip. CH and KP are virtual points. No real money is used.',
+        fLeaderboard: 'Leaderboard', fPartner: 'Partner Program', fShop: 'Rewards Shop',
+        fSports: 'Sports Picks', fCryptoArena: '24/7 Crypto Arena', fFootball: 'Football', fBasketball: 'Basketball',
+        fVolleyball: 'Volleyball', fEsports: 'Esports', fLastHour: 'Last Hour', fFx: 'FX & Macro',
+        fBtc: 'BTC / USDT Picks', fEth: 'ETH / USDT Picks', fSol: 'SOL / USDT Picks', fTon: 'TON / USDT Picks',
+        fPredict: 'Predict', fTournaments: 'Tournaments', fEarnHub: 'Earn Hub', fRaffles: 'Daily Raffles',
+        fHistory: 'Points History', fProfile: 'Profile',
+        fTagline: 'Predict. Earn points. Explore rewards.',
+        fTrustTitle: '100% FREE ARENA', fTrustSub: 'TRANSPARENT 10M POOL · ZERO_THIRD_PARTY_LOGOS',
+        fCopyright: '© 2026 Bilemezsinki. All rights reserved.',
+        fDisclaimer: 'CH and KP are virtual platform points. No real money is used.'
       }
     };
     function applyLanguage(lang) {
@@ -6249,6 +6272,10 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const k = btn.dataset.tab;
         if (dict[k]) btn.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
       });
       const sp = document.getElementById('btnOpenSponsor'); if (sp) sp.textContent = dict.sponsor;
       const pwa = document.getElementById('btnPwaInstall'); if (pwa) pwa.textContent = dict.install;
