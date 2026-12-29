@@ -48,6 +48,10 @@ import {
   lockCryptoRoundSlot
 } from './services/quotaGuardService.js';
 import { createBlockScheduler } from './services/schedulerService.js';
+import {
+  claimDailyQuestBonus,
+  getMonetizationOverview
+} from './services/monetizationHubService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -299,6 +303,19 @@ export function createAddonServer({
       if (req.method === 'GET' && url.pathname === '/api/sponsors/leads') {
         if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
         return sendJson(res, 200, { ok: true, leads: store.sponsorLeads || [] });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/monetization/overview') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        const overview = getMonetizationOverview(store, uid, { isAdmin: isAdminRequest(req) });
+        return sendJson(res, 200, overview);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/monetization/claim-daily-bonus') {
+        const { json } = await readJsonBody(req);
+        const result = claimDailyQuestBonus(store, json.userId || 'u_demo');
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/state') {
