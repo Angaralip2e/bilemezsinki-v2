@@ -107,6 +107,15 @@ export function createAddonServer({
         return sendJson(res, 200, { ok: true, service: 'Bilemezsinki 2.0 API' });
       }
 
+      if (req.method === 'GET' && url.pathname === '/assets/bilemezsinki-icon.jpg') {
+        const iconPath = path.resolve(__dirname, '../public/assets/bilemezsinki-icon.jpg');
+        if (fs.existsSync(iconPath)) {
+          res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
+          res.end(fs.readFileSync(iconPath));
+          return;
+        }
+      }
+
       if (req.method === 'GET' && url.pathname === '/api/health') {
         const treasury = getTreasurySummary(store);
         return sendJson(res, 200, {
