@@ -1,0 +1,43 @@
+import { distributeGlobalBlock } from './revenueAndBlockService.js';
+import { appendAuditLog } from './auditAndComplianceService.js';
+
+/**
+ * 10 Dakikalik Otomatik Tek Kuresel Blok Dagitim Zamanlayicisi (Gunde 144 Blok)
+ */
+export function createBlockScheduler(store, { intervalMs = 10 * 60 * 1000, maxRatioOfPending = 1 / 144 } = {}) {
+  let timer = null;
+
+  function runOnce() {
+    if (store.treasury.pendingPoolUsd <= 0.0001) {
+      return { skipped: true, reason: 'EMPTY_POOL' };
+    }
+    const result = distributeGlobalBlock(store, { maxRatioOfPending });
+    if (result.ok) {
+      appendAuditLog(store, {
+        eventType: 'GLOBAL_BLOCK_DISTRIBUTED',
+        actorId: 'scheduler',
+        payload: {
+          blockNumber: result.block.blockNumber,
+          distributedUsd: result.block.distributedUsd,
+          recipientCount: result.block.recipientCount
+        }
+      });
+    }
+    return result;
+  }
+
+  return {
+    runOnce,
+    start() {
+      if (timer) return;
+      timer = setInterval(runOnce, intervalMs);
+      if (typeof timer.unref === 'function') timer.unref();
+    },
+    stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+  };
+}

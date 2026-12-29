@@ -1,0 +1,142 @@
+import { addPowerLedger, addUsdtLedger, ensureUser } from '../db/store.js';
+import { recordExternalRevenue } from './revenueAndBlockService.js';
+import { appendAuditLog } from './auditAndComplianceService.js';
+
+export const KP_PER_USD = 100;       // 100 KP = $1.00 sanal referans deger
+export const CH_PER_KP = 1.0;        // 1 KP -> 1 CH sanal cevrim orani (ileride dinamik ayarlanabilir)
+
+/**
+ * Sanal KP -> CH cevrimi (su an %100 sanal; ileride on-chain tokena acilabilir).
+ */
+export function convertVirtualKpToCh(store, { userId, kpAmount }) {
+  const user = ensureUser(store, userId);
+  const kp = Number(kpAmount);
+  if (!Number.isFinite(kp) || kp <= 0) {
+    return { ok: false, reason: 'Geçerli bir KP tutarı girilmelidir.' };
+  }
+
+  const usdEquivalent = Number((kp / KP_PER_USD).toFixed(6));
+  if (user.usdtAvailable < usdEquivalent) {
+    return { ok: false, reason: `Yetersiz KP bakiyesi (Mevcut: ${Math.floor(user.usdtAvailable * KP_PER_USD)} KP).` };
+  }
+
+  addUsdtLedger(store, {
+    userId,
+    deltaAvailable: -usdEquivalent,
+    reason: 'virtual_kp_to_ch_conversion',
+    refId: `kp2ch_${Date.now()}`
+  });
+
+  const gainedCh = Math.round(kp * CH_PER_KP);
+  user.chPoints += gainedCh;
+  user.lastActiveAt = new Date().toISOString();
+
+  appendAuditLog(store, {
+    eventType: 'VIRTUAL_KP_CONVERTED_TO_CH',
+    actorId: userId,
+    payload: { kpBurned: kp, gainedCh }
+  });
+
+  return {
+    ok: true,
+    kpBurned: kp,
+    gainedCh,
+    remainingKp: Math.floor(user.usdtAvailable * KP_PER_USD),
+    newChPoints: user.chPoints
+  };
+}
+
+/**
+ * Gunluk Cark (Odullu video ile doner -> kasaya nakit gelir, oyuncuya CH / Overclock, nakit maliyet $0)
+ */
+export function spinDailyWheel(store, { eventId, userId }) {
+  if (eventId && store.processedEvents.has(eventId)) {
+    return { duplicate: true, eventId };
+  }
+  const user = ensureUser(store, userId);
+  user.lastActiveAt = new Date().toISOString();
+
+  const rev = recordExternalRevenue(store, {
+    eventId: `${eventId || Date.now()}_wheel_ad`,
+    channel: 'rewarded_video',
+    grossUsd: 0.02,
+    userId,
+    note: 'daily_wheel_spin'
+  });
+
+  if (eventId) store.processedEvents.add(eventId);
+
+  const prizes = [
+    { type: 'CH', amount: 15, label: '+15 CH' },
+    { type: 'CH', amount: 30, label: '+30 CH' },
+    { type: 'OC', amount: 10, label: '+%10 Overclock' },
+    { type: 'GP', amount: 60, label: '+60 GP' }
+  ];
+  const prize = prizes[store.ledgers.revenue.length % prizes.length];
+
+  if (prize.type === 'CH') user.chPoints += prize.amount;
+  if (prize.type === 'OC') user.overclockPct = Math.min(50, (user.overclockPct || 0) + prize.amount);
+  if (prize.type === 'GP') addPowerLedger(store, { userId, delta: prize.amount, reason: 'daily_wheel', refId: eventId });
+
+  return { ok: true, prize, revenue: rev };
+}
+
+/**
+ * Seri Kurtarma Kalkani (Odullu video ile gunluk giris serisini korur)
+ */
+export function activateStreakFreeze(store, { eventId, userId }) {
+  if (eventId && store.processedEvents.has(eventId)) {
+    return { duplicate: true, eventId };
+  }
+  const user = ensureUser(store, userId);
+  user.lastActiveAt = new Date().toISOString();
+
+  const rev = recordExternalRevenue(store, {
+    eventId: `${eventId || Date.now()}_streak_ad`,
+    channel: 'rewarded_video',
+    grossUsd: 0.02,
+    userId,
+    note: 'streak_freeze'
+  });
+
+  if (eventId) store.processedEvents.add(eventId);
+  user.streakDays += 1;
+
+  return { ok: true, newStreakDays: user.streakDays, revenue: rev };
+}
+
+/**
+ * Referans & Partner Takibi (Kucuk YouTube/Telegram kanallari icin %25 gelir ortagi takibi)
+ */
+export function registerPartnerReferral(store, { partnerId, referredUserId }) {
+  if (!store.referrals) store.referrals = [];
+  if (partnerId === referredUserId) {
+    return { ok: false, reason: 'Kullanıcı kendini davet edemez.' };
+  }
+  const already = store.referrals.find(r => r.referredUserId === referredUserId);
+  if (already) return { ok: false, reason: 'Bu kullanıcı zaten bir referansa bağlı.' };
+
+  const partner = ensureUser(store, partnerId);
+  ensureUser(store, referredUserId);
+  partner.referrals = (partner.referrals || 0) + 1;
+  addPowerLedger(store, { userId: partnerId, delta: 80, reason: 'partner_referral_signup', refId: referredUserId });
+
+  const link = { partnerId, referredUserId, revSharePct: 25, createdAt: new Date().toISOString() };
+  store.referrals.push(link);
+  return { ok: true, link, partnerTotalReferrals: partner.referrals };
+}
+
+/**
+ * Haftalik Klan Savasi Siralamasi
+ */
+export function getClanWarStandings(store) {
+  const clans = [
+    { id: 'c_ana', name: 'Anatolian Nodes', members: 14, weeklyPower: 18420, bonusPoolKp: 5000 },
+    { id: 'c_fgs', name: 'ForgeSquad TR', members: 11, weeklyPower: 14950, bonusPoolKp: 3000 },
+    { id: 'c_cyb', name: 'CyberHash', members: 9, weeklyPower: 11200, bonusPoolKp: 1500 }
+  ];
+  const me = store.users.get('u_demo');
+  if (me) clans[1].weeklyPower += me.basePower;
+  clans.sort((a, b) => b.weeklyPower - a.weeklyPower);
+  return clans.map((c, idx) => ({ ...c, rank: idx + 1 }));
+}

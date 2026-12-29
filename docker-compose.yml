@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bilemezsinki
+      POSTGRES_USER: bs_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-degistir_guclu_sifre}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      PORT: 4040
+      DATABASE_URL: postgres://bs_admin:${POSTGRES_PASSWORD:-degistir_guclu_sifre}@postgres:5432/bilemezsinki
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-dev_bilemezsinki_secret}
+      OFFERWALL_SECRET: ${OFFERWALL_SECRET:-dev_offerwall_secret}
+      KP_MODE: virtual
+    ports:
+      - "4040:4040"
+
+volumes:
+  pg_data:

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BİLEMEZSİNKİ 2.0 — Tahmin Et, CH &amp; KP Kazan</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .theme-purple { --bs-accent: #7c3aed; --bs-cyan: #22d3ee; }
+    .theme-gold   { --bs-accent: #10b981; --bs-cyan: #f59e0b; }
+    .bs-glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-cyan, #22d3ee) 45%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--bs-accent, #7c3aed) 45%, transparent); }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body id="appBody" class="theme-purple bg-[#0b0e1a] text-slate-100 antialiased m-0 p-0 min-h-screen">
+
+  <!-- ÜST CANLI AKAN ŞERİT -->
+  <div class="bg-[#111528] border-b border-slate-800/80 overflow-hidden py-1.5 text-xs">
+    <div class="ticker-track gap-8 px-4 text-slate-300 font-mono">
+      <span>● @kerem99 BTC Tahmini kazandı (<span class="text-emerald-400">+45 CH</span>)</span>
+      <span>● @asli_f Galatasaray - Fenerbahçe KG VAR (<span class="text-cyan-400">+120 KP</span>)</span>
+      <span>● @crypto_can SOL Yükselir bildi (<span class="text-emerald-400">+280 GP</span>)</span>
+      <span>● Canlı Tek Küresel Havuz: <span class="text-cyan-400">10 Dk Blok Dağıtımı Aktif</span></span>
+      <span>● @fatih_b Günlük Çark çevirdi (<span class="text-emerald-400">+25 CH</span>)</span>
+      <span>● @kerem99 BTC Tahmini kazandı (<span class="text-emerald-400">+45 CH</span>)</span>
+      <span>● @asli_f Galatasaray - Fenerbahçe KG VAR (<span class="text-cyan-400">+120 KP</span>)</span>
+      <span>● @crypto_can SOL Yükselir bildi (<span class="text-emerald-400">+280 GP</span>)</span>
+    </div>
+  </div>
+
+  <!-- ÜST NAVBAR -->
+  <header class="bg-[#101426]/95 backdrop-blur border-b border-slate-800/80 sticky top-0 z-20">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- BİLEMEZSİNKİ KENDİ İKON ALANI -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-400 p-[1.5px] shrink-0" title="Bilemezsinki Özgün İkonu">
+          <div class="w-full h-full rounded-[10px] bg-[#0f1324] flex items-center justify-center overflow-hidden">
+            <img src="/assets/bilemezsinki-icon.png" alt="Bilemezsinki" class="w-7 h-7 object-contain hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.classList.add('hidden');" />
+            <span class="font-extrabold text-xs tracking-tight text-cyan-300">BS</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight text-white">BİLEMEZSİNKİ</span>
+            <span class="text-xs font-bold text-cyan-400">2.0</span>
+          </div>
+          <div class="text-[11px] text-slate-400 hidden sm:block">Gerçek para kullanılmaz · Ücretsiz tahmin et</div>
+        </div>
+      </div>
+
+      <!-- 5 NET ANA SEKME -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" role="tablist">
+        <button data-tab="tahmin" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Tahmin Et</button>
+        <button data-tab="kazan" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Kazan</button>
+        <button data-tab="topluluk" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Kopyala &amp; Sıralama</button>
+        <button data-tab="oduller" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ödüller</button>
+        <button data-tab="kasa" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Admin Kasa</button>
+      </nav>
+
+      <!-- BAKİYE HAPLARI & TEMA -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
+        <span id="topKp" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">85 KP</span>
+        <span id="topCh" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold">140 CH</span>
+        <span id="topRank" class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold">Rank #4</span>
+        <button id="btnThemeSwitch" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-cyan-400 cursor-pointer font-sans">
+          Mor/Turkuaz
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BİLDİRİM -->
+  <div class="max-w-[1400px] mx-auto px-3 sm:px-5 pt-3">
+    <div id="toast" class="hidden bg-[#151a30] border border-cyan-400/60 rounded-xl px-4 py-2.5 text-xs flex items-center justify-between gap-2 text-slate-100">
+      <span id="toastText"></span>
+      <button id="toastClose" class="text-slate-400 hover:text-white cursor-pointer">Kapat</button>
+    </div>
+  </div>
+
+  <!-- ANA 3 SÜTUNLU YERLEŞİM -->
+  <main class="max-w-[1400px] mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- ========================================================= -->
+    <!-- SOL SÜTUN: KATEGORİLER + HIZLI KAZAN MENÜSÜ -->
+    <!-- ========================================================= -->
+    <aside class="lg:col-span-2 space-y-4">
+      <!-- KATEGORİLER -->
+      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3 space-y-1.5">
+        <div class="text-xs font-bold text-slate-300 px-2 pb-1">Kategoriler</div>
+        <div id="categoryMenu" class="space-y-1"></div>
+      </div>
+
+      <!-- HIZLI KAZAN (HER EKRANDAN TEK TIK KAZANÇ) -->
+      <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl p-3 space-y-2 bs-glow">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-bold text-cyan-300">⚡ Hızlı Kazan</span>
+          <span id="blockMiniTimer" class="text-[11px] font-mono text-slate-400">10s</span>
+        </div>
+
+        <button id="quickWheel" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-cyan-400 text-xs transition cursor-pointer">
+          <span>🎡 Günlük Çark</span>
+          <span class="text-cyan-300 font-mono font-bold">+CH</span>
+        </button>
+
+        <button id="quickVideo" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400 text-xs transition cursor-pointer">
+          <span>▶ Video İzle</span>
+          <span class="text-emerald-400 font-mono font-bold">+15 CH</span>
+        </button>
+
+        <button id="quickOfferwall" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400 text-xs transition cursor-pointer">
+          <span>🎮 Oyun Görevi</span>
+          <span class="text-emerald-400 font-mono font-bold">+150 KP</span>
+        </button>
+
+        <button id="quickSurvey" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400 text-xs transition cursor-pointer">
+          <span>📋 3 Dk Anket</span>
+          <span class="text-emerald-400 font-mono font-bold">+90 KP</span>
+        </button>
+
+        <button id="quickConvert" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/40 hover:bg-cyan-500/20 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+          <span>⇄ KP → CH Çevir</span>
+          <span class="font-mono">25</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- ORTA SÜTUN: SEKMELERE GÖRE DEĞİŞEN ANA İÇERİK -->
+    <!-- ========================================================= -->
+    <section class="lg:col-span-7 space-y-4">
+
+      <!-- SEKME 1: TAHMİN ET -->
+      <div id="tab-tahmin" class="tab-panel space-y-4">
+        <!-- 7/24 KRİPTO ARENASI -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-white">7/24 Kripto Arenası</h2>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono">● CANLI</span>
+            </div>
+            <label class="flex items-center gap-2 text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-purple-500/50 cursor-pointer">
+              <input id="chkTurbo" type="checkbox" checked class="accent-cyan-400" />
+              <span class="text-slate-200 font-semibold">2x Turbo (Video)</span>
+            </label>
+          </div>
+          <div id="cryptoGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- GÜNÜN MAÇLARI & FİNANS BÜLTENİ -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="bulletinTitle" class="text-sm sm:text-base font-bold text-white">Günün Maçları &amp; Tahminler</h2>
+              <p class="text-xs text-slate-400">Seçimlere tıkla, sağdaki Kuponum kutusundan ücretsiz oyna.</p>
+            </div>
+            <span id="activeCatPill" class="text-xs px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-cyan-300">Tümü</span>
+          </div>
+          <div id="matchesList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- SEKME 2: KAZAN -->
+      <div id="tab-kazan" class="tab-panel hidden space-y-4">
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">Görev, Anket &amp; Cashback Duvarı</h2>
+              <p class="text-xs text-slate-400">Her onaylı görev sana <strong>Sanal KP + GP</strong> verir; kasaya otomatik <strong>%50 net kâr</strong> kilitler.</p>
+            </div>
+            <button id="btnSponsorDerbi" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:opacity-90 cursor-pointer">
+              Sponsorlu Derbiye Katıl (+120 GP)
+            </button>
+          </div>
+          <div id="earnTasks" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-white">Ücretsiz Sezon Yolu (Battle Pass)</span>
+            <span id="seasonLvl" class="font-mono text-cyan-300 font-bold">Sv. 4 / 20</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
+            <div id="seasonBar" class="h-full bg-gradient-to-r from-purple-500 to-cyan-400 transition-all duration-300" style="width: 45%"></div>
+          </div>
+          <div class="text-xs text-slate-400">Tahmin ve görev yaptıkça ücretsiz seviye atla, her seviyede +25 CH kazan.</div>
+        </div>
+      </div>
+
+      <!-- SEKME 3: KOPYALA & SIRALAMA -->
+      <div id="tab-topluluk" class="tab-panel hidden space-y-4">
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h2 class="text-sm sm:text-base font-bold">PRO Tahminci Kopya Kuponları</h2>
+          <p class="text-xs text-slate-400">Kısa video izleyerek usta tahmincinin kuponunu kopyala: Sen +25 GP, PRO Tahminci +35 GP alır.</p>
+          <div id="copyList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-bold">Ligsiz Tek Küresel Sıralama</h3>
+              <span id="poolBadge" class="text-xs font-mono text-emerald-400 font-bold">Havuz: 0 KP</span>
+            </div>
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-1.5">#</th>
+                  <th class="py-1.5">Oyuncu</th>
+                  <th class="py-1.5 text-right">Güç</th>
+                  <th class="py-1.5 text-right">Pay</th>
+                </tr>
+              </thead>
+              <tbody id="rankTable" class="font-mono tabular-nums"></tbody>
+            </table>
+            <button id="btnForceBlock" class="w-full py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-semibold cursor-pointer">
+              10 Dk KP Blok Dağıtımını Test Et
+            </button>
+          </div>
+
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold">Haftalık Klan Savaşı &amp; %25 Partner</h3>
+            <div id="clanList" class="space-y-2 text-xs"></div>
+            <div class="pt-2 border-t border-slate-800 flex gap-2">
+              <input type="text" readonly value="bilemezsinki.com/?ref=sen" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-300" />
+              <button id="btnSimRef" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold cursor-pointer">+1 Davet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 4: ÖDÜLLER -->
+      <div id="tab-oduller" class="tab-panel hidden space-y-4">
+        <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Sanal KP → CH Çevrim &amp; +18 KYC</h2>
+            <p class="text-xs text-slate-400">KP şu an %100 sanaldır (1 KP = 1 CH). İleride Sırbistan onayıyla kripto/token çıkışı açılabilir.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnConvert25" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold cursor-pointer">25 KP → 25 CH</button>
+            <button id="btnKycToggle" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold cursor-pointer">+18 KYC Doğrula</button>
+          </div>
+        </div>
+        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- SEKME 5: ADMIN KASA -->
+      <div id="tab-kasa" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[#12172b] border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Brüt Dış Gelir</div>
+            <div id="admGross" class="text-lg font-bold font-mono mt-1">$0.00</div>
+          </div>
+          <div class="bg-[#12172b] border border-emerald-500/50 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Senin Net Kasa Kârın</div>
+            <div id="admHouse" class="text-lg font-bold font-mono text-emerald-400 mt-1">$0.00</div>
+            <div id="admMargin" class="text-[11px] text-emerald-300">Net Marj: %0</div>
+          </div>
+          <div class="bg-[#12172b] border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Bekleyen KP Havuzu</div>
+            <div id="admPool" class="text-lg font-bold font-mono text-cyan-300 mt-1">0 KP</div>
+          </div>
+          <div class="bg-[#12172b] border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Rezerv (%10)</div>
+            <div id="admReserve" class="text-lg font-bold font-mono mt-1">$0.00</div>
+          </div>
+        </div>
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-center">
+            <h2 class="text-sm font-bold">10 Yıllık Değiştirilemez Kasa &amp; APML Defteri</h2>
+            <span class="text-xs text-emerald-400 font-semibold">Zarar Riski: %0 · 2× Kasa Kilidi</span>
+          </div>
+          <div id="admLog" class="space-y-1.5 text-xs font-mono text-slate-300"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SAĞ SÜTUN: KUPONUM (+ KALKAN) & 7 GÜNLÜK GİRİŞ SERİSİ -->
+    <!-- ========================================================= -->
+    <aside class="lg:col-span-3 space-y-4">
+      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Kuponum</h2>
+          <span id="slipCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-300">0 seçim</span>
+        </div>
+
+        <div id="slipItems" class="space-y-2 text-xs text-slate-400">
+          Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.
+        </div>
+
+        <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer text-xs">
+          <span>🛡️ <strong>Kupon Kalkanı</strong> <span class="text-slate-400">(Video)</span></span>
+          <input id="chkShield" type="checkbox" class="accent-cyan-400" />
+        </label>
+
+        <div class="pt-2 border-t border-slate-800 space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Toplam Oran</span>
+            <strong id="slipOdds" class="font-mono text-white">1.00x</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Tahmin Puanı (Ücretsiz)</span>
+            <strong class="font-mono text-cyan-300">50 CH</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Olası Kazanç</span>
+            <strong id="slipPotential" class="font-mono text-emerald-400">0 GP + 0 CH</strong>
+          </div>
+        </div>
+
+        <button id="btnPlayCoupon" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 font-extrabold text-xs hover:opacity-95 transition cursor-pointer">
+          KUPONU ONAYLA (ÜCRETSİZ)
+        </button>
+      </div>
+
+      <!-- 7 GÜNLÜK GİRİŞ SERİSİ -->
+      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">🔥 7 Günlük Giriş Serisi</h3>
+          <span id="streakLabel" class="text-xs font-mono text-cyan-300 font-bold">5 / 7</span>
+        </div>
+        <div id="streakBoxes" class="grid grid-cols-7 gap-1 text-center text-[11px] font-mono"></div>
+        <button id="btnStreakFreeze" class="w-full py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-semibold text-slate-200 cursor-pointer">
+          Bugünün Ödülünü Al / Seri Koru
+        </button>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    const KP_PER_USD = 100;
+    const SPLITS = {
+      offerwall:      { pool: 0.40, reserve: 0.10, house: 0.50, label: 'Offerwall/Anket' },
+      rewarded_video: { pool: 0.40, reserve: 0.10, house: 0.50, label: 'Ödüllü Video' },
+      b2b_sponsor:    { pool: 0.35, reserve: 0.10, house: 0.55, label: 'B2B Sponsor' }
+    };
+
+    const CATEGORIES = [
+      { id: 'Tümü', label: 'Tümü', icon: '✦' },
+      { id: 'Kripto', label: 'Kripto 15dk', icon: '🔥' },
+      { id: 'Futbol', label: 'Futbol', icon: '⚽' },
+      { id: 'Basketbol', label: 'Basketbol', icon: '🏀' },
+      { id: 'Voleybol', label: 'Voleybol', icon: '🏐' },
+      { id: 'E-Spor', label: 'E-Spor', icon: '🎮' },
+      { id: 'Döviz', label: 'Döviz & Gündem', icon: '📈' }
+    ];
+
+    const state = {
+      theme: 'purple',
+      activeCategory: 'Tümü',
+      kycVerified: false,
+      blockCountdown: 10,
+      blockNum: 1048,
+      seasonXp: 45,
+      seasonLevel: 4,
+      treasury: { gross: 0, poolUsd: 0, reserve: 0, house: 0 },
+      slip: [],
+      logs: [],
+      users: [
+        { id: 'u1', name: 'GoaldirMaster (PRO)', power: 3800, ch: 900, kp: 410 },
+        { id: 'u2', name: 'BTC_Kahini (PRO)', power: 2600, ch: 700, kp: 280 },
+        { id: 'u3', name: 'AnatolianBets', power: 1450, ch: 420, kp: 150 },
+        { id: 'me', name: 'Sen', power: 980, ch: 140, kp: 85, isMe: true, streak: 5, refs: 2 }
+      ],
+      cryptos: [
+        { symbol: 'BTC', name: 'BTC / USDT', price: 92480, chg: '+2.4%', upPct: 74, pts: [22, 18, 20, 14, 15, 10, 8] },
+        { symbol: 'ETH', name: 'ETH / USDT', price: 3425, chg: '+1.8%', upPct: 62, pts: [20, 22, 17, 19, 14, 13, 11] },
+        { symbol: 'SOL', name: 'SOL / USDT', price: 218.4, chg: '-0.9%', upPct: 58, pts: [12, 14, 16, 15, 19, 18, 21] },
+        { symbol: 'TON', name: 'TON / USDT', price: 6.48, chg: '+5.2%', upPct: 71, pts: [23, 20, 18, 15, 13, 10, 7] }
+      ],
+      matches: [
+        { id: 'm1', cat: 'Futbol', league: 'Trendyol Süper Lig · 21:00', title: 'Galatasaray — Fenerbahçe', options: [{ k: 'MS 1', o: 2.05 }, { k: 'X', o: 3.60 }, { k: 'MS 2', o: 3.10 }, { k: 'KG Var', o: 1.55 }] },
+        { id: 'm2', cat: 'Futbol', league: 'UEFA Şampiyonlar Ligi · 22:00', title: 'Real Madrid — Bayern Münih', options: [{ k: 'MS 1', o: 2.10 }, { k: 'X', o: 3.40 }, { k: 'MS 2', o: 2.95 }] },
+        { id: 'm3', cat: 'Basketbol', league: 'EuroLeague · 21:45', title: 'Fenerbahçe Beko — Real Madrid', options: [{ k: 'MS 1', o: 1.85 }, { k: 'MS 2', o: 1.95 }] },
+        { id: 'm4', cat: 'Voleybol', league: 'Sultanlar Ligi · 19:00', title: 'VakıfBank — Eczacıbaşı', options: [{ k: 'MS 1', o: 1.72 }, { k: 'MS 2', o: 2.10 }] },
+        { id: 'm5', cat: 'E-Spor', league: 'VCT Valorant · 20:30', title: 'FUT Esports — Fnatic', options: [{ k: 'MS 1', o: 2.25 }, { k: 'MS 2', o: 1.62 }] },
+        { id: 'm6', cat: 'Döviz', league: 'Hızlı Finans · Gün Sonu', title: 'Euro 56 TRY Üstünde Kapanır mı?', options: [{ k: 'EVET', o: 2.30 }, { k: 'HAYIR', o: 1.65 }] }
+      ],
+      tasks: [
+        { id: 't1', title: 'Mobil Oyun: 5. Seviyeye Ulaş (Offerwall)', gross: 3.00, gp: 150, done: false },
+        { id: 't2', title: '3 Dakikalık Marka Anketi (Survey Wall)', gross: 1.50, gp: 90, done: false },
+        { id: 't3', title: 'VPN / Dijital Ürün Cashback Görevi', gross: 6.00, gp: 260, done: false }
+      ],
+      copyCoupons: [
+        { id: 'c1', authorId: 'u1', author: 'GoaldirMaster', title: 'Derbi + BTC 3\'lü Kombo', odds: 5.10, copies: 48 },
+        { id: 'c2', authorId: 'u2', author: 'BTC_Kahini', title: 'ETH & SOL Gece Kapanış', odds: 3.45, copies: 31 }
+      ],
+      clans: [
+        { name: 'Anatolian Nodes', members: 14, power: 18420, rewardKp: 5000 },
+        { name: 'ForgeSquad TR (Senin Klanın)', members: 11, power: 15930, rewardKp: 3000, mine: true },
+        { name: 'CyberHash', members: 9, power: 11200, rewardKp: 1500 }
+      ],
+      shop: [
+        { id: 'vp', title: 'Valorant 375 VP', mode: 'ch', price: 100, tag: 'Anında Kod · %10 Toptan İskonto' },
+        { id: 'steam', title: 'Steam $5 Kodu', mode: 'ch', price: 180, tag: 'Anında Dijital Kod' },
+        { id: 'tkt', title: 'Haftalık Çekiliş Bileti', mode: 'ch', price: 25, tag: 'CH Yakımı ($0 Maliyet)' },
+        { id: 'kp_pack', title: 'Özel PRO Rozet & 500 CH', mode: 'kp', price: 100, tag: 'Sanal KP Mağaza Paketi' }
+      ]
+    };
+
+    const me = () => state.users.find(u => u.isMe);
+    function toast(msg) {
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toast').classList.remove('hidden');
+    }
+    document.getElementById('toastClose').addEventListener('click', () => document.getElementById('toast').classList.add('hidden'));
+
+    function addXp(amount) {
+      state.seasonXp += amount;
+      while (state.seasonXp >= 100 && state.seasonLevel < 20) {
+        state.seasonXp -= 100;
+        state.seasonLevel += 1;
+        me().ch += 25;
+        toast(`Sezon Yolu Seviye ${state.seasonLevel} açıldı! +25 CH ödül eklendi.`);
+      }
+    }
+
+    function addRevenue(channel, gross, directUser = null) {
+      const s = SPLITS[channel];
+      const playerUsd = +(gross * s.pool).toFixed(4);
+      const reserve = +(gross * s.reserve).toFixed(4);
+      const house = +(gross - playerUsd - reserve).toFixed(4);
+      let directKp = 0;
+      let poolUsd = playerUsd;
+      if (channel === 'offerwall' && directUser) {
+        const directUsd = +(playerUsd * 0.60).toFixed(4);
+        poolUsd = +(playerUsd - directUsd).toFixed(4);
+        directKp = Math.round(directUsd * KP_PER_USD);
+        directUser.kp += directKp;
+      }
+      state.treasury.gross = +(state.treasury.gross + gross).toFixed(4);
+      state.treasury.poolUsd = +(state.treasury.poolUsd + poolUsd).toFixed(4);
+      state.treasury.reserve = +(state.treasury.reserve + reserve).toFixed(4);
+      state.treasury.house = +(state.treasury.house + house).toFixed(4);
+      state.logs.unshift(`[GELİR] ${s.label} +$${gross.toFixed(2)} → Kasa +$${house.toFixed(2)} | Havuz +${Math.round(poolUsd * KP_PER_USD)} KP${directKp ? ` | Direkt +${directKp} KP` : ''}`);
+      state.logs = state.logs.slice(0, 12);
+    }
+
+    function getRanked() {
+      const sorted = [...state.users].sort((a, b) => b.power - a.power);
+      const total = sorted.reduce((s, u) => s + u.power, 0);
+      return sorted.map((u, i) => ({ ...u, rank: i + 1, share: total > 0 ? (u.power / total) * 100 : 0, total }));
+    }
+
+    function distributeBlock() {
+      if (state.treasury.poolUsd < 0.01) return;
+      const totalKp = Math.round(state.treasury.poolUsd * KP_PER_USD);
+      const ranked = getRanked();
+      ranked.forEach(r => {
+        const u = state.users.find(x => x.id === r.id);
+        u.kp += Math.max(1, Math.round(totalKp * (r.power / r.total)));
+      });
+      state.treasury.poolUsd = 0;
+      state.blockNum += 1;
+      state.logs.unshift(`[BLOK #${state.blockNum}] ${totalKp} Sanal KP tek küresel sıralamaya dağıtıldı.`);
+      state.logs = state.logs.slice(0, 12);
+      render();
+    }
+
+    function sparklineSvg(pts, isDown) {
+      const coords = pts.map((y, i) => `${i * 18},${y}`).join(' ');
+      const stroke = isDown ? '#f87171' : '#22d3ee';
+      return `<svg viewBox="0 0 108 26" class="w-full h-7"><polyline fill="none" stroke="${stroke}" stroke-width="2" points="${coords}" /></svg>`;
+    }
+
+    function render() {
+      const ranked = getRanked();
+      const myRow = ranked.find(u => u.isMe);
+      const u = me();
+      const t = state.treasury;
+
+      document.getElementById('topKp').textContent = `${u.kp} KP`;
+      document.getElementById('topCh').textContent = `${u.ch} CH`;
+      document.getElementById('topRank').textContent = `Rank #${myRow.rank}`;
+      document.getElementById('seasonLvl').textContent = `Sv. ${state.seasonLevel} / 20`;
+      document.getElementById('seasonBar').style.width = `${state.seasonXp}%`;
+      document.getElementById('poolBadge').textContent = `Havuz: ${Math.round(t.poolUsd * KP_PER_USD)} KP`;
+      document.getElementById('streakLabel').textContent = `${u.streak} / 7`;
+      document.getElementById('activeCatPill').textContent = state.activeCategory;
+
+      // Sol Kategoriler
+      const cm = document.getElementById('categoryMenu');
+      cm.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const act = state.activeCategory === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
+          act ? 'bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold' : 'text-slate-300 hover:bg-slate-800/70 border border-transparent'
+        }`;
+        btn.innerHTML = `<span>${cat.icon}</span><span>${cat.label}</span>`;
+        btn.addEventListener('click', () => {
+          state.activeCategory = cat.id;
+          openTab('tahmin');
+          render();
+        });
+        cm.appendChild(btn);
+      });
+
+      // 7 Günlük Seri
+      document.getElementById('streakBoxes').innerHTML = [1,2,3,4,5,6,7].map(d => `
+        <div class="py-1.5 rounded-lg border ${d <= u.streak ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-bold' : 'bg-slate-900 border-slate-800 text-slate-500'}">
+          ${d <= u.streak ? '✓' : d}
+        </div>
+      `).join('');
+
+      // Kripto Kartları
+      const cg = document.getElementById('cryptoGrid');
+      cg.innerHTML = '';
+      state.cryptos.forEach(c => {
+        const isDown = c.chg.startsWith('-');
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-cyan-500/50 transition space-y-2';
+        div.innerHTML = `
+          <div class="flex justify-between items-start">
+            <div class="text-xs font-bold text-white">${c.name}</div>
+            <span class="text-[11px] font-mono ${isDown ? 'text-rose-400' : 'text-emerald-400'}">${c.chg}</span>
+          </div>
+          <div class="text-sm font-extrabold font-mono text-white">$${c.price.toLocaleString('en-US')}</div>
+          ${sparklineSvg(c.pts, isDown)}
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span class="text-emerald-400">%${c.upPct} Boğa</span>
+              <span class="text-rose-400">%${100 - c.upPct} Ayı</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-rose-500/40 overflow-hidden">
+              <div class="h-full bg-emerald-400" style="width:${c.upPct}%"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <button type="button" class="up py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-extrabold cursor-pointer">▲ YÜKSELİR</button>
+            <button type="button" class="dn py-1.5 rounded-lg bg-rose-500 text-white text-[11px] font-extrabold cursor-pointer">▼ DÜŞER</button>
+          </div>
+        `;
+        const play = (dir) => {
+          const turbo = document.getElementById('chkTurbo').checked;
+          if (turbo) addRevenue('rewarded_video', 0.025);
+          const won = Math.random() > 0.42;
+          const gain = won ? (turbo ? 280 : 140) : 15;
+          u.power += gain;
+          if (won) u.ch += 15;
+          addXp(25);
+          c.price = +(c.price * (1 + (Math.random() - 0.5) * 0.01)).toFixed(c.price > 100 ? 2 : 3);
+          c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
+          toast(`${c.symbol} ${dir}: ${won ? 'BİLDİN!' : 'Katılım'} +${gain} GP · +25 Sezon XP`);
+          render();
+        };
+        div.querySelector('.up').addEventListener('click', () => play('YÜKSELİR'));
+        div.querySelector('.dn').addEventListener('click', () => play('DÜŞER'));
+        cg.appendChild(div);
+      });
+
+      // Kategoriye göre filtrelenmiş Maçlar
+      const filteredMatches = (state.activeCategory === 'Tümü' || state.activeCategory === 'Kripto')
+        ? state.matches
+        : state.matches.filter(m => m.cat === state.activeCategory);
+
+      const ml = document.getElementById('matchesList');
+      ml.innerHTML = '';
+      filteredMatches.forEach(m => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+        row.innerHTML = `
+          <div>
+            <div class="text-[11px] text-slate-400">${m.league}</div>
+            <div class="text-xs font-bold text-white mt-0.5">${m.title}</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${m.options.map(op => {
+              const picked = state.slip.some(s => s.matchId === m.id && s.k === op.k);
+              return `<button type="button" data-k="${op.k}" data-o="${op.o}" class="pick-btn px-2.5 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition ${
+                picked ? 'bg-cyan-400 text-slate-950 border-cyan-300 font-bold' : 'bg-[#161c33] border-slate-700 text-slate-200 hover:border-cyan-400'
+              }">${op.k} <span class="opacity-80">(${op.o.toFixed(2)})</span></button>`;
+            }).join('')}
+          </div>
+        `;
+        row.querySelectorAll('.pick-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.slip = state.slip.filter(s => s.matchId !== m.id);
+            state.slip.push({ matchId: m.id, title: m.title, k: b.dataset.k, o: Number(b.dataset.o) });
+            render();
+          });
+        });
+        ml.appendChild(row);
+      });
+
+      // Kuponum
+      document.getElementById('slipCount').textContent = `${state.slip.length} seçim`;
+      const odds = state.slip.reduce((a, s) => a * s.o, 1);
+      document.getElementById('slipOdds').textContent = `${odds.toFixed(2)}x`;
+      document.getElementById('slipPotential').textContent = state.slip.length
+        ? `+${Math.round(100 * odds)} GP + ${Math.round(odds * 20)} CH`
+        : '0 GP + 0 CH';
+      document.getElementById('slipItems').innerHTML = state.slip.length
+        ? state.slip.map(s => `<div class="p-2 rounded-lg bg-slate-900 border border-slate-800 flex justify-between text-slate-200"><span>${s.title}</span><strong class="font-mono text-cyan-300">${s.k} (${s.o})</strong></div>`).join('')
+        : 'Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.';
+
+      // Görevler
+      const et = document.getElementById('earnTasks');
+      et.innerHTML = '';
+      state.tasks.forEach(tk => {
+        const directKp = Math.round(tk.gross * 0.40 * 0.60 * KP_PER_USD);
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-white">${tk.title}</div>
+            <div class="text-xs text-slate-400">Ödül: <strong class="text-cyan-300">+${directKp} KP</strong> + ${tk.gp} GP · <span class="text-emerald-400">Kasa Net Kâr: +$${(tk.gross * 0.5).toFixed(2)}</span></div>
+          </div>
+          <button type="button" class="do-task px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${tk.done ? 'bg-slate-800 text-slate-500' : 'bg-cyan-400 text-slate-950'}" ${tk.done ? 'disabled' : ''}>
+            ${tk.done ? 'Tamamlandı' : 'Görevi Yap'}
+          </button>
+        `;
+        div.querySelector('.do-task').addEventListener('click', () => {
+          tk.done = true;
+          addRevenue('offerwall', tk.gross, u);
+          u.power += tk.gp;
+          addXp(35);
+          toast(`Görev onaylandı! +${directKp} Sanal KP + ${tk.gp} GP eklendi.`);
+          render();
+        });
+        et.appendChild(div);
+      });
+
+      // Kopya Kupon
+      const cl = document.getElementById('copyList');
+      cl.innerHTML = '';
+      state.copyCoupons.forEach(cc => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-white">${cc.title} <span class="font-mono text-cyan-300">(${cc.odds.toFixed(2)}x)</span></div>
+            <div class="text-xs text-slate-400">PRO: ${cc.author} · ${cc.copies} kopya</div>
+          </div>
+          <button type="button" class="cp-btn px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold cursor-pointer">Video ile Kopyala</button>
+        `;
+        div.querySelector('.cp-btn').addEventListener('click', () => {
+          addRevenue('rewarded_video', 0.025);
+          cc.copies += 1;
+          u.power += 25;
+          const a = state.users.find(x => x.id === cc.authorId);
+          if (a) a.power += 35;
+          addXp(15);
+          toast(`Kupon kopyalandı! Sen +25 GP, ${cc.author} +35 GP aldı.`);
+          render();
+        });
+        cl.appendChild(div);
+      });
+
+      // Sıralama & Klanlar
+      document.getElementById('rankTable').innerHTML = ranked.map(r => `
+        <tr class="border-b border-slate-800/70 ${r.isMe ? 'text-cyan-300 font-bold' : 'text-slate-300'}">
+          <td class="py-2">#${r.rank}</td>
+          <td class="py-2 font-sans">${r.name}</td>
+          <td class="py-2 text-right">${r.power} GP</td>
+          <td class="py-2 text-right">${r.share.toFixed(1)}%</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('clanList').innerHTML = state.clans.map((cln, idx) => `
+        <div class="p-2.5 rounded-xl bg-[#0e1324] border ${cln.mine ? 'border-cyan-400/60' : 'border-slate-800'} flex justify-between items-center">
+          <div>
+            <div class="font-bold text-white">#${idx + 1} ${cln.name}</div>
+            <div class="text-slate-400">${cln.members} üye · ${cln.power.toLocaleString('tr-TR')} GP</div>
+          </div>
+          <span class="font-mono font-bold text-emerald-400">${cln.rewardKp} KP</span>
+        </div>
+      `).join('');
+
+      // Mağaza
+      document.getElementById('btnKycToggle').textContent = state.kycVerified ? '+18 KYC Doğrulandı ✓' : '+18 KYC Doğrula';
+      const sg = document.getElementById('shopGrid');
+      sg.innerHTML = '';
+      state.shop.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-[#12172b] border border-slate-800 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="text-sm font-bold text-white">${item.title}</div>
+            <div class="text-xs text-slate-400 mt-1">${item.tag}</div>
+          </div>
+          <button type="button" class="rdm-btn w-full py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+            ${item.price} ${item.mode.toUpperCase()} ile Al
+          </button>
+        `;
+        card.querySelector('.rdm-btn').addEventListener('click', () => {
+          if (item.mode === 'ch') {
+            if (u.ch < item.price) { toast(`Yetersiz CH (${item.price} CH gerekli).`); return; }
+            u.ch -= item.price;
+            state.logs.unshift(`[SHOP] ${item.title} (${item.price} CH) teslim edildi.`);
+            toast(`${item.title} teslim edildi!`);
+          } else {
+            if (u.kp < item.price) { toast(`Yetersiz KP (${item.price} KP gerekli).`); return; }
+            u.kp -= item.price;
+            u.ch += 500;
+            state.logs.unshift(`[SHOP-KP] ${item.title} (${item.price} Sanal KP) açıldı.`);
+            toast(`${item.title} hesabına tanımlandı!`);
+          }
+          render();
+        });
+        sg.appendChild(card);
+      });
+
+      // Admin Kasa
+      const margin = t.gross > 0 ? ((t.house / t.gross) * 100).toFixed(1) : '0.0';
+      document.getElementById('admGross').textContent = `$${t.gross.toFixed(2)}`;
+      document.getElementById('admHouse').textContent = `$${t.house.toFixed(2)}`;
+      document.getElementById('admMargin').textContent = `Net Marj: %${margin}`;
+      document.getElementById('admPool').textContent = `${Math.round(t.poolUsd * KP_PER_USD)} KP`;
+      document.getElementById('admReserve').textContent = `$${t.reserve.toFixed(2)}`;
+      document.getElementById('admLog').innerHTML = state.logs.map(l =>
+        `<div class="p-2 rounded-lg bg-[#0e1324] border border-slate-800">${l}</div>`
+      ).join('');
+    }
+
+    // Hızlı Kazan Sol Menü Butonları
+    document.getElementById('quickWheel').addEventListener('click', () => {
+      addRevenue('rewarded_video', 0.02);
+      const prizeCh = [15, 25, 40][Math.floor(Math.random() * 3)];
+      me().ch += prizeCh;
+      addXp(15);
+      toast(`🎡 Günlük Çark: +${prizeCh} CH kazandın! (Video reklam kasaya işlendi)`);
+      render();
+    });
+
+    document.getElementById('quickVideo').addEventListener('click', () => {
+      addRevenue('rewarded_video', 0.02);
+      me().ch += 15;
+      me().power += 10;
+      toast('▶ Hızlı Video tamamlandı: +15 CH ve +10 GP hesabına eklendi!');
+      render();
+    });
+
+    document.getElementById('quickOfferwall').addEventListener('click', () => { openTab('kazan'); toast('Oyun görevleri açıldı — tamamla ve +150 KP kazan!'); });
+    document.getElementById('quickSurvey').addEventListener('click', () => { openTab('kazan'); toast('3 Dk Anket duvarı açıldı!'); });
+
+    function convertKp(amt) {
+      const u = me();
+      if (u.kp < amt) { toast(`Yetersiz KP (${amt} KP gerekli).`); return; }
+      u.kp -= amt;
+      u.ch += amt;
+      state.logs.unshift(`[SANAL ÇEVRİM] ${amt} KP → ${amt} CH çevrildi.`);
+      toast(`⇄ ${amt} Sanal KP → ${amt} CH olarak hesabına aktarıldı!`);
+      render();
+    }
+    document.getElementById('quickConvert').addEventListener('click', () => convertKp(25));
+    document.getElementById('btnConvert25').addEventListener('click', () => convertKp(25));
+
+    // Diğer Etkileşimler
+    document.getElementById('btnThemeSwitch').addEventListener('click', () => {
+      const body = document.getElementById('appBody');
+      state.theme = state.theme === 'purple' ? 'gold' : 'purple';
+      body.classList.toggle('theme-purple', state.theme === 'purple');
+      body.classList.toggle('theme-gold', state.theme === 'gold');
+      document.getElementById('btnThemeSwitch').textContent = state.theme === 'purple' ? 'Mor/Turkuaz' : 'Yeşil/Altın';
+    });
+
+    document.getElementById('btnPlayCoupon').addEventListener('click', () => {
+      if (!state.slip.length) { toast('Önce ortadaki maçlardan en az 1 seçim yap.'); return; }
+      const u = me();
+      const odds = state.slip.reduce((a, s) => a * s.o, 1);
+      const shield = document.getElementById('chkShield').checked;
+      if (shield) addRevenue('rewarded_video', 0.03);
+      const won = Math.random() > 0.45;
+      const gp = won ? Math.round(100 * odds) : (shield ? 85 : 15);
+      u.power += gp;
+      if (won) u.ch += Math.round(odds * 20);
+      addXp(30);
+      state.slip = [];
+      toast(won ? `Kupon TUTTU! +${gp} GP kazandın!` : (shield ? `🛡️ Kupon Kalkanı korudu! +85 GP` : `Kupon tutmadı, +15 GP katılım eklendi.`));
+      render();
+    });
+
+    document.getElementById('btnStreakFreeze').addEventListener('click', () => {
+      addRevenue('rewarded_video', 0.02);
+      me().streak = Math.min(7, me().streak + 1);
+      me().kp += 10;
+      toast('🔥 Günlük seri ödülü alındı (+10 KP) ve serin korundu!');
+      render();
+    });
+
+    document.getElementById('btnSponsorDerbi').addEventListener('click', () => {
+      addRevenue('b2b_sponsor', 25.0);
+      me().power += 120;
+      addXp(30);
+      toast('Sponsorlu Derbiye katıldın (+120 GP)! B2B geliri kasaya ve KP havuzuna işlendi.');
+      render();
+    });
+
+    document.getElementById('btnSimRef').addEventListener('click', () => {
+      me().refs += 1;
+      me().power += 80;
+      toast('Yeni partner daveti kaydedildi: +80 GP ve %25 gelir ortağı aktif!');
+      render();
+    });
+
+    document.getElementById('btnForceBlock').addEventListener('click', distributeBlock);
+    document.getElementById('btnKycToggle').addEventListener('click', () => {
+      state.kycVerified = true;
+      toast('+18 KYC doğrulandı!');
+      render();
+    });
+
+    setInterval(() => {
+      state.blockCountdown -= 1;
+      if (state.blockCountdown <= 0) {
+        state.blockCountdown = 10;
+        distributeBlock();
+      }
+      document.getElementById('blockMiniTimer').textContent = `${state.blockCountdown}s`;
+    }, 1000);
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    function openTab(id) {
+      tabs.forEach(b => {
+        const act = b.dataset.tab === id;
+        b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ' +
+          (act ? 'bg-cyan-400/15 text-cyan-300 border border-cyan-400/50'
+               : 'text-slate-300 hover:text-white border border-transparent');
+      });
+      panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${id}`));
+    }
+    tabs.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+
+    addRevenue('b2b_sponsor', 40.0);
+    openTab('tahmin');
+    render();
+  </script>
+</body>
+</html>

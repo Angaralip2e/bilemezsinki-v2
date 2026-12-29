@@ -1,0 +1,318 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createSystemStore } from './db/store.js';
+import { getDatabaseConfig } from './db/pgAdapter.js';
+import { generateCryptoRounds } from './predictionBot.js';
+import { verifyWebhookSignature } from './addonEngine.js';
+import {
+  distributeGlobalBlock,
+  getGlobalRanking,
+  getTreasurySummary,
+  recordExternalRevenue,
+  requestLicensedPayout
+} from './services/revenueAndBlockService.js';
+import {
+  copyProCoupon,
+  playAndSettleCryptoRound,
+  processCouponSettledEvent
+} from './services/engagementService.js';
+import { BILEMEZSINKI_REWARD_CATALOG } from './config/rewardCatalog.js';
+import { redeemCatalogReward } from './services/shopRedeemService.js';
+import { fetchLiveCryptoPrices } from './services/marketFeedService.js';
+import {
+  appendAuditLog,
+  evaluateAmlRisk,
+  generateApmlComplianceReport,
+  verifyUserKyc
+} from './services/auditAndComplianceService.js';
+import { processOfferwallPostback } from './services/offerwallPostbackService.js';
+import {
+  activateStreakFreeze,
+  convertVirtualKpToCh,
+  getClanWarStandings,
+  registerPartnerReferral,
+  spinDailyWheel
+} from './services/growthService.js';
+import {
+  createSponsorCampaign,
+  getPublicMediaKit,
+  getSponsorReport,
+  trackSponsorInteraction
+} from './services/brandSponsorService.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', chunk => { raw += chunk; });
+    req.on('end', () => {
+      try {
+        resolve({ raw, json: raw ? JSON.parse(raw) : {} });
+      } catch (err) {
+        reject(new Error('Geçersiz JSON gövdesi.'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sendJson(res, statusCode, payload) {
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature'
+  });
+  res.end(JSON.stringify(payload));
+}
+
+export function createAddonServer({
+  store = createSystemStore(),
+  webhookSecret = process.env.WEBHOOK_SECRET || 'dev_bilemezsinki_secret',
+  offerwallSecret = process.env.OFFERWALL_SECRET || 'dev_offerwall_secret',
+  requireKycForWithdraw = true
+} = {}) {
+  if (store.treasury.grossRevenueUsd === 0) {
+    recordExternalRevenue(store, {
+      eventId: 'seed_b2b_launch',
+      channel: 'b2b_sponsor',
+      grossUsd: 40,
+      note: 'Açılış Sponsorlu Kripto Turu'
+    });
+  }
+
+  return http.createServer(async (req, res) => {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature'
+      });
+      res.end();
+      return;
+    }
+
+    const url = new URL(req.url || '/', 'http://localhost');
+
+    try {
+      if (req.method === 'GET' && url.pathname === '/') {
+        if (fs.existsSync(PUBLIC_INDEX)) {
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.end(fs.readFileSync(PUBLIC_INDEX, 'utf8'));
+          return;
+        }
+        return sendJson(res, 200, { ok: true, service: 'Bilemezsinki 2.0 API' });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/health') {
+        const treasury = getTreasurySummary(store);
+        return sendJson(res, 200, {
+          ok: true,
+          isSolvent: treasury.isSolvent,
+          blockNumber: store.blockNumber,
+          kpMode: process.env.KP_MODE || 'virtual',
+          db: getDatabaseConfig()
+        });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/market/prices') {
+        const feed = await fetchLiveCryptoPrices();
+        return sendJson(res, 200, { ok: true, ...feed });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/growth/clans') {
+        return sendJson(res, 200, { ok: true, clans: getClanWarStandings(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/convert-kp') {
+        const { json } = await readJsonBody(req);
+        const result = convertVirtualKpToCh(store, json);
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/spin-wheel') {
+        const { json } = await readJsonBody(req);
+        const result = spinDailyWheel(store, json);
+        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/streak-freeze') {
+        const { json } = await readJsonBody(req);
+        const result = activateStreakFreeze(store, json);
+        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/referral') {
+        const { json } = await readJsonBody(req);
+        const result = registerPartnerReferral(store, json);
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/sponsors/media-kit') {
+        return sendJson(res, 200, { ok: true, mediaKit: getPublicMediaKit(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/sponsors/campaigns') {
+        const { json } = await readJsonBody(req);
+        const result = createSponsorCampaign(store, json);
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/sponsors/track') {
+        const { json } = await readJsonBody(req);
+        const result = trackSponsorInteraction(store, json);
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/sponsors/report') {
+        const campaignId = url.searchParams.get('campaignId');
+        const result = getSponsorReport(store, campaignId);
+        return sendJson(res, result.ok ? 200 : 404, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/state') {
+        return sendJson(res, 200, {
+          rounds: generateCryptoRounds({ durationMinutes: 15 }),
+          ranking: getGlobalRanking(store),
+          copyCoupons: store.copyCoupons,
+          treasury: getTreasurySummary(store),
+          recentBlocks: store.ledgers.blocks.slice(0, 6),
+          recentRevenue: store.ledgers.revenue.slice(-8).reverse()
+        });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/admin/apml-report') {
+        return sendJson(res, 200, { ok: true, report: generateApmlComplianceReport(store) });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/widget.js') {
+        res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+        res.end(`
+(function(){
+  var el = document.getElementById('bs-crypto-addon');
+  if(!el) return;
+  el.innerHTML = '<div style="padding:12px;border:1px solid #334155;border-radius:12px;font-family:sans-serif;">' +
+    '<strong>Bilemezsinki Kripto Kazanç Eklentisi</strong> — API Bağlı (Sırbistan AML/KYC Uyumlu · Tek Küresel Havuz)</div>';
+})();`);
+        return;
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/kyc/verify') {
+        const { json } = await readJsonBody(req);
+        const result = verifyUserKyc(store, json);
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/postback/offerwall') {
+        const { raw, json } = await readJsonBody(req);
+        const sig = req.headers['x-offerwall-signature'];
+        const result = processOfferwallPostback(store, {
+          rawBody: raw,
+          signature: sig,
+          secret: offerwallSecret,
+          payload: json
+        });
+        return sendJson(res, result.statusCode || 200, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/rounds/play') {
+        const { json } = await readJsonBody(req);
+        const result = playAndSettleCryptoRound(store, json);
+        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/copy-coupon') {
+        const { json } = await readJsonBody(req);
+        const result = copyProCoupon(store, json);
+        return sendJson(res, result.ok === false ? 400 : 200, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/webhook/coupon-settled') {
+        const { raw, json } = await readJsonBody(req);
+        const sig = req.headers['x-bilemezsinki-signature'];
+        if (!verifyWebhookSignature(raw, sig, webhookSecret)) {
+          return sendJson(res, 401, { ok: false, reason: 'Geçersiz HMAC-SHA256 webhook imzası.' });
+        }
+        const result = processCouponSettledEvent(store, json);
+        return sendJson(res, 200, { ok: true, ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/revenue/record') {
+        const { json } = await readJsonBody(req);
+        const result = recordExternalRevenue(store, json);
+        return sendJson(res, 200, { ok: true, ...result });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/blocks/distribute') {
+        const { json } = await readJsonBody(req);
+        const result = distributeGlobalBlock(store, json);
+        if (result.ok) {
+          appendAuditLog(store, {
+            eventType: 'GLOBAL_BLOCK_DISTRIBUTED',
+            actorId: 'api',
+            payload: { blockNumber: result.block.blockNumber, distributedUsd: result.block.distributedUsd }
+          });
+        }
+        return sendJson(res, result.ok === false ? 400 : 200, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/withdraw') {
+        const { json } = await readJsonBody(req);
+        const user = store.users.get(json.userId);
+        if (requireKycForWithdraw && (!user || user.kycStatus !== 'VERIFIED')) {
+          return sendJson(res, 403, { ok: false, reason: 'Sırbistan AML/CFT uyumu gereği çekim öncesi +18 KYC doğrulaması zorunludur.' });
+        }
+        const risk = evaluateAmlRisk(store, {
+          userId: json.userId,
+          amountUsd: json.amountUsd,
+          deviceFingerprint: json.deviceFingerprint || '',
+          ipAddress: req.socket?.remoteAddress || ''
+        });
+        if (!risk.allowed) {
+          return sendJson(res, 403, { ok: false, reason: 'İşlem AML/çoklu hesap incelemesine alındı.', amlFlag: risk.flag });
+        }
+        const result = requestLicensedPayout(store, json);
+        if (result.ok) {
+          appendAuditLog(store, {
+            eventType: 'LICENSED_PAYOUT_QUEUED',
+            actorId: json.userId,
+            payload: result.withdrawal
+          });
+        }
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/shop/catalog') {
+        return sendJson(res, 200, { ok: true, items: BILEMEZSINKI_REWARD_CATALOG });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/shop/redeem') {
+        const { json } = await readJsonBody(req);
+        const result = redeemCatalogReward(store, json);
+        if (result.ok) {
+          appendAuditLog(store, {
+            eventType: 'SHOP_REWARD_REDEEMED',
+            actorId: json.userId,
+            payload: result.redemption
+          });
+        }
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      return sendJson(res, 404, { ok: false, reason: 'Uç nokta bulunamadı.' });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, reason: err.message || 'İstek hatası.' });
+    }
+  });
+}
+
+if (process.argv[1] && process.argv[1].endsWith('server.js')) {
+  const port = Number(process.env.PORT || 4040);
+  const server = createAddonServer();
+  server.listen(port, () => {
+    console.log(`Bilemezsinki Kripto Eklenti API hazır: http://localhost:${port}`);
+  });
+}
