@@ -108,3 +108,48 @@ export function validateL2Withdrawal({ balanceUsd, requestedUsd, walletAddress, 
     remainingUsd: Number((balanceUsd - amt).toFixed(4))
   };
 }
+
+/**
+ * bilemezsinki.com PRO Tahminci Gercek Yeterlilik Kurali:
+ * - Son 90 gunde en az 20 gecerli sonuclanmis kupon
+ * - En az %65 isabet orani
+ * - En az 7 farkli sonuc gunu
+ * - Iptal (VOID) kuponlar, kisa kripto turlari ve tekrar eden ayni secim kumeleri haric tutulur.
+ */
+export function evaluateProPredictorEligibility(coupons = [], nowMs = Date.now()) {
+  const cutoffMs = nowMs - 90 * 24 * 60 * 60 * 1000;
+  const seenSignatures = new Set();
+  const validCoupons = [];
+  const settlementDays = new Set();
+
+  for (const c of coupons) {
+    if (!c || (c.status !== 'WON' && c.status !== 'LOST')) continue;
+    if (c.isShortCryptoRound) continue;
+    const settledAtMs = new Date(c.settledAt).getTime();
+    if (!Number.isFinite(settledAtMs) || settledAtMs < cutoffMs) continue;
+
+    const sig = Array.isArray(c.selectionKeys)
+      ? [...c.selectionKeys].sort().join('|')
+      : String(c.id || '');
+    if (sig && seenSignatures.has(sig)) continue;
+    if (sig) seenSignatures.add(sig);
+
+    validCoupons.push(c);
+    settlementDays.add(new Date(settledAtMs).toISOString().slice(0, 10));
+  }
+
+  const wonCount = validCoupons.filter(c => c.status === 'WON').length;
+  const hitRatePct = validCoupons.length > 0 ? Number(((wonCount / validCoupons.length) * 100).toFixed(2)) : 0;
+  const uniqueDays = settlementDays.size;
+
+  const eligible = validCoupons.length >= 20 && hitRatePct >= 65 && uniqueDays >= 7;
+
+  return {
+    eligible,
+    validCount: validCoupons.length,
+    wonCount,
+    hitRatePct,
+    uniqueDays,
+    requirements: { minCoupons: 20, minHitRatePct: 65, minUniqueDays: 7 }
+  };
+}

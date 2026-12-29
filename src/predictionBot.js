@@ -57,3 +57,41 @@ export function settleCryptoPrediction({ startPrice, closePrice, pick, rewardPow
     gainedOverclockPct: won ? overclockGainPct : 0
   };
 }
+
+/**
+ * bilemezsinki.com Finans Hedef Asimi & 1.00 Void Kurali:
+ * - Izleme araligi [intervalStartMs, intervalEndMs) (baslangic dahil, bitis haric)
+ * - Hedefe esitlik asim sayilmaz (kesin buyuktur: highPrice > targetPrice)
+ * - Hedef asimi gerceklestikten sonra veya belirsiz aralikta yapilan secimler 1.00 oranla VOID olur.
+ */
+export function evaluateTargetBreachRound({
+  targetPrice,
+  highPrice,
+  pick = 'YES', // 'YES' | 'NO'
+  submittedAtMs,
+  breachDetectedAtMs = null,
+  intervalStartMs,
+  intervalEndMs,
+  rewardPower = 140
+}) {
+  if (submittedAtMs < intervalStartMs || submittedAtMs >= intervalEndMs) {
+    return { status: 'VOID', multiplier: 1.0, won: false, gainedPower: 0, reason: 'OUT_OF_INTERVAL' };
+  }
+
+  const breached = Number(highPrice) > Number(targetPrice); // esitlik asim sayilmaz
+
+  if (breached && breachDetectedAtMs !== null && submittedAtMs >= breachDetectedAtMs) {
+    return { status: 'VOID', multiplier: 1.0, won: false, gainedPower: 0, reason: 'SUBMITTED_AFTER_BREACH' };
+  }
+
+  const actual = breached ? 'YES' : 'NO';
+  const won = pick === actual;
+
+  return {
+    status: 'SETTLED',
+    actual,
+    won,
+    multiplier: won ? 1.8 : 0,
+    gainedPower: won ? rewardPower : 15
+  };
+}

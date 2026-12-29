@@ -127,16 +127,24 @@ export function registerPartnerReferral(store, { partnerId, referredUserId }) {
 }
 
 /**
- * Haftalik Klan Savasi Siralamasi
+ * Haftalik Klan Savasi Siralamasi (Pazartesi 00:00 Istanbul saati dongusu)
+ * bilemezsinki.com adalet formulu: Takim Puani = Toplam Katki / Sezon Basindaki Kadro Sayisi
  */
 export function getClanWarStandings(store) {
   const clans = [
-    { id: 'c_ana', name: 'Anatolian Nodes', members: 14, weeklyPower: 18420, bonusPoolKp: 5000 },
-    { id: 'c_fgs', name: 'ForgeSquad TR', members: 11, weeklyPower: 14950, bonusPoolKp: 3000 },
-    { id: 'c_cyb', name: 'CyberHash', members: 9, weeklyPower: 11200, bonusPoolKp: 1500 }
+    { id: 'c_ana', name: 'Anatolian Nodes', rosterSizeAtStart: 14, members: 14, weeklyPower: 18420, bonusPoolKp: 5000 },
+    { id: 'c_fgs', name: 'ForgeSquad TR', rosterSizeAtStart: 10, members: 11, weeklyPower: 14950, bonusPoolKp: 3000 },
+    { id: 'c_cyb', name: 'CyberHash', rosterSizeAtStart: 8, members: 9, weeklyPower: 12160, bonusPoolKp: 1500 }
   ];
   const me = store.users.get('u_demo');
   if (me) clans[1].weeklyPower += me.basePower;
-  clans.sort((a, b) => b.weeklyPower - a.weeklyPower);
-  return clans.map((c, idx) => ({ ...c, rank: idx + 1 }));
+
+  const scored = clans.map(c => ({
+    ...c,
+    fairTeamScore: Number((c.weeklyPower / Math.max(1, c.rosterSizeAtStart)).toFixed(2)),
+    cycleRule: 'Pazartesi 00:00 (UTC+3)'
+  }));
+
+  scored.sort((a, b) => b.fairTeamScore - a.fairTeamScore);
+  return scored.map((c, idx) => ({ ...c, rank: idx + 1 }));
 }
