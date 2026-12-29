@@ -22,9 +22,20 @@ services:
       DATABASE_URL: postgres://bs_admin:${POSTGRES_PASSWORD:-degistir_guclu_sifre}@postgres:5432/bilemezsinki
       WEBHOOK_SECRET: ${WEBHOOK_SECRET:-dev_bilemezsinki_secret}
       OFFERWALL_SECRET: ${OFFERWALL_SECRET:-dev_offerwall_secret}
-      KP_MODE: virtual
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-admin_kasa_gizli_sifre_degistir}
+      BLOCK_INTERVAL_MS: ${BLOCK_INTERVAL_MS:-600000}
+      SNAPSHOT_FILE: /app/data/store-snapshot.json
+      KP_MODE: ${KP_MODE:-virtual}
+    volumes:
+      - app_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4040/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     ports:
       - "4040:4040"
 
 volumes:
   pg_data:
+  app_data:

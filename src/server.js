@@ -47,6 +47,7 @@ import {
   getUserQuotaStatus,
   lockCryptoRoundSlot
 } from './services/quotaGuardService.js';
+import { createBlockScheduler } from './services/schedulerService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -81,8 +82,11 @@ export function createAddonServer({
   offerwallSecret = process.env.OFFERWALL_SECRET || 'dev_offerwall_secret',
   adminApiKey = process.env.ADMIN_API_KEY || '',
   requireKycForWithdraw = true,
-  snapshotFile = process.env.SNAPSHOT_FILE || ''
+  snapshotFile = process.env.SNAPSHOT_FILE || '',
+  autoStartScheduler = false,
+  blockIntervalMs = Number(process.env.BLOCK_INTERVAL_MS || 600000)
 } = {}) {
+  const startedAtMs = Date.now();
   const isAdminRequest = (req) => {
     if (!adminApiKey) return true; // Test/gelistirme modunda anahtar tanimlanmadiysa acik
     const key = req.headers['x-admin-key'];
@@ -104,7 +108,17 @@ export function createAddonServer({
     persist();
   }
 
-  return http.createServer(async (req, res) => {
+  let schedulerActive = false;
+  const scheduler = createBlockScheduler(store, {
+    intervalMs: blockIntervalMs,
+    onDistributed: () => persist()
+  });
+  if (autoStartScheduler) {
+    scheduler.start();
+    schedulerActive = true;
+  }
+
+  const server = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
         'Access-Control-Allow-Origin': '*',
@@ -140,6 +154,9 @@ export function createAddonServer({
         const treasury = getTreasurySummary(store);
         return sendJson(res, 200, {
           ok: true,
+          status: 'healthy',
+          uptimeSec: Math.floor((Date.now() - startedAtMs) / 1000),
+          schedulerActive,
           isSolvent: treasury.isSolvent,
           blockNumber: store.blockNumber,
           kpMode: process.env.KP_MODE || 'virtual',
@@ -461,12 +478,25 @@ export function createAddonServer({
       return sendJson(res, 400, { ok: false, reason: err.message || 'İstek hatası.' });
     }
   });
+
+  server.on('close', () => {
+    scheduler.stop();
+    schedulerActive = false;
+    persist();
+  });
+
+  return server;
 }
 
 if (process.argv[1] && process.argv[1].endsWith('server.js')) {
   const port = Number(process.env.PORT || 4040);
-  const server = createAddonServer();
+  const server = createAddonServer({ autoStartScheduler: true });
   server.listen(port, () => {
-    console.log(`Bilemezsinki Kripto Eklenti API hazır: http://localhost:${port}`);
+    console.log(`Bilemezsinki 2.0 API hazır: http://localhost:${port} (10 dk otomatik blok zamanlayıcısı aktif)`);
   });
+  const shutdown = () => {
+    server.close(() => process.exit(0));
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
 }

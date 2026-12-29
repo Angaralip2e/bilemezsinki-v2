@@ -4,7 +4,7 @@ import { appendAuditLog } from './auditAndComplianceService.js';
 /**
  * 10 Dakikalik Otomatik Tek Kuresel Blok Dagitim Zamanlayicisi (Gunde 144 Blok)
  */
-export function createBlockScheduler(store, { intervalMs = 10 * 60 * 1000, maxRatioOfPending = 1 / 144 } = {}) {
+export function createBlockScheduler(store, { intervalMs = 10 * 60 * 1000, maxRatioOfPending = 1 / 144, onDistributed = null } = {}) {
   let timer = null;
 
   function runOnce() {
@@ -22,6 +22,7 @@ export function createBlockScheduler(store, { intervalMs = 10 * 60 * 1000, maxRa
           recipientCount: result.block.recipientCount
         }
       });
+      if (typeof onDistributed === 'function') onDistributed(result);
     }
     return result;
   }
