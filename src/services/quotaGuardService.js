@@ -1,0 +1,95 @@
+export const DAILY_LIMITS = {
+  wheel: 3,   // Gunde en fazla 3 sans carki
+  video: 5,   // Gunde en fazla 5 hizli video odulu
+  streak: 1   // Gunde en fazla 1 giris serisi odulu
+};
+
+export const CRYPTO_ROUND_MS = 15 * 60 * 1000; // 15 dakika
+
+function getTurkeyDateKey(nowMs = Date.now()) {
+  // UTC+3 (Turkiye saati) gun anahtari: YYYY-MM-DD
+  return new Date(nowMs + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function getCryptoWindowId(nowMs = Date.now()) {
+  return Math.floor(nowMs / CRYPTO_ROUND_MS);
+}
+
+function ensureQuotaBucket(store, userId, nowMs = Date.now()) {
+  if (!store.quotas) store.quotas = new Map();
+  const dayKey = getTurkeyDateKey(nowMs);
+  const existing = store.quotas.get(userId);
+  if (!existing || existing.dayKey !== dayKey) {
+    const fresh = {
+      dayKey,
+      wheel: 0,
+      video: 0,
+      streak: 0,
+      cryptoLocks: {} // { BTC: windowId, ... }
+    };
+    store.quotas.set(userId, fresh);
+    return fresh;
+  }
+  return existing;
+}
+
+/**
+ * Gunluk kota kontrolu (wheel: 3, video: 5, streak: 1)
+ */
+export function consumeDailyQuota(store, { userId, action, nowMs = Date.now() }) {
+  const limit = DAILY_LIMITS[action];
+  if (!limit) return { ok: true };
+
+  const bucket = ensureQuotaBucket(store, userId, nowMs);
+  if (bucket[action] >= limit) {
+    const labels = { wheel: 'Günlük Şans Çarkı', video: 'Hızlı Video', streak: 'Günlük Giriş Serisi' };
+    return {
+      ok: false,
+      statusCode: 429,
+      reason: `${labels[action]} günlük limitin (${limit}/${limit}) doldu. Yarın 00:00’da yenilenir.`,
+      used: bucket[action],
+      limit
+    };
+  }
+
+  bucket[action] += 1;
+  return { ok: true, used: bucket[action], limit, remaining: limit - bucket[action] };
+}
+
+/**
+ * 15 dakikalik kripto turunda ayni coine yalnizca 1 tahmin kilidi
+ */
+export function lockCryptoRoundSlot(store, { userId, symbol, nowMs = Date.now() }) {
+  const bucket = ensureQuotaBucket(store, userId, nowMs);
+  const windowId = getCryptoWindowId(nowMs);
+  const key = String(symbol || 'BTC').toUpperCase();
+
+  if (bucket.cryptoLocks[key] === windowId) {
+    const nextWindowMs = (windowId + 1) * CRYPTO_ROUND_MS;
+    const remainSec = Math.max(1, Math.ceil((nextWindowMs - nowMs) / 1000));
+    const min = Math.floor(remainSec / 60);
+    const sec = remainSec % 60;
+    return {
+      ok: false,
+      statusCode: 429,
+      reason: `Bu 15 dakikalık ${key} turunda zaten tahmin yaptın. Yeni tur için ${min} dk ${sec} sn bekle.`,
+      retryAfterSec: remainSec
+    };
+  }
+
+  bucket.cryptoLocks[key] = windowId;
+  return { ok: true, symbol: key, windowId };
+}
+
+/**
+ * Kullanicinin gunluk kalan hak ozeti
+ */
+export function getUserQuotaStatus(store, userId, nowMs = Date.now()) {
+  const bucket = ensureQuotaBucket(store, userId, nowMs);
+  return {
+    dayKey: bucket.dayKey,
+    wheel: { used: bucket.wheel, limit: DAILY_LIMITS.wheel, remaining: Math.max(0, DAILY_LIMITS.wheel - bucket.wheel) },
+    video: { used: bucket.video, limit: DAILY_LIMITS.video, remaining: Math.max(0, DAILY_LIMITS.video - bucket.video) },
+    streak: { used: bucket.streak, limit: DAILY_LIMITS.streak, remaining: Math.max(0, DAILY_LIMITS.streak - bucket.streak) }
+  };
+}

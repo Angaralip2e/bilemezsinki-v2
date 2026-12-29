@@ -42,6 +42,11 @@ import {
   getSponsorReport,
   trackSponsorInteraction
 } from './services/brandSponsorService.js';
+import {
+  consumeDailyQuota,
+  getUserQuotaStatus,
+  lockCryptoRoundSlot
+} from './services/quotaGuardService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -151,16 +156,25 @@ export function createAddonServer({
         return sendJson(res, result.ok ? 200 : 400, result);
       }
 
+      if (req.method === 'GET' && url.pathname === '/api/user/quotas') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, { ok: true, quotas: getUserQuotaStatus(store, uid) });
+      }
+
       if (req.method === 'POST' && url.pathname === '/api/growth/spin-wheel') {
         const { json } = await readJsonBody(req);
+        const q = consumeDailyQuota(store, { userId: json.userId || 'u_demo', action: 'wheel' });
+        if (!q.ok) return sendJson(res, 429, q);
         const result = spinDailyWheel(store, json);
         persist();
-        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/watch-video') {
         const { json } = await readJsonBody(req);
         const userId = json.userId || 'u_demo';
+        const q = consumeDailyQuota(store, { userId, action: 'video' });
+        if (!q.ok) return sendJson(res, 429, q);
         const rev = recordExternalRevenue(store, {
           eventId: json.eventId || `vid_${Date.now()}_${Math.random()}`,
           channel: 'rewarded_video',
@@ -175,14 +189,16 @@ export function createAddonServer({
           user.lastActiveAt = new Date().toISOString();
         }
         persist();
-        return sendJson(res, 200, { ok: true, gainedCh: 15, gainedGp: 10, revenue: rev, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ok: true, gainedCh: 15, gainedGp: 10, quota: q, revenue: rev, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/streak-freeze') {
         const { json } = await readJsonBody(req);
+        const q = consumeDailyQuota(store, { userId: json.userId || 'u_demo', action: 'streak' });
+        if (!q.ok) return sendJson(res, 429, q);
         const result = activateStreakFreeze(store, json);
         persist();
-        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/referral') {
@@ -344,8 +360,11 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/rounds/play') {
         const { json } = await readJsonBody(req);
+        const lock = lockCryptoRoundSlot(store, { userId: json.userId || 'u_demo', symbol: json.symbol || 'BTC' });
+        if (!lock.ok) return sendJson(res, 429, lock);
         const result = playAndSettleCryptoRound(store, json);
-        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+        persist();
+        return sendJson(res, 200, { ...result, roundLock: lock, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/copy-coupon') {
