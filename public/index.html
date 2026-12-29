@@ -119,9 +119,12 @@
     body.theme-light .bg-\[\#111528\] { background-color: #eef2f6 !important; }
     body.theme-light .bg-slate-800,
     body.theme-light .bg-slate-800\/80,
-    body.theme-light .bg-slate-800\/90 { background-color: #f1f5f9 !important; color: #1e293b !important; }
+    body.theme-light .bg-slate-800\/90,
+    body.theme-light .bg-slate-900,
+    body.theme-light .bg-slate-900\/80,
+    body.theme-light .bg-slate-900\/90 { background-color: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
     body.theme-light header { background-color: var(--bg-header) !important; }
-    body.theme-light input, body.theme-light select { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    body.theme-light input, body.theme-light select, body.theme-light textarea { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
     body.theme-light .hero-dark-surface .text-white,
     body.theme-light .hero-dark-surface .text-slate-100,
     body.theme-light .hero-dark-surface .text-slate-200 { color: #f8fafc !important; }
@@ -1768,13 +1771,13 @@
     const CATEGORIES = [
       { id: 'Tümü', label: 'Tümü', icon: UI_ICONS.grid, tone: 'text-cyan-400' },
       { id: 'Son1Saat', label: 'Son 1 Saat', icon: UI_ICONS.clock, tone: 'text-rose-400' },
-      { id: 'Radarim', label: 'Benim Radarım', icon: UI_ICONS.star, tone: 'text-amber-400' },
+      { id: 'Radarim', label: 'Radarım', icon: UI_ICONS.star, tone: 'text-amber-400' },
       { id: 'Kripto', label: 'Kripto 15dk', icon: UI_ICONS.zap, tone: 'text-cyan-300' },
       { id: 'Futbol', label: 'Futbol', icon: UI_ICONS.football, tone: 'text-emerald-400' },
       { id: 'Basketbol', label: 'Basketbol', icon: UI_ICONS.basketball, tone: 'text-orange-400' },
       { id: 'Voleybol', label: 'Voleybol', icon: UI_ICONS.volleyball, tone: 'text-sky-400' },
       { id: 'E-Spor', label: 'E-Spor', icon: UI_ICONS.gamepad, tone: 'text-indigo-400' },
-      { id: 'Döviz', label: 'Döviz & Gündem', icon: UI_ICONS.trending, tone: 'text-teal-300' }
+      { id: 'Döviz', label: 'Döviz', icon: UI_ICONS.trending, tone: 'text-teal-300' }
     ];
 
     const state = {
@@ -2740,14 +2743,14 @@
           card.type = 'button';
           card.className = 'text-left p-3 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition space-y-2 cursor-pointer';
           card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${ch.tone}">${ch.icon}</span>
-                <span class="font-semibold text-white truncate">${ch.title}</span>
-              </span>
-              <span class="text-[10px] font-mono text-slate-400 whitespace-nowrap shrink-0">${ch.meta}</span>
+            <div class="flex items-start gap-2">
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${ch.tone}">${ch.icon}</span>
+              <span class="font-semibold text-white leading-snug">${ch.title}</span>
             </div>
-            <div class="text-[11px] font-mono text-emerald-400 font-semibold">${ch.reward}</div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span class="text-[11px] font-mono text-emerald-400 font-semibold">${ch.reward}</span>
+              <span class="text-[10px] font-mono text-slate-400 whitespace-nowrap">${ch.meta}</span>
+            </div>
           `;
           card.addEventListener('click', ch.action);
           mcEl.appendChild(card);
@@ -4817,13 +4820,13 @@
             <div>
               <div class="hero-dark-surface relative h-36 w-full overflow-hidden bg-[#070a10]">
                 <img src="${imgSrc}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-[#0e1324]/30 to-black/25"></div>
-                <span class="absolute top-2.5 left-2.5 max-w-[58%] truncate px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-amber-400/35 text-[10px] font-mono font-semibold text-amber-300">${escapeHtml(d.league)}</span>
-                <span data-derby-timer="${escapeHtml(d.id)}" data-closes-at="${escapeHtml(d.closesAt)}" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-slate-600/70 text-[10px] font-mono text-cyan-300 whitespace-nowrap">${formatRemainingShort(d.closesAt)}</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0e1324] via-[#0e1324]/25 to-black/20"></div>
+                <span data-derby-timer="${escapeHtml(d.id)}" data-closes-at="${escapeHtml(d.closesAt)}" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur border border-slate-600/70 text-[10px] font-mono text-cyan-300 whitespace-nowrap">${formatRemainingShort(d.closesAt)}</span>
                 <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur border border-emerald-400/35 text-[10px] font-mono font-semibold text-emerald-400">${picked ? `Kilitlendi: +${picked.pointsEarned} TP` : `+${ptsPreview} TP${boost2x ? ' (2x)' : ''}`}</span>
                 <span class="absolute bottom-2 right-2.5 text-[10px] font-mono text-slate-200 bg-black/60 backdrop-blur px-1.5 py-0.5 rounded">${d.totalVotes} oy</span>
               </div>
-              <div class="p-3.5 pb-2.5 space-y-2">
+              <div class="p-3.5 pb-2.5 space-y-1.5">
+                <div class="text-[10px] font-mono font-semibold text-amber-300">${escapeHtml(d.league)}</div>
                 <div class="text-[13px] font-bold text-white leading-snug">${escapeHtml(d.title)}</div>
                 <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden" title="En çok seçilen: ${escapeHtml(topOpt.key)} (%${topOpt.votePct})">
                   <div class="h-full rounded-full ${picked ? 'bg-emerald-400' : 'bg-teal-500'}" style="width:${topOpt.votePct}%"></div>
