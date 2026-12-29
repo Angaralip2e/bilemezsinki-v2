@@ -42,12 +42,30 @@ Site şu an kendi içinde eksiksiz çalışır; **gerçek dolar akışı** başl
 
 | Kanal | Ne İşe Yarar? | Önerilen Sağlayıcılar | `.env` Satırı |
 | :--- | :--- | :--- | :--- |
-| **1. Patron Kasası Kilidi** | Admin Kasa, net kâr ve sponsor başvurularını normal oyunculardan gizler | Kendiniz güçlü bir şifre belirlersiniz | `ADMIN_API_KEY=...` |
-| **2. Offerwall & Anket** | Oyun görevi / anket tamamlandıkça kasaya gerçek \$ girer (%50 net kâr) | **BitLabs, CPX Research, Torox, AyeT-Studios** | `OFFERWALL_SECRET=...` *(S2S Postback URL: `https://siteniz.com/api/postback/offerwall`)* |
-| **3. Ödüllü Video Reklam** | Günlük 15 video & 5 çark izlendikçe reklam geliri yazar (%50 net kâr) | **Google AdSense / AdMob / Unity / Appodeal** | `REWARDED_VIDEO_TAG_ID=...` |
-| **4. Spor Fikstür & E-Pin** | Telifsiz canlı maç skorları ve Valorant VP / Steam kodu teslimatı | **API-Football / Sportmonks** + resmi E-Pin tedarikçisi | `SPORTS_API_KEY=...` ve `EPIN_PROVIDER_API_KEY=...` |
+| **1. Patron Kasası Kilidi** | Admin Kasa, net kâr, göç aracı ve güvenlik kayıtlarını oyunculardan gizler | Kendiniz güçlü bir şifre belirlersiniz | `ADMIN_API_KEY=...` |
+| **2. Offerwall & Anket** | Oyun görevi / anket tamamlandıkça kasaya gerçek \$ girer (**%60 net kâr**, %10 rezerv, %22.5 KP havuzu, %7.5 CH & Partner fonu; 14–30 gün Hold) | **BitLabs, CPX Research, Torox** | `OFFERWALL_SECRET`, `BITLABS_SECRET`, `CPX_SECRET`, `TOROX_SECRET` |
+| **3. Ödüllü Video Reklam** | Günlük 15 video & 5 çark izlendikçe reklam geliri yazar (**%65 net kâr**, %10 rezerv, %17.5 KP havuzu, %7.5 CH & Partner fonu) | **Google AdSense / AdMob / Unity / Appodeal** | `REWARDED_VIDEO_TAG_ID=...`, `AD_SSV_SECRET=...` |
+| **4. Spor Fikstür & E-Pin** | Telifsiz canlı maç skorları (`ZERO_THIRD_PARTY_LOGOS`) ve 4× fon kilitli E-Pin teslimatı | **API-Football / özel metin JSON akışı** + resmi E-Pin tedarikçisi | `SPORTS_API_KEY=...`, `SPORTS_FEED_URL=...`, `EPIN_PROVIDER_API_KEY=...` |
 
-> **Önemli:** Üçüncü parti kulüp ve lig logoları **asla eklenmemelidir** (`ZERO_THIRD_PARTY_LOGOS` kuralı). Yalnızca metin bazlı maç/fikstür verisi kullanılır.
+> **Önemli:** Üçüncü parti kulüp ve lig logoları **asla eklenmemelidir** (`ZERO_THIRD_PARTY_LOGOS` kuralı). Canlı spor adaptörü `logo/crest/flag/image` alanlarını otomatik temizler ve yalnızca metin bazlı fikstür verisi döndürür.
+
+---
+
+## 3B. Faz 1–3 Canlı Bağlantı Uç Noktaları
+
+- **PostgreSQL Otomatik Senkronizasyon:** `DATABASE_URL` tanımlı ve `pg` paketi kuruluysa (`npm install pg`) sunucu açılışında şemayı otomatik uygular (`db/schema.sql`), son snapshot durumunu geri yükler ve her yazma işleminde kuyruklu olarak kaydeder.
+- **Bilemezsinki.com Göç & SSO Köprüsü:**
+  - `POST /api/admin/bridge/import-users` *(CSV veya JSON, `dryRun: true` ile önizleme, `maxChPerUser` tavan korumalı, karşılıksız USD üretmez)*
+  - `POST /api/admin/bridge/import-coupons` *(idempotent geçmiş kupon aktarımı)*
+  - `GET /api/admin/bridge/status` *(aktarılan üye/kupon sayıları ve hazır uç noktalar)*
+  - `POST /api/auth/sso/bilemezsinki` *(HMAC-SHA256 imzalı tek tıkla geçiş; `bs_<extId>` kimliğiyle aktarılan CH/GP birebir birleşir)*
+  - `POST /api/webhook/coupon-settled` *(ana siteden sonuçlanan kupon webhook'u)*
+- **Offerwall Sağlayıcı S2S GET Postback URL'leri:**
+  - Genel POST (HMAC-SHA256): `https://siteniz.com/api/postback/offerwall`
+  - **BitLabs** GET (HMAC-SHA1): `https://siteniz.com/api/postback/bitlabs`
+  - **CPX Research** GET (`MD5(trans_id-secret)`): `https://siteniz.com/api/postback/cpx`
+  - **Torox** GET (`MD5(oid-user_id-secret)`): `https://siteniz.com/api/postback/torox`
+- **Cloudflare Turnstile & Anti-Hile:** `.env` içinde `TURNSTILE_SITE_KEY` ve `TURNSTILE_SECRET_KEY` doldurulduğunda kayıt/ödül ekranlarında Turnstile otomatik açılır (`GET /api/config/public` yalnızca gizli olmayan istemci anahtarını paylaşır). `REQUIRE_AUTH=true` ve `STRICT_SECURITY=true` ile üretim korumaları aktiftir.
 
 ---
 
@@ -55,8 +73,8 @@ Site şu an kendi içinde eksiksiz çalışır; **gerçek dolar akışı** başl
 
 - **İlk Aşama (`KP_MODE=virtual`):**
   - Kullanıcıdan para yatırımı **yoktur** (%100 ücretsiz katılım).
-  - Kazançlar yalnızca **Sanal KP** ve **CH** üzerinden dijital kod (`/shop` E-Pin) olarak verilir.
+  - Kazançlar yalnızca **Sanal KP** ve **CH** üzerinden dijital kod (`/shop` E-Pin stok kasası, **4× gelir kilidi** ve **%7.5 CH fonu kilidi**) olarak verilir.
 - **İkinci Aşama (Sırbistan `d.o.o.` Şirketi & Onay Sonrası):**
   - Avukat onayı tamamlandıktan sonra `.env` içinde `KP_MODE=onchain` aktif edilir.
-  - Çekim öncesi **+18 KYC** ve **APML çoklu hesap/AML kontrolü** sunucuda zaten zorunlu kilitli olarak hazırdır.
-  - PostgreSQL içindeki `audit_log_10y` tablosunun (silinemez 10 yıllık yasal kayıt defteri) haftalık otomatik yedeğini buluta (S3/Backblaze) alın.
+  - Çekim öncesi **+18 KYC**, **Trust Score (>=40)** ve **APML çoklu hesap/AML kontrolü** sunucuda zaten zorunlu kilitli olarak hazırdır.
+  - PostgreSQL içindeki `audit_log_10y` ve `system_snapshots` tablolarının haftalık otomatik yedeğini buluta (S3/Backblaze) alın.

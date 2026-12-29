@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSystemStore } from './db/store.js';
-import { getDatabaseConfig } from './db/pgAdapter.js';
-import { loadStoreSnapshot, saveStoreSnapshot } from './db/persistence.js';
+import { connectPgPool, createPgSnapshotAdapter, getDatabaseConfig } from './db/pgAdapter.js';
+import { hydrateStoreState, loadStoreSnapshot, saveStoreSnapshot, serializeStoreState } from './db/persistence.js';
 import { generateCryptoRounds } from './predictionBot.js';
 import { verifyWebhookSignature } from './addonEngine.js';
 import {
@@ -105,6 +105,17 @@ import {
   verifyRewardedAdProof,
   verifyTurnstileToken
 } from './services/antiCheatService.js';
+import {
+  getBridgeStatus,
+  importLegacyCoupons,
+  importLegacyUsers
+} from './services/bilemezsinkiBridgeService.js';
+import {
+  processBitlabsGetPostback,
+  processCpxGetPostback,
+  processToroxGetPostback
+} from './services/offerwallProviderAdapters.js';
+import { fetchLiveSportsBulletin } from './services/sportsFeedAdapter.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -157,10 +168,25 @@ export function createAddonServer({
   rateLimitGeneral = 120,
   rateLimitSensitive = 30,
   snapshotFile = process.env.SNAPSHOT_FILE || '',
+  pgAdapter = null,
+  turnstileSiteKey = process.env.TURNSTILE_SITE_KEY || '',
+  bitlabsSecret = process.env.BITLABS_SECRET || '',
+  cpxSecret = process.env.CPX_SECRET || '',
+  toroxSecret = process.env.TOROX_SECRET || '',
+  sportsApiKey = process.env.SPORTS_API_KEY || '',
+  sportsFeedUrl = process.env.SPORTS_FEED_URL || '',
+  sportsFetch = globalThis.fetch,
   autoStartScheduler = false,
   blockIntervalMs = Number(process.env.BLOCK_INTERVAL_MS || 600000)
 } = {}) {
   const startedAtMs = Date.now();
+  const pgState = {
+    adapter: pgAdapter,
+    connected: Boolean(pgAdapter),
+    lastSavedAt: null,
+    lastError: null,
+    saveChain: Promise.resolve()
+  };
   const buildCorsHeaders = (req) => {
     const reqOrigin = req?.headers?.origin || '';
     const allowOrigin = allowedOrigins.length > 0
@@ -214,7 +240,21 @@ export function createAddonServer({
   if (snapshotFile) {
     loadStoreSnapshot(store, snapshotFile);
   }
-  const persist = () => { if (snapshotFile) saveStoreSnapshot(store, snapshotFile); };
+  const persist = () => {
+    if (snapshotFile) saveStoreSnapshot(store, snapshotFile);
+    if (pgState.adapter) {
+      const snapshotObj = serializeStoreState(store);
+      pgState.saveChain = pgState.saveChain
+        .then(() => pgState.adapter.saveSnapshot(snapshotObj))
+        .then(() => {
+          pgState.lastSavedAt = new Date().toISOString();
+          pgState.lastError = null;
+        })
+        .catch((err) => {
+          pgState.lastError = err.message || String(err);
+        });
+    }
+  };
 
   if (store.treasury.grossRevenueUsd === 0) {
     recordExternalRevenue(store, {
@@ -303,14 +343,40 @@ export function createAddonServer({
           isSolvent: treasury.isSolvent,
           blockNumber: store.blockNumber,
           kpMode: process.env.KP_MODE || 'virtual',
-          db: getDatabaseConfig(),
+          db: {
+            ...getDatabaseConfig(),
+            pgConnected: pgState.connected,
+            pgLastSavedAt: pgState.lastSavedAt,
+            pgError: pgState.lastError
+          },
           securityMode: {
             requireAuth,
             strictSecurity,
             turnstileEnabled: Boolean(turnstileSecret),
             adSsvEnabled: Boolean(adSsvSecret)
+          },
+          integrations: {
+            bitlabs: Boolean(bitlabsSecret),
+            cpx: Boolean(cpxSecret),
+            torox: Boolean(toroxSecret),
+            sportsLiveApi: Boolean(sportsApiKey || sportsFeedUrl),
+            turnstileClient: Boolean(turnstileSiteKey)
           }
         });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/config/public') {
+        return sendJson(res, 200, {
+          ok: true,
+          kpMode: process.env.KP_MODE || 'virtual',
+          requireAuth,
+          strictSecurity,
+          turnstileEnabled: Boolean(turnstileSecret),
+          turnstileSiteKey: turnstileSiteKey || '',
+          adSsvEnabled: Boolean(adSsvSecret),
+          sportsFeedMode: (sportsApiKey || sportsFeedUrl) ? 'live_api' : 'seed_fallback',
+          zeroThirdPartyLogos: true
+        }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/auth/register') {
@@ -703,7 +769,18 @@ export function createAddonServer({
         const category = url.searchParams.get('category') || 'Tümü';
         const q = url.searchParams.get('q') || '';
         const sort = url.searchParams.get('sort') || 'popular';
-        return sendJson(res, 200, getBulletinFeed(store, { userId: uid, category, q, sort }));
+        let eventsOverride = null;
+        let feedSource = 'seed_fallback';
+        if (sportsApiKey || sportsFeedUrl) {
+          const live = await fetchLiveSportsBulletin({
+            apiKey: sportsApiKey,
+            feedUrl: sportsFeedUrl,
+            fetchImpl: sportsFetch
+          });
+          eventsOverride = live.events;
+          feedSource = live.source;
+        }
+        return sendJson(res, 200, getBulletinFeed(store, { userId: uid, category, q, sort, eventsOverride, feedSource }));
       }
 
       if (req.method === 'POST' && url.pathname === '/api/bulletin/alarm') {
@@ -815,6 +892,39 @@ export function createAddonServer({
         });
         if (result.ok) persist();
         return sendJson(res, result.statusCode || 200, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/postback/bitlabs') {
+        const proto = req.headers['x-forwarded-proto'] || 'http';
+        const fullUrl = `${proto}://${req.headers.host || 'localhost'}${req.url || ''}`;
+        const result = processBitlabsGetPostback(store, {
+          searchParams: url.searchParams,
+          fullUrl,
+          bitlabsSecret,
+          internalOfferwallSecret: offerwallSecret
+        });
+        if (result.ok) persist();
+        return sendJson(res, result.statusCode || 200, result, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/postback/cpx') {
+        const result = processCpxGetPostback(store, {
+          searchParams: url.searchParams,
+          cpxSecret,
+          internalOfferwallSecret: offerwallSecret
+        });
+        if (result.ok) persist();
+        return sendJson(res, result.statusCode || 200, result, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/postback/torox') {
+        const result = processToroxGetPostback(store, {
+          searchParams: url.searchParams,
+          toroxSecret,
+          internalOfferwallSecret: offerwallSecret
+        });
+        if (result.ok) persist();
+        return sendJson(res, result.statusCode || 200, result, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/rounds/play') {
@@ -1017,11 +1127,69 @@ export function createAddonServer({
         return sendJson(res, result.ok ? 200 : 400, result);
       }
 
+      if (req.method === 'GET' && url.pathname === '/api/admin/bridge/status') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
+        const proto = req.headers['x-forwarded-proto'] || 'http';
+        const baseUrl = req.headers.host ? `${proto}://${req.headers.host}` : '';
+        return sendJson(res, 200, getBridgeStatus(store, { baseUrl }), {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/admin/bridge/import-users') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
+        const { json } = await readJsonBody(req);
+        const result = importLegacyUsers(store, json);
+        if (result.ok && !json.dryRun) persist();
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/admin/bridge/import-coupons') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
+        const { json } = await readJsonBody(req);
+        const result = importLegacyCoupons(store, json);
+        if (result.ok && !json.dryRun) persist();
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
+      }
+
       return sendJson(res, 404, { ok: false, reason: 'Uç nokta bulunamadı.' });
     } catch (err) {
       return sendJson(res, 400, { ok: false, reason: err.message || 'İstek hatası.' });
     }
   });
+
+  server.initPgPersistence = async (adapterOverride = null) => {
+    if (adapterOverride) {
+      pgState.adapter = adapterOverride;
+    } else if (!pgState.adapter && process.env.DATABASE_URL) {
+      const conn = await connectPgPool(process.env.DATABASE_URL);
+      if (!conn.connected) {
+        pgState.connected = false;
+        pgState.lastError = conn.reason;
+        return { ok: false, connected: false, reason: conn.reason };
+      }
+      pgState.adapter = createPgSnapshotAdapter({ client: conn.pool });
+    }
+
+    if (!pgState.adapter) {
+      return { ok: true, connected: false, reason: 'PostgreSQL adaptörü tanımlı değil; yerel mod aktif.' };
+    }
+
+    try {
+      await pgState.adapter.ensureSchema();
+      const snap = await pgState.adapter.loadSnapshot();
+      const hydrated = snap ? hydrateStoreState(store, snap) : false;
+      pgState.connected = true;
+      pgState.lastError = null;
+      return { ok: true, connected: true, hydrated };
+    } catch (err) {
+      pgState.connected = false;
+      pgState.lastError = err.message || String(err);
+      return { ok: false, connected: false, reason: pgState.lastError };
+    }
+  };
+
+  server.flushPersistence = async () => {
+    await pgState.saveChain;
+  };
 
   server.on('close', () => {
     scheduler.stop();
@@ -1035,11 +1203,14 @@ export function createAddonServer({
 if (process.argv[1] && process.argv[1].endsWith('server.js')) {
   const port = Number(process.env.PORT || 4040);
   const server = createAddonServer({ autoStartScheduler: true });
+  await server.initPgPersistence();
   server.listen(port, () => {
     console.log(`Bilemezsinki 2.0 API hazır: http://localhost:${port} (10 dk otomatik blok zamanlayıcısı aktif)`);
   });
   const shutdown = () => {
-    server.close(() => process.exit(0));
+    server.flushPersistence().finally(() => {
+      server.close(() => process.exit(0));
+    });
   };
   process.on('SIGTERM', shutdown);
   process.on('SIGINT', shutdown);

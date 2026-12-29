@@ -33,6 +33,7 @@ export function serializeStoreState(store) {
       usedAdNonces: Array.from(sec.usedAdNonces instanceof Set ? sec.usedAdNonces : [])
     },
     referrals: store.referrals || [],
+    legacyImportLog: Array.isArray(store.legacyImportLog) ? store.legacyImportLog.slice(0, 50) : [],
     ledgers: store.ledgers
   };
 }
@@ -75,6 +76,7 @@ export function hydrateStoreState(store, raw) {
     };
   }
   if (Array.isArray(raw.referrals)) store.referrals = raw.referrals;
+  if (Array.isArray(raw.legacyImportLog)) store.legacyImportLog = raw.legacyImportLog;
   if (raw.ledgers) store.ledgers = { ...store.ledgers, ...raw.ledgers };
   return true;
 }

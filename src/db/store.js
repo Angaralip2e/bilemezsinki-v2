@@ -195,6 +195,7 @@ export function createSystemStore() {
     partnerWallets: {
       u_demo: { pendingCh: 18, totalClaimedCh: 45, activeInvitedActions: 14, lastUpdatedAt: nowIso }
     },
+    legacyImportLog: [],
     ledgers: {
       revenue: [],
       power: [],

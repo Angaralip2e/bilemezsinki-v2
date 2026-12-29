@@ -227,24 +227,27 @@ export function getBulletinFeed(store, {
   userId = 'u_demo',
   category = 'Tümü',
   q = '',
-  sort = 'popular'
+  sort = 'popular',
+  eventsOverride = null,
+  feedSource = 'seed_fallback'
 } = {}) {
+  const sourceEvents = Array.isArray(eventsOverride) && eventsOverride.length > 0 ? eventsOverride : BULLETIN_EVENTS;
   const { favs, alarms } = getUserSets(store, userId);
   const favSet = new Set(favs);
   const alarmSet = new Set(alarms);
 
   const categoryCounts = {
-    'Tümü': BULLETIN_EVENTS.length,
-    'Son1Saat': BULLETIN_EVENTS.filter(m => m.closingSoon).length,
-    'Radarim': BULLETIN_EVENTS.filter(m => favSet.has(m.id)).length,
-    'Futbol': BULLETIN_EVENTS.filter(m => m.cat === 'Futbol').length,
-    'Basketbol': BULLETIN_EVENTS.filter(m => m.cat === 'Basketbol').length,
-    'Voleybol': BULLETIN_EVENTS.filter(m => m.cat === 'Voleybol').length,
-    'E-Spor': BULLETIN_EVENTS.filter(m => m.cat === 'E-Spor').length,
-    'Döviz': BULLETIN_EVENTS.filter(m => m.cat === 'Döviz').length
+    'Tümü': sourceEvents.length,
+    'Son1Saat': sourceEvents.filter(m => m.closingSoon).length,
+    'Radarim': sourceEvents.filter(m => favSet.has(m.id)).length,
+    'Futbol': sourceEvents.filter(m => m.cat === 'Futbol').length,
+    'Basketbol': sourceEvents.filter(m => m.cat === 'Basketbol').length,
+    'Voleybol': sourceEvents.filter(m => m.cat === 'Voleybol').length,
+    'E-Spor': sourceEvents.filter(m => m.cat === 'E-Spor').length,
+    'Döviz': sourceEvents.filter(m => m.cat === 'Döviz').length
   };
 
-  let list = BULLETIN_EVENTS.map(m => ({
+  let list = sourceEvents.map(m => ({
     ...m,
     isFavorite: favSet.has(m.id),
     hasAlarm: alarmSet.has(m.id),
@@ -277,7 +280,9 @@ export function getBulletinFeed(store, {
 
   return {
     ok: true,
-    totalCount: BULLETIN_EVENTS.length,
+    feedSource,
+    zeroThirdPartyLogos: true,
+    totalCount: sourceEvents.length,
     filteredCount: list.length,
     categoryCounts,
     favoriteIds: [...favs],
@@ -287,7 +292,7 @@ export function getBulletinFeed(store, {
 }
 
 export function toggleMatchFavorite(store, { userId = 'u_demo', matchId } = {}) {
-  const exists = BULLETIN_EVENTS.some(m => m.id === matchId);
+  const exists = BULLETIN_EVENTS.some(m => m.id === matchId) || String(matchId || '').startsWith('live_');
   if (!exists) {
     return { ok: false, reason: 'Geçersiz etkinlik.' };
   }
@@ -310,7 +315,7 @@ export function toggleMatchFavorite(store, { userId = 'u_demo', matchId } = {}) 
 }
 
 export function toggleMatchAlarm(store, { userId = 'u_demo', matchId } = {}) {
-  const exists = BULLETIN_EVENTS.some(m => m.id === matchId);
+  const exists = BULLETIN_EVENTS.some(m => m.id === matchId) || String(matchId || '').startsWith('live_');
   if (!exists) {
     return { ok: false, reason: 'Geçersiz etkinlik.' };
   }

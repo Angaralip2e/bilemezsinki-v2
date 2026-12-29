@@ -26,6 +26,21 @@ services:
       BLOCK_INTERVAL_MS: ${BLOCK_INTERVAL_MS:-600000}
       SNAPSHOT_FILE: /app/data/store-snapshot.json
       KP_MODE: ${KP_MODE:-virtual}
+      REQUIRE_AUTH: ${REQUIRE_AUTH:-true}
+      STRICT_SECURITY: ${STRICT_SECURITY:-true}
+      JWT_SECRET: ${JWT_SECRET:-degistir_uzun_jwt_anahtari}
+      SSO_SECRET: ${SSO_SECRET:-degistir_sso_anahtari}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      AD_SSV_SECRET: ${AD_SSV_SECRET:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://bilemezsinki.com,https://angaralip2e.github.io}
+      BITLABS_SECRET: ${BITLABS_SECRET:-}
+      CPX_SECRET: ${CPX_SECRET:-}
+      TOROX_SECRET: ${TOROX_SECRET:-}
+      SPORTS_API_KEY: ${SPORTS_API_KEY:-}
+      SPORTS_FEED_URL: ${SPORTS_FEED_URL:-}
+      REWARDED_VIDEO_TAG_ID: ${REWARDED_VIDEO_TAG_ID:-}
+      EPIN_PROVIDER_API_KEY: ${EPIN_PROVIDER_API_KEY:-}
     volumes:
       - app_data:/app/data
     healthcheck:
