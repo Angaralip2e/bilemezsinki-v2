@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgSports" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d121a"/>
+      <stop offset="55%" stop-color="#0e1620"/>
+      <stop offset="100%" stop-color="#0c1922"/>
+    </linearGradient>
+    <radialGradient id="pitchGlow" cx="78%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0d121a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeSports" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d121a" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#0d121a" stop-opacity="0.95"/>
+      <stop offset="58%" stop-color="#0d121a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182230" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0f1722" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="shSports" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="260" fill="url(#bgSports)"/>
+  <rect width="1200" height="260" fill="url(#pitchGlow)"/>
+
+  <!-- Perspective Tactical Pitch Lines (zero club/league logos) -->
+  <g transform="translate(560, 0)" stroke="#2dd4bf" stroke-opacity="0.18" fill="none" stroke-width="1.3">
+    <polygon points="80,255 600,255 520,30 160,30" fill="#14b8a6" fill-opacity="0.03"/>
+    <line x1="340" y1="30" x2="340" y2="255"/>
+    <ellipse cx="340" cy="145" rx="68" ry="42"/>
+    <circle cx="340" cy="145" r="3.5" fill="#2dd4bf" fill-opacity="0.5"/>
+    <polygon points="130,192 210,192 222,102 146,102"/>
+    <polygon points="550,192 470,192 458,102 534,102"/>
+  </g>
+
+  <!-- Subtle left fade for readable HTML overlay -->
+  <rect width="680" height="260" fill="url(#fadeSports)"/>
+
+  <!-- 4 Minimalist Geometric Category Medallions -->
+  <g transform="translate(595, 58)" filter="url(#shSports)">
+    <!-- Futbol hexagon -->
+    <g transform="translate(0, 0)">
+      <circle r="22" fill="#131d2b" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.2"/>
+      <polygon points="0,-10 9,-4 6,8 -6,8 -9,-4" fill="none" stroke="#5eead4" stroke-width="1.5"/>
+      <circle r="2.2" fill="#5eead4"/>
+    </g>
+    <!-- Basketbol arc -->
+    <g transform="translate(56, 0)">
+      <circle r="22" fill="#131d2b" stroke="#eab308" stroke-opacity="0.4" stroke-width="1.2"/>
+      <circle r="10" fill="none" stroke="#fcd34d" stroke-width="1.4"/>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#fcd34d" stroke-width="1.2"/>
+      <path d="M -5,-8.5 Q 2,0 -5,8.5" fill="none" stroke="#fcd34d" stroke-width="1.2"/>
+    </g>
+    <!-- E-Spor geometric controller -->
+    <g transform="translate(112, 0)">
+      <circle r="22" fill="#131d2b" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.2"/>
+      <path d="M -9,2 Q -9,-6 -2,-6 L 2,-6 Q 9,-6 9,2 L 8,7 Q 5,8 3,5 L -3,5 Q -5,8 -8,7 Z" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+      <line x1="-5" y1="0" x2="-1" y2="0" stroke="#6ee7b7" stroke-width="1.3"/>
+      <circle cx="4.5" cy="0" r="1.4" fill="#6ee7b7"/>
+    </g>
+    <!-- Finans rising line -->
+    <g transform="translate(168, 0)">
+      <circle r="22" fill="#131d2b" stroke="#5eead4" stroke-opacity="0.4" stroke-width="1.2"/>
+      <polyline points="-9,6 -3,0 2,3 9,-6" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9" cy="-6" r="2" fill="#34d399"/>
+    </g>
+  </g>
+
+  <!-- Floating Modern Scoreboard / Odds Card -->
+  <g transform="translate(808, 44) rotate(-1.5)" filter="url(#shSports)">
+    <rect width="346" height="172" rx="16" fill="url(#boardGrad)" stroke="#334155" stroke-width="1.2"/>
+    <rect x="18" y="18" width="90" height="20" rx="10" fill="#14b8a6" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="63" y="32" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">GÜNÜN BÜLTENİ</text>
+    <text x="328" y="32" text-anchor="end" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">● ÜCRETSİZ</text>
+
+    <text x="18" y="68" fill="#eef2f6" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700">Haftanın Öne Çıkan Karşılaşması</text>
+    <text x="18" y="88" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Seçimini yap · Kupon Kalkanı ile riski düşür</text>
+
+    <!-- Stylized Odds Pills (1 selected in teal) -->
+    <g transform="translate(18, 108)">
+      <rect width="98" height="44" rx="10" fill="#0d9488" stroke="#2dd4bf" stroke-width="1.2"/>
+      <text x="49" y="19" text-anchor="middle" fill="#ccfbf1" font-family="Inter, sans-serif" font-size="10" font-weight="600">SEÇİM 1</text>
+      <text x="49" y="35" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">1 · 2.15</text>
+    </g>
+    <g transform="translate(124, 108)">
+      <rect width="98" height="44" rx="10" fill="#131c29" stroke="#334155" stroke-width="1"/>
+      <text x="49" y="19" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-weight="600">BERABERE</text>
+      <text x="49" y="35" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">X · 3.30</text>
+    </g>
+    <g transform="translate(230, 108)">
+      <rect width="98" height="44" rx="10" fill="#131c29" stroke="#334155" stroke-width="1"/>
+      <text x="49" y="19" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" font-weight="600">SEÇİM 2</text>
+      <text x="49" y="35" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">2 · 2.85</text>
+    </g>
+  </g>
+</svg>

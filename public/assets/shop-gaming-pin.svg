@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bgVp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="50%" stop-color="#17111b"/>
+      <stop offset="100%" stop-color="#0d151d"/>
+    </linearGradient>
+    <radialGradient id="glowVp" cx="55%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b0f17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardVp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1522"/>
+      <stop offset="55%" stop-color="#111622"/>
+      <stop offset="100%" stop-color="#0f1b24"/>
+    </linearGradient>
+    <linearGradient id="borderVp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#e11d48" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="chipGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="chevVp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <filter id="shVp" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#020617" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgVp)"/>
+  <rect width="640" height="360" fill="url(#glowVp)"/>
+
+  <!-- Tilted E-Pin Keycard Mockup -->
+  <g transform="translate(320, 182) rotate(-6) translate(-205, -124)" filter="url(#shVp)">
+    <rect width="410" height="248" rx="22" fill="url(#cardVp)" stroke="url(#borderVp)" stroke-width="2"/>
+    <!-- Subtle diagonal sheen -->
+    <polygon points="0,0 165,0 60,248 0,248" fill="#ffffff" fill-opacity="0.035"/>
+    <!-- Corner accent stripe -->
+    <path d="M 320,0 L 410,0 L 410,90 Z" fill="#e11d48" fill-opacity="0.16"/>
+
+    <!-- Gold Smart Chip -->
+    <g transform="translate(32, 34)">
+      <rect width="44" height="32" rx="6" fill="url(#chipGold)" opacity="0.9"/>
+      <line x1="0" y1="16" x2="44" y2="16" stroke="#78350f" stroke-width="1"/>
+      <line x1="15" y1="0" x2="15" y2="32" stroke="#78350f" stroke-width="1"/>
+      <line x1="29" y1="0" x2="29" y2="32" stroke="#78350f" stroke-width="1"/>
+    </g>
+
+    <!-- Original Angular V-Chevron Emblem (NOT third-party logo) -->
+    <g transform="translate(68, 126)">
+      <polygon points="-28,-22 -8,-22 0,4 -10,20" fill="url(#chevVp)"/>
+      <polygon points="28,-22 10,-22 2,4 12,20" fill="#2dd4bf"/>
+      <polygon points="-4,26 0,14 4,26 0,32" fill="#f8fafc"/>
+    </g>
+
+    <!-- Bold 375 VP Typography -->
+    <text x="118" y="132" fill="#f8fafc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">375 VP</text>
+    <text x="120" y="156" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">DİJİTAL E-PİN KODU · ANINDA TESLİM</text>
+
+    <!-- Corner Bilemezsinki ? Seal -->
+    <g transform="translate(362, 46)">
+      <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#0d9488" fill-opacity="0.22" stroke="#5eead4" stroke-width="1.3"/>
+      <text x="0" y="6" text-anchor="middle" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">?</text>
+    </g>
+
+    <!-- Bottom Strip & Barcode -->
+    <line x1="28" y1="186" x2="382" y2="186" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="32" y="218" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">EPIN-XXXX-XXXX-BS2</text>
+    <g transform="translate(292, 198)" fill="#cbd5e1" opacity="0.72">
+      <rect x="0" width="3" height="28"/>
+      <rect x="6" width="1.5" height="28"/>
+      <rect x="11" width="4" height="28"/>
+      <rect x="19" width="2" height="28"/>
+      <rect x="24" width="1.5" height="28"/>
+      <rect x="29" width="5" height="28"/>
+      <rect x="38" width="2" height="28"/>
+      <rect x="43" width="3" height="28"/>
+      <rect x="50" width="1.5" height="28"/>
+      <rect x="55" width="4" height="28"/>
+      <rect x="63" width="2.5" height="28"/>
+      <rect x="69" width="1.5" height="28"/>
+      <rect x="74" width="4" height="28"/>
+    </g>
+  </g>
+</svg>

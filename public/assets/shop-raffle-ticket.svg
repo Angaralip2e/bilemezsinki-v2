@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bgRf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="50%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#0c181d"/>
+    </linearGradient>
+    <radialGradient id="glowRf" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#14b8a6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b0f17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ticketBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171b24"/>
+      <stop offset="55%" stop-color="#10151e"/>
+      <stop offset="100%" stop-color="#131c24"/>
+    </linearGradient>
+    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <filter id="shRf" x="-12%" y="-15%" width="124%" height="145%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#020617" flood-opacity="0.78"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgRf)"/>
+  <rect width="640" height="360" fill="url(#glowRf)"/>
+
+  <!-- Classic Notched Raffle Ticket -->
+  <g transform="translate(320, 180) rotate(-3) translate(-248, -104)" filter="url(#shRf)">
+    <!-- Outer shape with left and right semicircular notches -->
+    <path d="M 18,0 H 478 A 18,18 0 0 1 496,18 V 82 A 22,22 0 0 0 496,126 V 190 A 18,18 0 0 1 478,208 H 18 A 18,18 0 0 1 0,190 V 126 A 22,22 0 0 0 0,82 V 18 A 18,18 0 0 1 18,0 Z"
+          fill="url(#ticketBody)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+
+    <!-- Inner teal-gold hairline frame -->
+    <path d="M 28,14 H 374 V 194 H 28 A 8,8 0 0 1 20,186 V 136 A 32,32 0 0 0 20,72 V 22 A 8,8 0 0 1 28,14 Z"
+          fill="none" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="1"/>
+
+    <!-- Dashed tear-off perforation line -->
+    <line x1="386" y1="8" x2="386" y2="200" stroke="#eab308" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+    <!-- Left Hexagonal ? Crystal Seal -->
+    <g transform="translate(82, 104)">
+      <polygon points="0,-42 36,-21 36,21 0,42 -36,21 -36,-21" fill="#eab308" fill-opacity="0.12" stroke="url(#goldFoil)" stroke-width="2"/>
+      <polygon points="0,-31 26,-15 26,15 0,31 -26,15 -26,-15" fill="#0d9488" fill-opacity="0.18" stroke="#5eead4" stroke-width="1.1"/>
+      <text x="0" y="6" text-anchor="middle" fill="#fef08a" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800">?</text>
+      <polygon points="0,16 6,24 0,32 -6,24" fill="#2dd4bf"/>
+    </g>
+
+    <!-- Center Typography -->
+    <text x="142" y="64" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.5">● BİLEMEZSİNKİ 2.0 · VIP</text>
+    <text x="142" y="96" fill="#fef08a" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="25" font-weight="800">HAFTALIK</text>
+    <text x="142" y="124" fill="#f8fafc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="25" font-weight="800">BÜYÜK ÇEKİLİŞ</text>
+
+    <rect x="142" y="142" width="188" height="28" rx="8" fill="#eab308" fill-opacity="0.16" stroke="#eab308" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="236" y="160" text-anchor="middle" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">BÜYÜK ÖDÜL HAVUZU</text>
+
+    <!-- Right Tear-off Stub with Vertical Barcode & Serial -->
+    <g transform="translate(402, 24)" fill="#e2e8f0" opacity="0.8">
+      <rect y="0" width="54" height="4"/>
+      <rect y="7" width="54" height="2"/>
+      <rect y="12" width="54" height="6"/>
+      <rect y="21" width="54" height="2"/>
+      <rect y="26" width="54" height="3.5"/>
+      <rect y="33" width="54" height="2"/>
+      <rect y="38" width="54" height="7"/>
+      <rect y="48" width="54" height="2.5"/>
+      <rect y="54" width="54" height="4"/>
+      <rect y="61" width="54" height="2"/>
+      <rect y="66" width="54" height="5"/>
+      <rect y="74" width="54" height="2.5"/>
+      <rect y="80" width="54" height="6"/>
+      <rect y="89" width="54" height="2"/>
+      <rect y="94" width="54" height="4"/>
+      <rect y="102" width="54" height="2.5"/>
+      <rect y="108" width="54" height="5"/>
+    </g>
+    <text x="429" y="162" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">#2026-W52</text>
+    <text x="429" y="179" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">25 CH YAKIM</text>
+  </g>
+</svg>

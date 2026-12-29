@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgArena" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d121a"/>
+      <stop offset="48%" stop-color="#0d131d"/>
+      <stop offset="100%" stop-color="#101a24"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="76%" cy="46%" r="38%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0f766e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0d121a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="92%" cy="22%" r="22%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d121a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d121a" stop-opacity="1"/>
+      <stop offset="42%" stop-color="#0d121a" stop-opacity="0.96"/>
+      <stop offset="60%" stop-color="#0d121a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a2433" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#101722" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="chartArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="coinTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="coinGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <pattern id="gridArena" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.28"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020617" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="1200" height="400" fill="url(#bgArena)"/>
+  <rect x="420" width="780" height="400" fill="url(#gridArena)"/>
+  <rect width="1200" height="400" fill="url(#glowTeal)"/>
+  <rect width="1200" height="400" fill="url(#glowGold)"/>
+
+  <!-- Subtle diagonal structural accents -->
+  <line x1="610" y1="0" x2="1200" y2="290" stroke="#2dd4bf" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="780" y1="400" x2="1200" y2="110" stroke="#34d399" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- Left fade for clean HTML overlay typography -->
+  <rect width="740" height="400" fill="url(#fadeLeft)"/>
+
+  <!-- Main Live Crypto Prediction Card (angled subtly) -->
+  <g transform="translate(615, 72) rotate(-2.5)" filter="url(#softShadow)">
+    <rect width="340" height="248" rx="20" fill="url(#cardGlass)" stroke="#334155" stroke-width="1.2"/>
+    <rect x="1" y="1" width="338" height="246" rx="19" fill="none" stroke="#5eead4" stroke-opacity="0.16" stroke-width="1"/>
+
+    <!-- Card Header -->
+    <circle cx="34" cy="34" r="14" fill="#eab308" fill-opacity="0.16" stroke="#eab308" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="34" y="39" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-size="14" font-weight="700">₿</text>
+    <text x="58" y="32" fill="#eef2f6" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700">BTC / USDT</text>
+    <text x="58" y="47" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">15 DK CANLI TUR</text>
+
+    <rect x="252" y="21" width="66" height="24" rx="12" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="285" y="37" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">+2.4%</text>
+
+    <!-- Chart Grid -->
+    <line x1="22" y1="82" x2="318" y2="82" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="22" y1="118" x2="318" y2="118" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="22" y1="154" x2="318" y2="154" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Candlestick Hints -->
+    <g opacity="0.5">
+      <line x1="48" y1="138" x2="48" y2="158" stroke="#2dd4bf" stroke-width="1.2"/>
+      <rect x="44" y="142" width="8" height="11" rx="1.5" fill="#2dd4bf"/>
+      <line x1="82" y1="128" x2="82" y2="150" stroke="#fb7185" stroke-width="1.2"/>
+      <rect x="78" y="133" width="8" height="9" rx="1.5" fill="#fb7185"/>
+      <line x1="118" y1="114" x2="118" y2="140" stroke="#2dd4bf" stroke-width="1.2"/>
+      <rect x="114" y="119" width="8" height="15" rx="1.5" fill="#2dd4bf"/>
+      <line x1="156" y1="108" x2="156" y2="132" stroke="#2dd4bf" stroke-width="1.2"/>
+      <rect x="152" y="112" width="8" height="12" rx="1.5" fill="#2dd4bf"/>
+      <line x1="196" y1="98" x2="196" y2="126" stroke="#fb7185" stroke-width="1.2"/>
+      <rect x="192" y="106" width="8" height="10" rx="1.5" fill="#fb7185"/>
+      <line x1="234" y1="86" x2="234" y2="116" stroke="#2dd4bf" stroke-width="1.2"/>
+      <rect x="230" y="92" width="8" height="18" rx="1.5" fill="#2dd4bf"/>
+      <line x1="274" y1="74" x2="274" y2="104" stroke="#34d399" stroke-width="1.2"/>
+      <rect x="270" y="79" width="8" height="18" rx="1.5" fill="#34d399"/>
+    </g>
+
+    <!-- Area & Smooth Line Chart -->
+    <polygon points="24,152 62,140 100,145 140,122 178,116 216,120 256,92 308,74 308,162 24,162" fill="url(#chartArea)"/>
+    <polyline points="24,152 62,140 100,145 140,122 178,116 216,120 256,92 308,74" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="308" cy="74" r="5" fill="#34d399"/>
+    <circle cx="308" cy="74" r="10" fill="#34d399" fill-opacity="0.22"/>
+
+    <!-- Sentiment Bar -->
+    <text x="24" y="182" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">%74 Boğa</text>
+    <text x="316" y="182" text-anchor="end" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">%26 Ayı</text>
+    <rect x="24" y="189" width="292" height="5" rx="2.5" fill="#fb7185" fill-opacity="0.32"/>
+    <rect x="24" y="189" width="216" height="5" rx="2.5" fill="#34d399"/>
+
+    <!-- Mini Action Pills -->
+    <rect x="24" y="206" width="140" height="28" rx="8" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="94" y="224" text-anchor="middle" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="11" font-weight="700">▲ YÜKSELİR</text>
+
+    <rect x="176" y="206" width="140" height="28" rx="8" fill="#fb7185" fill-opacity="0.14" stroke="#fb7185" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="246" y="224" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="11" font-weight="700">▼ DÜŞER</text>
+  </g>
+
+  <!-- Top-Right 10 DK BLOK Ring with Hexagonal ? Crystal Silhouette -->
+  <g transform="translate(1055, 138)" filter="url(#softShadow)">
+    <circle r="76" fill="#101824" stroke="#1e293b" stroke-width="1.5"/>
+    <circle r="62" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle r="62" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="292 390" transform="rotate(-90)"/>
+    <!-- Signature Hex Shield + ? Crystal Silhouette -->
+    <polygon points="0,-32 24,-18 24,10 0,24 -24,10 -24,-18" fill="#0d9488" fill-opacity="0.16" stroke="#5eead4" stroke-width="1.5" stroke-opacity="0.7"/>
+    <text x="0" y="2" text-anchor="middle" fill="#eef2f6" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">?</text>
+    <polygon points="0,12 6,21 0,30 -6,21" fill="#2dd4bf"/>
+    <text x="0" y="48" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">10 DK BLOK</text>
+  </g>
+
+  <!-- Floating Winning Slip Badge -->
+  <g transform="translate(918, 266) rotate(2)" filter="url(#softShadow)">
+    <rect width="218" height="62" rx="14" fill="#131c29" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="28" cy="31" r="14" fill="#10b981" fill-opacity="0.2"/>
+    <text x="28" y="36" text-anchor="middle" fill="#6ee7b7" font-family="Inter, sans-serif" font-size="14" font-weight="800">✓</text>
+    <text x="52" y="26" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">4.65x TUTTU</text>
+    <text x="52" y="44" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">+465 GP · +93 CH</text>
+  </g>
+
+  <!-- Floating CH Token -->
+  <g transform="translate(602, 310)" filter="url(#softShadow)">
+    <circle r="24" fill="url(#coinTeal)" stroke="#99f6e4" stroke-width="1.5"/>
+    <circle r="18" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-opacity="0.6"/>
+    <text x="0" y="5" text-anchor="middle" fill="#042f2e" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">CH</text>
+  </g>
+
+  <!-- Floating KP Token -->
+  <g transform="translate(950, 56)" filter="url(#softShadow)">
+    <circle r="22" fill="url(#coinGold)" stroke="#fef08a" stroke-width="1.5"/>
+    <circle r="16" fill="none" stroke="#713f12" stroke-width="1.2" stroke-opacity="0.5"/>
+    <text x="0" y="5" text-anchor="middle" fill="#422006" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">KP</text>
+  </g>
+
+  <!-- Tiny Sparkle Dots -->
+  <circle cx="888" cy="48" r="2.5" fill="#5eead4" opacity="0.6"/>
+  <circle cx="1146" cy="222" r="2" fill="#fde047" opacity="0.55"/>
+  <circle cx="578" cy="112" r="2" fill="#34d399" opacity="0.5"/>
+</svg>

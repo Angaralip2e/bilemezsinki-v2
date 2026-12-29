@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bgSt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="50%" stop-color="#0e1628"/>
+      <stop offset="100%" stop-color="#0c1824"/>
+    </linearGradient>
+    <radialGradient id="glowSt" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b0f17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardSt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="52%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f2330"/>
+    </linearGradient>
+    <linearGradient id="silverTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#64748b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.72"/>
+    </linearGradient>
+    <filter id="shSt" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#020617" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgSt)"/>
+  <rect width="640" height="360" fill="url(#glowSt)"/>
+
+  <!-- Tilted PC Gaming Wallet Code Card Mockup -->
+  <g transform="translate(320, 182) rotate(4) translate(-205, -124)" filter="url(#shSt)">
+    <rect width="410" height="248" rx="22" fill="url(#cardSt)" stroke="url(#silverTrim)" stroke-width="2"/>
+    <!-- Brushed-metal diagonal sheen -->
+    <polygon points="90,0 240,0 130,248 0,248" fill="#ffffff" fill-opacity="0.04"/>
+    <polygon points="290,0 330,0 220,248 180,248" fill="#38bdf8" fill-opacity="0.04"/>
+
+    <!-- Top label -->
+    <text x="32" y="42" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.4">PC OYUN CÜZDAN KODU</text>
+    <g transform="translate(362, 42)">
+      <polygon points="0,-18 15,-9 15,9 0,18 -15,9 -15,-9" fill="#0d9488" fill-opacity="0.24" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="0" y="6" text-anchor="middle" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">?</text>
+    </g>
+
+    <!-- Original Minimalist Gamepad Line Icon -->
+    <g transform="translate(86, 124)" stroke="#5eead4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -38,6 Q -38,-22 -14,-22 L 14,-22 Q 38,-22 38,6 L 34,24 Q 28,30 19,20 L 11,12 L -11,12 L -19,20 Q -28,30 -34,24 Z" fill="#0f172a" fill-opacity="0.55"/>
+      <line x1="-22" y1="-4" x2="-10" y2="-4"/>
+      <line x1="-16" y1="-10" x2="-16" y2="2"/>
+      <circle cx="14" cy="-7" r="2.2" fill="#6ee7b7" stroke="none"/>
+      <circle cx="22" cy="-1" r="2.2" fill="#5eead4" stroke="none"/>
+    </g>
+
+    <!-- Bold $5.00 Value -->
+    <text x="150" y="138" fill="#f8fafc" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5">$5.00</text>
+    <text x="152" y="160" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="500">Bölge Uyumlu Dijital Cüzdan Bakiyesi</text>
+
+    <!-- Masked Code Strip -->
+    <rect x="30" y="188" width="350" height="36" rx="10" fill="#0b111b" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+    <text x="205" y="211" text-anchor="middle" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" letter-spacing="3.5">XXXX-XXXX-XXXX</text>
+  </g>
+</svg>

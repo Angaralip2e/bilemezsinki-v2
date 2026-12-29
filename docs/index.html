@@ -122,6 +122,17 @@
     body.theme-light .bg-slate-800\/90 { background-color: #f1f5f9 !important; color: #1e293b !important; }
     body.theme-light header { background-color: var(--bg-header) !important; }
     body.theme-light input, body.theme-light select { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    body.theme-light .hero-dark-surface .text-white,
+    body.theme-light .hero-dark-surface .text-slate-100,
+    body.theme-light .hero-dark-surface .text-slate-200 { color: #f8fafc !important; }
+    body.theme-light .hero-dark-surface .text-slate-300 { color: #cbd5e1 !important; }
+    body.theme-light .hero-dark-surface .text-cyan-300,
+    body.theme-light .hero-dark-surface .text-cyan-400 { color: #5eead4 !important; }
+    body.theme-light .hero-dark-surface .text-emerald-400 { color: #6ee7b7 !important; }
+    body.theme-light .hero-dark-surface .bg-slate-900\/80,
+    body.theme-light .hero-dark-surface .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.85) !important; border-color: #334155 !important; }
+    body.theme-light .bg-teal-600,
+    body.theme-light .bg-teal-600.text-white { color: #ffffff !important; }
 
     .wheel-svg {
       transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
@@ -275,8 +286,8 @@
 
       <!-- SEKME 1: TAHMİN ET -->
       <div id="tab-tahmin" class="tab-panel space-y-4">
-        <!-- ANA SAYFA 3D ARENA HERO BANNER -->
-        <div class="relative rounded-2xl border border-slate-800 overflow-hidden p-5 sm:p-6" style="background: linear-gradient(90deg, #0d121a 42%, rgba(13,18,26,0.35) 100%), url('./assets/hero-arena-banner.jpg') right center / cover no-repeat;">
+        <!-- ANA SAYFA CANLI TAHMİN & BLOK ARENASI BANNER -->
+        <div class="hero-dark-surface relative rounded-2xl border border-slate-800 overflow-hidden p-5 sm:p-6" style="background: linear-gradient(90deg, #0d121a 42%, rgba(13,18,26,0.20) 100%), url('./assets/hero-arena-banner.svg') right center / cover no-repeat;">
           <div class="relative z-10 max-w-lg space-y-2.5">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-[11px] font-mono text-cyan-300 font-semibold">
               ● 10 Dk Otomatik Tek Küresel Blok Havuzu
@@ -313,9 +324,9 @@
           <div id="cryptoGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5"></div>
         </div>
 
-        <!-- GÜNÜN MAÇLARI & FİNANS BÜLTENİ (3D STADYUM KAPAKLI) -->
+        <!-- GÜNÜN MAÇLARI & FİNANS BÜLTENİ (TAKTİK SAHA & ORAN KARTLI) -->
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl overflow-hidden">
-          <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2" style="background: linear-gradient(90deg, #0d121a 46%, rgba(13,18,26,0.40) 100%), url('./assets/hero-sports-bulletin.jpg') right center / cover no-repeat;">
+          <div class="hero-dark-surface p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2" style="background: linear-gradient(90deg, #0d121a 46%, rgba(13,18,26,0.22) 100%), url('./assets/hero-sports-bulletin.svg') right center / cover no-repeat;">
             <div>
               <h2 id="bulletinTitle" class="text-sm sm:text-base font-bold text-white">Günün Maçları &amp; Tahminler</h2>
               <p class="text-xs text-slate-300">Seçimlere tıkla, sağdaki Kuponum kutusundan ücretsiz oyna.</p>
@@ -328,9 +339,9 @@
 
       <!-- SEKME 2: KAZAN (KULLANICIYA ÖZEL KAZANÇ MERKEZİ) -->
       <div id="tab-kazan" class="tab-panel hidden space-y-4">
-        <!-- KULLANICIYA ÖZEL KAZANÇ MERKEZİ + 3D HERO BANNER -->
+        <!-- KULLANICIYA ÖZEL KAZANÇ MERKEZİ + ÖZGÜN KAZANÇ EKOSİSTEMİ BANNER -->
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl overflow-hidden">
-          <div class="relative p-5 sm:p-6 overflow-hidden border-b border-slate-800" style="background: linear-gradient(90deg, #0d121a 38%, rgba(13,18,26,0.45) 100%), url('./assets/hero-earn-banner.jpg') right center / cover no-repeat;">
+          <div class="hero-dark-surface relative p-5 sm:p-6 overflow-hidden border-b border-slate-800" style="background: linear-gradient(90deg, #0d121a 40%, rgba(13,18,26,0.22) 100%), url('./assets/hero-earn-banner.svg') right center / cover no-repeat;">
             <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
               <div class="max-w-md space-y-1">
                 <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-[10px] font-mono text-cyan-300 font-semibold">
@@ -378,12 +389,12 @@
           <div class="text-xs text-slate-400">Tahmin ve görev yaptıkça ücretsiz seviye atla, her seviyede +25 CH kazan.</div>
         </div>
 
-        <!-- HEDİYE MERKEZİ & HAFTALIK BÜYÜK ÇEKİLİŞ (3D GÖRSELLİ) -->
+        <!-- HEDİYE MERKEZİ & HAFTALIK BÜYÜK ÇEKİLİŞ (ÖZGÜN GÖRSELLİ) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="group bg-[#12172b] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
-            <div class="relative h-32 w-full overflow-hidden bg-[#0a0d12]">
-              <img src="./assets/shop-raffle-ticket.jpg" alt="Haftalık Çekiliş" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#11161f] via-transparent to-black/30"></div>
+            <div class="relative h-36 w-full overflow-hidden bg-[#0a0d12]">
+              <img src="./assets/shop-raffle-ticket.svg" alt="Haftalık Çekiliş" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#11161f]/90 via-transparent to-black/25"></div>
               <span id="raffleTicketBadge" class="absolute top-3 right-3 text-xs font-mono px-2.5 py-0.5 rounded-md bg-black/70 backdrop-blur border border-teal-500/40 text-cyan-300 font-semibold">Biletin: 1</span>
             </div>
             <div class="p-4 space-y-3">
@@ -396,9 +407,9 @@
           </div>
 
           <div class="group bg-[#12172b] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
-            <div class="relative h-32 w-full overflow-hidden bg-[#0a0d12]">
-              <img src="./assets/hero-earn-banner.jpg" alt="Hediye Merkezi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#11161f] via-transparent to-black/30"></div>
+            <div class="relative h-36 w-full overflow-hidden bg-[#0a0d12]">
+              <img src="./assets/gift-box-card.svg" alt="Hediye Merkezi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#11161f]/90 via-transparent to-black/25"></div>
               <span class="absolute top-3 right-3 text-[11px] font-mono text-emerald-400 font-semibold px-2.5 py-0.5 rounded-md bg-black/70 backdrop-blur border border-emerald-500/30">B2B Sponsor</span>
             </div>
             <div class="p-4 space-y-3">
@@ -418,7 +429,7 @@
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <img src="./assets/shop-pro-badge.jpg" alt="PRO Rozeti" class="w-14 h-14 rounded-xl object-cover border border-slate-700 shrink-0" />
+              <img src="./assets/shop-pro-badge.svg" alt="PRO Rozeti" class="w-16 h-12 rounded-xl object-cover border border-slate-700 shrink-0" />
               <div>
                 <h2 class="text-sm font-bold text-white">🏆 PRO Tahminci Başarı Kriterleri (Ücretsiz Rozet)</h2>
                 <p class="text-xs text-slate-400">Parayla satılmaz — son 90 günde başarıyla hak edilir ve kalıcı <strong>+%20 GP çarpanı</strong> verir.</p>
@@ -1270,18 +1281,18 @@
         </div>
       `).join('');
 
-      // Mağaza (3D Stüdyo Ürün Görselleriyle Zenginleştirilmiş Kartlar)
+      // Mağaza (Projeye Özel Tasarlanmış Dijital Kart & Rozet Görselleri)
       const SHOP_IMAGES = {
-        vp: './assets/shop-gaming-pin.jpg',
-        steam: './assets/shop-steam-card.jpg',
-        tkt: './assets/shop-raffle-ticket.jpg',
-        pro: './assets/shop-pro-badge.jpg'
+        vp: './assets/shop-gaming-pin.svg',
+        steam: './assets/shop-steam-card.svg',
+        tkt: './assets/shop-raffle-ticket.svg',
+        pro: './assets/shop-pro-badge.svg'
       };
       document.getElementById('btnKycToggle').textContent = state.kycVerified ? '+18 KYC Doğrulandı ✓' : '+18 KYC Doğrula';
       const sg = document.getElementById('shopGrid');
       sg.innerHTML = '';
       state.shop.forEach(item => {
-        const imgSrc = SHOP_IMAGES[item.id] || './assets/shop-pro-badge.jpg';
+        const imgSrc = SHOP_IMAGES[item.id] || './assets/shop-pro-badge.svg';
         const card = document.createElement('div');
         card.className = 'group rounded-2xl bg-[#12172b] border border-slate-800 hover:border-slate-600 transition overflow-hidden flex flex-col justify-between';
         card.innerHTML = `

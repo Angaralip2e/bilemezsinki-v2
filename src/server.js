@@ -147,10 +147,16 @@ export function createAddonServer({
 
       if (req.method === 'GET' && url.pathname.startsWith('/assets/')) {
         const safeName = path.basename(url.pathname);
-        if (/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(safeName)) {
+        if (/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp|svg)$/.test(safeName)) {
           const assetPath = path.resolve(__dirname, '../public/assets', safeName);
           if (fs.existsSync(assetPath)) {
-            const mime = safeName.endsWith('.png') ? 'image/png' : safeName.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+            const mime = safeName.endsWith('.svg')
+              ? 'image/svg+xml; charset=utf-8'
+              : safeName.endsWith('.png')
+                ? 'image/png'
+                : safeName.endsWith('.webp')
+                  ? 'image/webp'
+                  : 'image/jpeg';
             res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=86400' });
             res.end(fs.readFileSync(assetPath));
             return;
