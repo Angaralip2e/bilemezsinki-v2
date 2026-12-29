@@ -65,6 +65,7 @@
 
       <!-- BAKİYE HAPLARI & TEMA -->
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
+        <span id="apiStatusBadge" class="px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Bağlanıyor...</span>
         <span id="topKp" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">85 KP</span>
         <span id="topCh" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold">140 CH</span>
         <span id="topRank" class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold">Rank #4</span>
@@ -539,15 +540,34 @@
             <button type="button" class="dn py-1.5 rounded-lg bg-rose-500 text-white text-[11px] font-extrabold cursor-pointer">▼ DÜŞER</button>
           </div>
         `;
-        const play = (dir) => {
+        const play = async (dir) => {
           const turbo = document.getElementById('chkTurbo').checked;
+          const pick = dir === 'YÜKSELİR' ? 'UP' : 'DOWN';
+          const closePrice = +(c.price * (1 + (Math.random() - 0.48) * 0.01)).toFixed(c.price > 100 ? 2 : 3);
+          if (apiConnected) {
+            const res = await apiPost('/api/rounds/play', {
+              eventId: `cr_${c.symbol}_${Date.now()}`,
+              userId: API_USER_ID,
+              symbol: c.symbol,
+              pick,
+              startPrice: c.price,
+              closePrice,
+              use2xTurbo: turbo,
+              turboSource: 'rewarded_video'
+            });
+            addXp(25);
+            c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
+            toast(`${c.symbol} (API) ${dir}: ${res.outcome?.won ? 'BİLDİN!' : 'Katılım'} +${res.gainedPower} GP`);
+            await syncFromServer();
+            return;
+          }
           if (turbo) addRevenue('rewarded_video', 0.025);
           const won = Math.random() > 0.42;
           const gain = won ? (turbo ? 280 : 140) : 15;
           u.power += gain;
           if (won) u.ch += 15;
           addXp(25);
-          c.price = +(c.price * (1 + (Math.random() - 0.5) * 0.01)).toFixed(c.price > 100 ? 2 : 3);
+          c.price = closePrice;
           c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
           toast(`${c.symbol} ${dir}: ${won ? 'BİLDİN!' : 'Katılım'} +${gain} GP · +25 Sezon XP`);
           render();
@@ -618,8 +638,22 @@
             ${tk.done ? 'Tamamlandı' : 'Görevi Yap'}
           </button>
         `;
-        div.querySelector('.do-task').addEventListener('click', () => {
+        div.querySelector('.do-task').addEventListener('click', async () => {
           tk.done = true;
+          if (apiConnected) {
+            await apiPost('/api/revenue/record', {
+              eventId: `task_${tk.id}_${Date.now()}`,
+              channel: 'offerwall',
+              grossUsd: tk.gross,
+              userId: API_USER_ID,
+              directOfferwallBonus: true,
+              note: tk.title
+            });
+            addXp(35);
+            toast(`Görev (API) onaylandı! +${directKp} KP ve %50 kasa kârı işlendi.`);
+            await syncFromServer();
+            return;
+          }
           addRevenue('offerwall', tk.gross, u);
           u.power += tk.gp;
           addXp(35);
@@ -642,7 +676,14 @@
           </div>
           <button type="button" class="cp-btn px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold cursor-pointer">Video ile Kopyala</button>
         `;
-        div.querySelector('.cp-btn').addEventListener('click', () => {
+        div.querySelector('.cp-btn').addEventListener('click', async () => {
+          if (apiConnected) {
+            const res = await apiPost('/api/copy-coupon', { eventId: `cp_${cc.id}_${Date.now()}`, userId: API_USER_ID, copyCouponId: cc.id });
+            addXp(15);
+            toast(res.ok ? `Kupon (API) kopyalandı! Sen +${res.copierGain} GP, ${cc.author} +${res.authorRoyaltyGain} GP aldı.` : res.reason);
+            await syncFromServer();
+            return;
+          }
           addRevenue('rewarded_video', 0.025);
           cc.copies += 1;
           u.power += 25;
@@ -691,7 +732,14 @@
             ${item.price} ${item.mode.toUpperCase()} ile Al
           </button>
         `;
-        card.querySelector('.rdm-btn').addEventListener('click', () => {
+        card.querySelector('.rdm-btn').addEventListener('click', async () => {
+          if (apiConnected && item.mode === 'ch') {
+            const rewardMap = { vp: 'vp_375', steam: 'steam_5', tkt: 'raffle_ticket' };
+            const res = await apiPost('/api/shop/redeem', { userId: API_USER_ID, rewardId: rewardMap[item.id] || item.id, paymentMode: 'ch' });
+            toast(res.ok ? `${item.title} (API) onaylandı ve teslim edildi!` : res.reason);
+            await syncFromServer();
+            return;
+          }
           if (item.mode === 'ch') {
             if (u.ch < item.price) { toast(`Yetersiz CH (${item.price} CH gerekli).`); return; }
             u.ch -= item.price;
@@ -721,8 +769,99 @@
       ).join('');
     }
 
-    // Hızlı Kazan Sol Menü Butonları
-    document.getElementById('quickWheel').addEventListener('click', () => {
+    const API_USER_ID = 'u_demo';
+    let apiConnected = false;
+
+    async function apiGet(path) {
+      const r = await fetch(path);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }
+
+    async function apiPost(path, body) {
+      const r = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {})
+      });
+      return r.json();
+    }
+
+    async function syncFromServer() {
+      try {
+        const [st, mkt] = await Promise.all([
+          apiGet(`/api/state?userId=${API_USER_ID}`),
+          apiGet('/api/market/prices').catch(() => null)
+        ]);
+        apiConnected = true;
+        const badge = document.getElementById('apiStatusBadge');
+        badge.textContent = 'API: CANLI';
+        badge.className = 'px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold';
+
+        state.blockNum = st.blockNumber || state.blockNum;
+        if (st.treasury) {
+          state.treasury.gross = st.treasury.grossRevenueUsd;
+          state.treasury.poolUsd = st.treasury.pendingPoolUsd;
+          state.treasury.reserve = st.treasury.reserveUsd;
+          state.treasury.house = st.treasury.houseNetProfitUsd;
+        }
+        if (st.ranking && Array.isArray(st.ranking.ranked)) {
+          state.users = st.ranking.ranked.map(r => ({
+            id: r.userId,
+            name: r.username,
+            power: r.effectivePower,
+            ch: r.chPoints,
+            kp: Math.round((r.usdtAvailable || 0) * KP_PER_USD),
+            isMe: r.userId === API_USER_ID,
+            streak: r.streakDays || 5,
+            refs: 2
+          }));
+        }
+        if (st.currentUser) {
+          state.kycVerified = st.currentUser.kycStatus === 'VERIFIED';
+        }
+        if (Array.isArray(st.copyCoupons)) {
+          state.copyCoupons = st.copyCoupons.map(c => ({
+            id: c.id, authorId: c.authorId, author: c.authorName, title: c.title, odds: c.odds, copies: c.copies
+          }));
+        }
+        if (Array.isArray(st.clans)) {
+          state.clans = st.clans.map(c => ({
+            name: c.name, members: c.members, power: c.weeklyPower, rewardKp: c.bonusPoolKp, mine: c.id === 'c_fgs'
+          }));
+        }
+        if (mkt && mkt.prices) {
+          state.cryptos.forEach(c => {
+            if (mkt.prices[c.symbol]) c.price = mkt.prices[c.symbol];
+          });
+        }
+        if (Array.isArray(st.recentRevenue)) {
+          const revLogs = st.recentRevenue.map(r =>
+            `[API GELİR] ${r.channel} +$${Number(r.grossUsd).toFixed(2)} → Kasa +$${Number(r.houseProfitPart).toFixed(2)} | Havuz +${Math.round(Number(r.globalPoolPart) * KP_PER_USD)} KP`
+          );
+          const blkLogs = (st.recentBlocks || []).map(b =>
+            `[API BLOK #${b.blockNumber}] ${Math.round(Number(b.distributedUsd) * KP_PER_USD)} KP dağıtıldı (${b.recipientCount} kişi)`
+          );
+          state.logs = [...blkLogs, ...revLogs].slice(0, 12);
+        }
+        render();
+      } catch {
+        apiConnected = false;
+        const badge = document.getElementById('apiStatusBadge');
+        badge.textContent = 'Önizleme Modu';
+        badge.className = 'px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px]';
+      }
+    }
+
+    // Hızlı Kazan Sol Menü Butonları (API Bağlı)
+    document.getElementById('quickWheel').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/growth/spin-wheel', { eventId: `wh_${Date.now()}`, userId: API_USER_ID });
+        addXp(15);
+        toast(`🎡 Günlük Çark (API): ${res.prize ? res.prize.label : '+CH'} kazandın!`);
+        await syncFromServer();
+        return;
+      }
       addRevenue('rewarded_video', 0.02);
       const prizeCh = [15, 25, 40][Math.floor(Math.random() * 3)];
       me().ch += prizeCh;
@@ -731,7 +870,13 @@
       render();
     });
 
-    document.getElementById('quickVideo').addEventListener('click', () => {
+    document.getElementById('quickVideo').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/growth/watch-video', { userId: API_USER_ID });
+        toast(`▶ Hızlı Video (API): +${res.gainedCh} CH ve +${res.gainedGp} GP eklendi!`);
+        await syncFromServer();
+        return;
+      }
       addRevenue('rewarded_video', 0.02);
       me().ch += 15;
       me().power += 10;
@@ -742,7 +887,14 @@
     document.getElementById('quickOfferwall').addEventListener('click', () => { openTab('kazan'); toast('Oyun görevleri açıldı — tamamla ve +150 KP kazan!'); });
     document.getElementById('quickSurvey').addEventListener('click', () => { openTab('kazan'); toast('3 Dk Anket duvarı açıldı!'); });
 
-    function convertKp(amt) {
+    async function convertKp(amt) {
+      if (apiConnected) {
+        const res = await apiPost('/api/growth/convert-kp', { userId: API_USER_ID, kpAmount: amt });
+        if (!res.ok) { toast(res.reason || 'Çevrim başarısız.'); return; }
+        toast(`⇄ (API) ${res.kpBurned} Sanal KP → ${res.gainedCh} CH çevrildi!`);
+        await syncFromServer();
+        return;
+      }
       const u = me();
       if (u.kp < amt) { toast(`Yetersiz KP (${amt} KP gerekli).`); return; }
       u.kp -= amt;
@@ -754,7 +906,7 @@
     document.getElementById('quickConvert').addEventListener('click', () => convertKp(25));
     document.getElementById('btnConvert25').addEventListener('click', () => convertKp(25));
 
-    // Diğer Etkileşimler
+    // Diğer Etkileşimler (API Bağlı)
     document.getElementById('btnThemeSwitch').addEventListener('click', () => {
       const body = document.getElementById('appBody');
       state.theme = state.theme === 'purple' ? 'gold' : 'purple';
@@ -763,23 +915,43 @@
       document.getElementById('btnThemeSwitch').textContent = state.theme === 'purple' ? 'Mor/Turkuaz' : 'Yeşil/Altın';
     });
 
-    document.getElementById('btnPlayCoupon').addEventListener('click', () => {
+    document.getElementById('btnPlayCoupon').addEventListener('click', async () => {
       if (!state.slip.length) { toast('Önce ortadaki maçlardan en az 1 seçim yap.'); return; }
-      const u = me();
       const odds = state.slip.reduce((a, s) => a * s.o, 1);
+      const selCount = state.slip.length;
       const shield = document.getElementById('chkShield').checked;
+      state.slip = [];
+
+      if (apiConnected) {
+        const res = await apiPost('/api/coupons/play', {
+          userId: API_USER_ID,
+          totalOdds: Number(odds.toFixed(2)),
+          selectionCount: selCount,
+          shieldedByVideo: shield
+        });
+        addXp(30);
+        toast(`Kupon (API · ${res.effectiveStatus}): +${res.gainedPower} GP işlendi!`);
+        await syncFromServer();
+        return;
+      }
+      const u = me();
       if (shield) addRevenue('rewarded_video', 0.03);
       const won = Math.random() > 0.45;
       const gp = won ? Math.round(100 * odds) : (shield ? 85 : 15);
       u.power += gp;
       if (won) u.ch += Math.round(odds * 20);
       addXp(30);
-      state.slip = [];
       toast(won ? `Kupon TUTTU! +${gp} GP kazandın!` : (shield ? `🛡️ Kupon Kalkanı korudu! +85 GP` : `Kupon tutmadı, +15 GP katılım eklendi.`));
       render();
     });
 
-    document.getElementById('btnStreakFreeze').addEventListener('click', () => {
+    document.getElementById('btnStreakFreeze').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/growth/streak-freeze', { eventId: `str_${Date.now()}`, userId: API_USER_ID });
+        toast(`🔥 Seri korundu (API): ${res.newStreakDays} gün!`);
+        await syncFromServer();
+        return;
+      }
       addRevenue('rewarded_video', 0.02);
       me().streak = Math.min(7, me().streak + 1);
       me().kp += 10;
@@ -787,7 +959,20 @@
       render();
     });
 
-    document.getElementById('btnSponsorDerbi').addEventListener('click', () => {
+    document.getElementById('btnSponsorDerbi').addEventListener('click', async () => {
+      if (apiConnected) {
+        await apiPost('/api/revenue/record', {
+          eventId: `derbi_${Date.now()}`,
+          channel: 'b2b_sponsor',
+          grossUsd: 25,
+          userId: API_USER_ID,
+          note: 'Sponsorlu Derbi Gecesi'
+        });
+        addXp(30);
+        toast('Sponsorlu Derbi (API): B2B geliri kasaya (%55) ve KP havuzuna (%35) işlendi!');
+        await syncFromServer();
+        return;
+      }
       addRevenue('b2b_sponsor', 25.0);
       me().power += 120;
       addXp(30);
@@ -795,15 +980,36 @@
       render();
     });
 
-    document.getElementById('btnSimRef').addEventListener('click', () => {
+    document.getElementById('btnSimRef').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/growth/referral', { partnerId: API_USER_ID, referredUserId: `ref_${Date.now()}` });
+        if (res.ok) toast(`Partner daveti (API): Toplam ${res.partnerTotalReferrals} davet · +80 GP!`);
+        await syncFromServer();
+        return;
+      }
       me().refs += 1;
       me().power += 80;
       toast('Yeni partner daveti kaydedildi: +80 GP ve %25 gelir ortağı aktif!');
       render();
     });
 
-    document.getElementById('btnForceBlock').addEventListener('click', distributeBlock);
-    document.getElementById('btnKycToggle').addEventListener('click', () => {
+    document.getElementById('btnForceBlock').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/blocks/distribute', {});
+        toast(res.ok ? `Blok #${res.block.blockNumber} (API): ${Math.round(res.block.distributedUsd * KP_PER_USD)} KP dağıtıldı!` : res.reason);
+        await syncFromServer();
+        return;
+      }
+      distributeBlock();
+    });
+
+    document.getElementById('btnKycToggle').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/kyc/verify', { userId: API_USER_ID, birthDate: '1995-04-12', countryCode: 'RS' });
+        toast(res.ok ? '+18 KYC (API) doğrulandı ve 10Y audit defterine yazıldı!' : res.reason);
+        await syncFromServer();
+        return;
+      }
       state.kycVerified = true;
       toast('+18 KYC doğrulandı!');
       render();
@@ -813,7 +1019,11 @@
       state.blockCountdown -= 1;
       if (state.blockCountdown <= 0) {
         state.blockCountdown = 10;
-        distributeBlock();
+        if (apiConnected) {
+          apiPost('/api/blocks/distribute', {}).then(() => syncFromServer()).catch(() => {});
+        } else {
+          distributeBlock();
+        }
       }
       document.getElementById('blockMiniTimer').textContent = `${state.blockCountdown}s`;
     }, 1000);
@@ -834,6 +1044,7 @@
     addRevenue('b2b_sponsor', 40.0);
     openTab('tahmin');
     render();
+    syncFromServer();
   </script>
 </body>
 </html>

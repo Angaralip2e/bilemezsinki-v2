@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSystemStore } from './db/store.js';
 import { getDatabaseConfig } from './db/pgAdapter.js';
+import { loadStoreSnapshot, saveStoreSnapshot } from './db/persistence.js';
 import { generateCryptoRounds } from './predictionBot.js';
 import { verifyWebhookSignature } from './addonEngine.js';
 import {
@@ -73,8 +74,14 @@ export function createAddonServer({
   store = createSystemStore(),
   webhookSecret = process.env.WEBHOOK_SECRET || 'dev_bilemezsinki_secret',
   offerwallSecret = process.env.OFFERWALL_SECRET || 'dev_offerwall_secret',
-  requireKycForWithdraw = true
+  requireKycForWithdraw = true,
+  snapshotFile = process.env.SNAPSHOT_FILE || ''
 } = {}) {
+  if (snapshotFile) {
+    loadStoreSnapshot(store, snapshotFile);
+  }
+  const persist = () => { if (snapshotFile) saveStoreSnapshot(store, snapshotFile); };
+
   if (store.treasury.grossRevenueUsd === 0) {
     recordExternalRevenue(store, {
       eventId: 'seed_b2b_launch',
@@ -82,6 +89,7 @@ export function createAddonServer({
       grossUsd: 40,
       note: 'Açılış Sponsorlu Kripto Turu'
     });
+    persist();
   }
 
   return http.createServer(async (req, res) => {
@@ -139,25 +147,68 @@ export function createAddonServer({
       if (req.method === 'POST' && url.pathname === '/api/growth/convert-kp') {
         const { json } = await readJsonBody(req);
         const result = convertVirtualKpToCh(store, json);
+        if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/spin-wheel') {
         const { json } = await readJsonBody(req);
         const result = spinDailyWheel(store, json);
+        persist();
         return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/watch-video') {
+        const { json } = await readJsonBody(req);
+        const userId = json.userId || 'u_demo';
+        const rev = recordExternalRevenue(store, {
+          eventId: json.eventId || `vid_${Date.now()}_${Math.random()}`,
+          channel: 'rewarded_video',
+          grossUsd: 0.02,
+          userId,
+          note: 'quick_watch_video'
+        });
+        const user = store.users.get(userId);
+        if (user) {
+          user.chPoints += 15;
+          user.basePower += 10;
+          user.lastActiveAt = new Date().toISOString();
+        }
+        persist();
+        return sendJson(res, 200, { ok: true, gainedCh: 15, gainedGp: 10, revenue: rev, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/streak-freeze') {
         const { json } = await readJsonBody(req);
         const result = activateStreakFreeze(store, json);
+        persist();
         return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/referral') {
         const { json } = await readJsonBody(req);
         const result = registerPartnerReferral(store, json);
+        if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/coupons/play') {
+        const { json } = await readJsonBody(req);
+        const userId = json.userId || 'u_demo';
+        const won = typeof json.forceWin === 'boolean' ? json.forceWin : Math.random() > 0.45;
+        const result = processCouponSettledEvent(store, {
+          eventId: json.eventId || `cpn_${Date.now()}_${Math.random()}`,
+          userId,
+          username: 'Sen (Oyuncu)',
+          status: won ? 'WON' : 'LOST',
+          totalOdds: Number(json.totalOdds) || 2.0,
+          selectionCount: Number(json.selectionCount) || 1,
+          isProPredictor: Boolean(store.users.get(userId)?.isPro),
+          dailyStreakDays: store.users.get(userId)?.streakDays || 1,
+          shieldedByVideo: Boolean(json.shieldedByVideo)
+        });
+        persist();
+        return sendJson(res, 200, { ok: true, ...result, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'GET' && url.pathname === '/api/sponsors/media-kit') {
@@ -167,12 +218,14 @@ export function createAddonServer({
       if (req.method === 'POST' && url.pathname === '/api/sponsors/campaigns') {
         const { json } = await readJsonBody(req);
         const result = createSponsorCampaign(store, json);
+        if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/sponsors/track') {
         const { json } = await readJsonBody(req);
         const result = trackSponsorInteraction(store, json);
+        if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
 
@@ -183,13 +236,19 @@ export function createAddonServer({
       }
 
       if (req.method === 'GET' && url.pathname === '/api/state') {
+        const currentUser = store.users.get(url.searchParams.get('userId') || 'u_demo') || null;
         return sendJson(res, 200, {
+          blockNumber: store.blockNumber,
+          currentUser,
           rounds: generateCryptoRounds({ durationMinutes: 15 }),
           ranking: getGlobalRanking(store),
           copyCoupons: store.copyCoupons,
+          clans: getClanWarStandings(store),
+          shop: BILEMEZSINKI_REWARD_CATALOG,
           treasury: getTreasurySummary(store),
           recentBlocks: store.ledgers.blocks.slice(0, 6),
-          recentRevenue: store.ledgers.revenue.slice(-8).reverse()
+          recentRevenue: store.ledgers.revenue.slice(-8).reverse(),
+          auditCount: (store.auditChain || []).length
         });
       }
 
