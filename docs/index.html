@@ -10,7 +10,14 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .theme-purple { --bs-accent: #7c3aed; --bs-cyan: #22d3ee; }
     .theme-gold   { --bs-accent: #10b981; --bs-cyan: #f59e0b; }
-    .bs-glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-cyan, #22d3ee) 45%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--bs-accent, #7c3aed) 45%, transparent); }
+    .bs-glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-cyan, #22d3ee) 45%, transparent), 0 10px 28px -12px color-mix(in srgb, var(--bs-accent, #7c3aed) 55%, transparent); }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(24, 30, 56, 0.92) 0%, rgba(16, 20, 40, 0.96) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px -15px rgba(0, 0, 0, 0.65);
+    }
+    .wheel-svg {
+      transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
     @keyframes tickerMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -69,6 +76,12 @@
         <span id="topKp" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">85 KP</span>
         <span id="topCh" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold">140 CH</span>
         <span id="topRank" class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold">Rank #4</span>
+        <button id="btnOpenSponsor" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-semibold hover:bg-emerald-500/25 cursor-pointer font-sans">
+          Sponsor Ol
+        </button>
+        <button id="btnModeSwitch" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-semibold hover:bg-amber-500/25 cursor-pointer font-sans" title="Hızlı Test Modu ile Gerçek Kural Modu arasında geç">
+          Mod: Hızlı Test
+        </button>
         <button id="btnOpenHistory" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-cyan-400 cursor-pointer font-sans">
           Geçmiş
         </button>
@@ -432,13 +445,108 @@
 
   <!-- MODAL 2: CH / KP / GP HAREKET GEÇMİŞİ -->
   <div id="historyModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-[#12172b] border border-slate-700 rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[85vh] overflow-y-auto">
+    <div class="glass-card border border-slate-700 rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-bold text-white">📊 CH / KP / GP Hareket Geçmişin</h3>
         <button id="hmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
       </div>
       <div id="hmList" class="space-y-1.5 text-xs font-mono text-slate-300"></div>
     </div>
+  </div>
+
+  <!-- MODAL 3: GERÇEK DÖNEN SVG ŞANS ÇARKI -->
+  <div id="wheelModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="glass-card border border-cyan-400/50 rounded-2xl max-w-sm w-full p-5 space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">🎡 Günlük Şans Çarkı</h3>
+        <button id="wmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
+      </div>
+      <div class="relative mx-auto w-56 h-56 flex items-center justify-center">
+        <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[18px] border-l-transparent border-r-transparent border-t-amber-400 drop-shadow"></div>
+        <svg id="wheelSvg" viewBox="0 0 200 200" class="wheel-svg w-52 h-52 rounded-full border-4 border-cyan-400/70 shadow-2xl">
+          <g transform="translate(100,100)">
+            <path d="M0,0 L0,-100 A100,100 0 0,1 86.6,-50 Z" fill="#7c3aed" />
+            <path d="M0,0 L86.6,-50 A100,100 0 0,1 86.6,50 Z" fill="#0891b2" />
+            <path d="M0,0 L86.6,50 A100,100 0 0,1 0,100 Z" fill="#059669" />
+            <path d="M0,0 L0,100 A100,100 0 0,1 -86.6,50 Z" fill="#4f46e5" />
+            <path d="M0,0 L-86.6,50 A100,100 0 0,1 -86.6,-50 Z" fill="#d97706" />
+            <path d="M0,0 L-86.6,-50 A100,100 0 0,1 0,-100 Z" fill="#be185d" />
+            <text x="34" y="-48" fill="#fff" font-size="11" font-weight="bold">+15 CH</text>
+            <text x="52" y="4" fill="#fff" font-size="11" font-weight="bold">+30 CH</text>
+            <text x="24" y="54" fill="#fff" font-size="11" font-weight="bold">+60 GP</text>
+            <text x="-58" y="54" fill="#fff" font-size="11" font-weight="bold">+25 CH</text>
+            <text x="-82" y="4" fill="#fff" font-size="10" font-weight="bold">+10% OC</text>
+            <text x="-64" y="-48" fill="#fff" font-size="11" font-weight="bold">+50 CH</text>
+            <circle cx="0" cy="0" r="18" fill="#0b0e1a" stroke="#22d3ee" stroke-width="3" />
+            <text x="0" y="4" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="bold">BS</text>
+          </g>
+        </svg>
+      </div>
+      <div id="wheelResultText" class="text-xs text-slate-300">1 kısa video izleyerek çarkı çevir (günde 3 hak).</div>
+      <button id="btnDoSpin" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 font-extrabold text-xs hover:opacity-95 cursor-pointer">
+        ▶ VİDEO İZLE &amp; ÇARKI ÇEVİR
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: VİRAL KAZANÇ KUTLAMA & PAYLAŞIM KARTI -->
+  <div id="winModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="glass-card border border-emerald-400/60 rounded-2xl max-w-sm w-full p-5 space-y-3 text-center">
+      <div class="text-2xl">🏆</div>
+      <h3 id="winTitle" class="text-base font-extrabold text-emerald-300">Tebrikler, Tahminin Tuttu!</h3>
+      <p id="winDesc" class="text-xs text-slate-300"></p>
+      <div class="p-3 rounded-xl bg-[#0b0e1a] border border-slate-800 text-xs font-mono text-cyan-300">
+        BİLEMEZSİNKİ 2.0 · Yatırımsız Tahmin &amp; Ödül
+      </div>
+      <div class="flex gap-2">
+        <button id="btnShareWin" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold cursor-pointer">
+          Paylaş (+10 CH Bonus)
+        </button>
+        <button id="winClose" class="px-4 py-2 rounded-xl bg-slate-800 text-xs text-slate-300 cursor-pointer">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: B2B SPONSOR OL & CANLI MEDYA KİTİ -->
+  <div id="sponsorModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="glass-card border border-emerald-400/50 rounded-2xl max-w-lg w-full p-5 space-y-3 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-emerald-300">🤝 Bilemezsinki 2.0 — B2B Reklam &amp; Medya Kiti</h3>
+          <p class="text-[11px] text-slate-400">%100 Telif-Temiz · Anti-Bot Doğrulanmış Gerçek Kullanıcı Etkileşimi</p>
+        </div>
+        <button id="smClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 cursor-pointer">Kapat</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1">
+          <div class="font-bold text-white">24s Markalı Tur</div>
+          <div class="font-mono text-emerald-400 font-bold">$500+</div>
+          <div class="text-slate-400 text-[11px]">10.000+ doğrulanmış kripto tur etkileşimi</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-cyan-500/40 space-y-1">
+          <div class="font-bold text-cyan-300">Özel Derbi Gecesi</div>
+          <div class="font-mono text-emerald-400 font-bold">$1,500+</div>
+          <div class="text-slate-400 text-[11px]">25.000+ aktif maç kuponu ve canlı rapor</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1">
+          <div class="font-bold text-white">Garantili Görev</div>
+          <div class="font-mono text-emerald-400 font-bold">$250+</div>
+          <div class="text-slate-400 text-[11px]">Sadece tamamlanan tekil aksiyon başına ödeme</div>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-[#0e1324] border border-emerald-500/30 text-xs text-slate-300">
+        <strong>Marka Güvencesi:</strong> Üçüncü parti kulüp/lig arması kullanılmaz; canlı CTR, tekil kullanıcı ve CPA raporu kampanya boyunca şeffaf sunulur.
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBİL ALT GEZİNME ÇUBUĞU -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#101426]/95 backdrop-blur border-t border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1 text-[11px]">
+    <button data-mtab="tahmin" class="m-tab py-1.5 rounded-lg text-center text-cyan-300 font-bold">Tahmin</button>
+    <button data-mtab="kazan" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Kazan</button>
+    <button data-mtab="topluluk" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Sırala</button>
+    <button data-mtab="oduller" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Ödüller</button>
+    <button data-mtab="kasa" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Kasa</button>
   </div>
 
   <script>
@@ -997,24 +1105,13 @@
       }
     }
 
-    // Hızlı Kazan Sol Menü Butonları (API Bağlı)
-    document.getElementById('quickWheel').addEventListener('click', async () => {
-      if (apiConnected) {
-        const res = await apiPost('/api/growth/spin-wheel', { eventId: `wh_${Date.now()}`, userId: API_USER_ID });
-        addXp(15);
-        toast(`🎡 Günlük Çark (API): ${res.prize ? res.prize.label : '+CH'} kazandın!`);
-        await syncFromServer();
+    // Hızlı Kazan Sol Menü Butonları (API Bağlı — quickWheel aşağıda dönen SVG çark modalını açar)
+    document.getElementById('quickVideo').addEventListener('click', async () => {
+      if (realRuleMode && dailyVideos >= 5) {
+        toast('Günlük 5 video hakkın doldu (Gerçek Kural Modu). Yarın tekrar gel!');
         return;
       }
-      addRevenue('rewarded_video', 0.02);
-      const prizeCh = [15, 25, 40][Math.floor(Math.random() * 3)];
-      me().ch += prizeCh;
-      addXp(15);
-      toast(`🎡 Günlük Çark: +${prizeCh} CH kazandın! (Video reklam kasaya işlendi)`);
-      render();
-    });
-
-    document.getElementById('quickVideo').addEventListener('click', async () => {
+      dailyVideos += 1;
       if (apiConnected) {
         const res = await apiPost('/api/growth/watch-video', { userId: API_USER_ID });
         toast(`▶ Hızlı Video (API): +${res.gainedCh} CH ve +${res.gainedGp} GP eklendi!`);
@@ -1024,7 +1121,7 @@
       addRevenue('rewarded_video', 0.02);
       me().ch += 15;
       me().power += 10;
-      toast('▶ Hızlı Video tamamlandı: +15 CH ve +10 GP hesabına eklendi!');
+      toast(`▶ Hızlı Video tamamlandı (${dailyVideos}/5): +15 CH ve +10 GP hesabına eklendi!`);
       render();
     });
 
@@ -1285,6 +1382,111 @@
       addXp(20);
       toast('🎁 Sponsorlu Hediye Kutusu açıldı: +20 CH ve +30 GP!');
       render();
+    });
+
+    // Hızlı Kazan: Günlük Çark artık gerçek dönen SVG Çark Modalını açar!
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+    let realRuleMode = false;
+    let dailySpins = 0;
+    let dailyVideos = 0;
+
+    document.getElementById('quickWheel').addEventListener('click', () => {
+      document.getElementById('wheelModal').classList.remove('hidden');
+    });
+    document.getElementById('wmClose').addEventListener('click', () => {
+      document.getElementById('wheelModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnDoSpin').addEventListener('click', () => {
+      if (wheelSpinning) return;
+      if (realRuleMode && dailySpins >= 3) {
+        document.getElementById('wheelResultText').textContent = 'Günlük 3 çark hakkın doldu (Gerçek Kural Modu). Yarın tekrar gel!';
+        return;
+      }
+      wheelSpinning = true;
+      dailySpins += 1;
+      const prizes = [
+        { label: '+15 CH', ch: 15, gp: 0 },
+        { label: '+30 CH', ch: 30, gp: 0 },
+        { label: '+60 GP', ch: 0, gp: 60 },
+        { label: '+25 CH', ch: 25, gp: 0 },
+        { label: '+%10 Overclock', ch: 10, gp: 40 },
+        { label: '+50 CH', ch: 50, gp: 0 }
+      ];
+      const idx = Math.floor(Math.random() * prizes.length);
+      const chosen = prizes[idx];
+      wheelAngle += 1440 + (360 - idx * 60 - 30);
+      document.getElementById('wheelSvg').style.transform = `rotate(${wheelAngle}deg)`;
+      document.getElementById('wheelResultText').textContent = 'Çark dönüyor...';
+
+      setTimeout(async () => {
+        wheelSpinning = false;
+        if (apiConnected) {
+          await apiPost('/api/growth/spin-wheel', { eventId: `wh_${Date.now()}`, userId: API_USER_ID }).catch(() => {});
+          await syncFromServer();
+        } else {
+          addRevenue('rewarded_video', 0.02);
+          me().ch += chosen.ch;
+          me().power += chosen.gp;
+          render();
+        }
+        addXp(15);
+        document.getElementById('wheelResultText').textContent = `Tebrikler! ${chosen.label} kazandın! (${dailySpins}/3 hak)`;
+        toast(`🎡 Şans Çarkı: ${chosen.label} kazandın!`);
+      }, 3250);
+    });
+
+    // B2B Sponsor Ol Modalı
+    document.getElementById('btnOpenSponsor').addEventListener('click', () => {
+      document.getElementById('sponsorModal').classList.remove('hidden');
+    });
+    document.getElementById('smClose').addEventListener('click', () => {
+      document.getElementById('sponsorModal').classList.add('hidden');
+    });
+
+    // Viral Kazanç Kutlama Kartı
+    function openWinModal(title, desc) {
+      document.getElementById('winTitle').textContent = title;
+      document.getElementById('winDesc').textContent = desc;
+      document.getElementById('winModal').classList.remove('hidden');
+    }
+    document.getElementById('winClose').addEventListener('click', () => {
+      document.getElementById('winModal').classList.add('hidden');
+    });
+    document.getElementById('btnShareWin').addEventListener('click', () => {
+      me().ch += 10;
+      document.getElementById('winModal').classList.add('hidden');
+      toast('Paylaşım linkin kopyalandı! +10 CH viral bonus eklendi.');
+      render();
+    });
+
+    // Hızlı Test / Gerçek Kural Modu Anahtarı
+    document.getElementById('btnModeSwitch').addEventListener('click', () => {
+      realRuleMode = !realRuleMode;
+      const btn = document.getElementById('btnModeSwitch');
+      if (realRuleMode) {
+        state.blockCountdown = 600;
+        btn.textContent = 'Mod: Gerçek Kural';
+        btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold cursor-pointer font-sans';
+        toast('Gerçek Kural Modu aktif: 10 dk (600s) blok sayacı, günde 3 çark ve 5 video limiti devrede.');
+      } else {
+        state.blockCountdown = 10;
+        btn.textContent = 'Mod: Hızlı Test';
+        btn.className = 'px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-semibold cursor-pointer font-sans';
+        toast('Hızlı Test Modu aktif: 10 sn blok sayacı ve limitsiz test.');
+      }
+    });
+
+    // Mobil Alt Gezinme Çubuğu
+    document.querySelectorAll('.m-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openTab(btn.dataset.mtab);
+        document.querySelectorAll('.m-tab').forEach(b => {
+          const act = b.dataset.mtab === btn.dataset.mtab;
+          b.className = 'm-tab py-1.5 rounded-lg text-center ' + (act ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-slate-400');
+        });
+      });
     });
 
     addRevenue('b2b_sponsor', 40.0);
