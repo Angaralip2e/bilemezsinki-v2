@@ -139,15 +139,43 @@ export function getPublicMediaKit(store) {
     platform: 'Bilemezsinki 2.0',
     copyrightPolicy: 'ZERO_THIRD_PARTY_LOGOS — %100 özgün vektör tasarım, resmi piyasa/fikstür API verisi, telif riski sıfır.',
     antiBotGuarantee: 'Cloudflare Turnstile + cihaz parmak izi + tekil kullanıcı doğrulaması',
+    unitPriceUsd: 0.05,
+    guarantees: [
+      'Sıfır Bot / Sıfır Boşa Bütçe: Aynı kullanıcı bir kampanyada yalnızca 1 kez sayılır.',
+      'Hedef Garantisi: Süre doldu bitti yok; satın alınan tekil aksiyon tamamlanana kadar kampanya çalışır.',
+      'Sıfır Telif Riski: Hiçbir kulüp/lig logosu kullanılmaz, marka güvenliği korunur.',
+      'Canlı Şeffaf Rapor: Gösterim, tıklama ve tamamlanan tekil aksiyon anlık raporlanır.'
+    ],
     liveStats: {
       registeredUsers: store.users.size,
       totalBlocksDistributed: store.ledgers.blocks.length,
       activeSponsorCampaigns: activeCampaigns
     },
     packages: [
-      { code: 'BRANDED_ROUND', name: '24s Markalı Kripto Tahmin Turu', minBudgetUsd: 500, estReach: '10.000+ doğrulanmış etkileşim' },
-      { code: 'DERBY_NIGHT', name: 'Özel Derbi / Büyük Maç Sponsorluğu', minBudgetUsd: 1500, estReach: '25.000+ aktif kupon etkileşimi' },
-      { code: 'VERIFIED_ACTION', name: 'Garantili Görev Kampanyası (CPVA)', minBudgetUsd: 250, estReach: 'Yalnızca gerçek tamamlanan aksiyon başına ödeme' }
+      {
+        code: 'PILOT_CPVA',
+        name: 'Pilot Test Paketi',
+        minBudgetUsd: 100,
+        guaranteedActions: 2000,
+        pricePerActionUsd: 0.05,
+        estReach: '2.000 garantili tekil aksiyon — hedef dolana kadar yayında'
+      },
+      {
+        code: 'BRANDED_ROUND',
+        name: 'Markalı Tahmin Turu',
+        minBudgetUsd: 300,
+        guaranteedActions: 6000,
+        pricePerActionUsd: 0.05,
+        estReach: '6.000 garantili tekil aksiyon + kategori içi marka görünürlüğü'
+      },
+      {
+        code: 'CUSTOM_DERBY',
+        name: 'Özel Derbi / Ana Sponsor',
+        minBudgetUsd: 500,
+        guaranteedActions: null,
+        pricePerActionUsd: null,
+        estReach: 'O günkü gerçek aktif oyuncu sayısına göre özel teklif'
+      }
     ]
   };
 }

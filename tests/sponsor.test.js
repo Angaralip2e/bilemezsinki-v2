@@ -13,11 +13,15 @@ test('B2B Reklamveren Motoru: Canlı Medya Kiti, %55 Kasa Kârı ve CTR/CPA Perf
   const base = `http://127.0.0.1:${port}`;
 
   try {
-    // 1. Canli Medya Kiti & Telif-Temiz Sertifikasi
+    // 1. Canli Medya Kiti & Telif-Temiz Sertifikasi + Gercekci CPVA Paketleri
     const mk = await fetch(`${base}/api/sponsors/media-kit`).then(r => r.json());
     assert.equal(mk.ok, true);
     assert.ok(mk.mediaKit.copyrightPolicy.includes('ZERO_THIRD_PARTY_LOGOS'));
+    assert.equal(mk.mediaKit.unitPriceUsd, 0.05);
+    assert.equal(mk.mediaKit.guarantees.length, 4);
     assert.equal(mk.mediaKit.packages.length, 3);
+    assert.equal(mk.mediaKit.packages[0].minBudgetUsd, 100);
+    assert.equal(mk.mediaKit.packages[0].guaranteedActions, 2000);
 
     // 2. Pesin B2B Sponsorluk Kampanyasi ($1000 -> $550 net kasa kari, $350 blok havuzu, $100 rezerv)
     const created = await fetch(`${base}/api/sponsors/campaigns`, {
