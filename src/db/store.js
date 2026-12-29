@@ -172,6 +172,9 @@ export function createSystemStore() {
     },
     userFavorites: { u_demo: ['m1'] },
     userAlarms: { u_demo: ['m1'] },
+    partnerWallets: {
+      u_demo: { pendingCh: 65, totalClaimedCh: 120, activeInvitedActions: 14, lastUpdatedAt: nowIso }
+    },
     ledgers: {
       revenue: [],
       power: [],

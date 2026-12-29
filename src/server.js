@@ -69,6 +69,12 @@ import {
   toggleMatchAlarm,
   toggleMatchFavorite
 } from './services/bulletinService.js';
+import {
+  calculateOwnerProjection,
+  claimPartnerCommission,
+  getPartnerOverview,
+  recordPartnerReferralActivity
+} from './services/partnerService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -460,6 +466,37 @@ export function createAddonServer({
         const result = toggleMatchFavorite(store, { userId: json.userId || 'u_demo', matchId: json.matchId });
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/partner/overview') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, getPartnerOverview(store, uid));
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/partner/activity') {
+        const { json } = await readJsonBody(req);
+        const result = recordPartnerReferralActivity(store, {
+          eventId: json.eventId,
+          partnerId: json.partnerId || json.userId || 'u_demo',
+          actionCount: json.actionCount
+        });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/partner/claim') {
+        const { json } = await readJsonBody(req);
+        const result = claimPartnerCommission(store, { userId: json.userId || 'u_demo' });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/admin/projection') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
+        const dau = url.searchParams.get('dau');
+        const videosPerUserPerDay = url.searchParams.get('videos');
+        const monthlySponsorCampaigns = url.searchParams.get('sponsors');
+        return sendJson(res, 200, calculateOwnerProjection({ dau, videosPerUserPerDay, monthlySponsorCampaigns }));
       }
 
       if (req.method === 'GET' && url.pathname === '/api/comments') {

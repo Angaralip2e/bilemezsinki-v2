@@ -23,6 +23,7 @@ export function saveStoreSnapshot(store, filePath) {
     tournament: store.tournament || null,
     userFavorites: store.userFavorites || {},
     userAlarms: store.userAlarms || {},
+    partnerWallets: store.partnerWallets || {},
     referrals: store.referrals || [],
     ledgers: store.ledgers
   };
@@ -48,6 +49,7 @@ export function loadStoreSnapshot(store, filePath) {
     if (raw.tournament) store.tournament = raw.tournament;
     if (raw.userFavorites) store.userFavorites = raw.userFavorites;
     if (raw.userAlarms) store.userAlarms = raw.userAlarms;
+    if (raw.partnerWallets) store.partnerWallets = raw.partnerWallets;
     if (Array.isArray(raw.referrals)) store.referrals = raw.referrals;
     if (raw.ledgers) store.ledgers = { ...store.ledgers, ...raw.ledgers };
     return true;
