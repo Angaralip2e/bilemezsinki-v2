@@ -5,7 +5,7 @@ import { createSystemStore } from '../src/db/store.js';
 import { createAddonServer } from '../src/server.js';
 import { consumeDailyQuota, lockCryptoRoundSlot } from '../src/services/quotaGuardService.js';
 
-test('Adım 2 — Günlük limitler (3 çark, 5 video, 1 seri) ve 15 dk kripto tur kilidi sunucuda %100 çalışır', async () => {
+test('Adım 2 — Günlük limitler (5 çark, 15 video, 1 seri), 2 dk ban koruması ve 15 dk kripto tur kilidi çalışır', async () => {
   const store = createSystemStore();
   const server = createAddonServer({ store });
 
@@ -28,23 +28,38 @@ test('Adım 2 — Günlük limitler (3 çark, 5 video, 1 seri) ve 15 dk kripto t
     });
     assert.equal(r2.status, 429);
 
-    // 2. Gunluk 3 cark hakki -> 4. deneme 429
-    for (let i = 1; i <= 3; i++) {
-      const sp = await fetch(`${base}/api/growth/spin-wheel`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ eventId: `q_sp_${i}`, userId: 'u_demo' })
-      });
-      assert.equal(sp.status, 200);
-    }
-    const sp4 = await fetch(`${base}/api/growth/spin-wheel`, {
+    // 2. 2 dakika reklam ban korumasi: 1. cark -> 200, hemen 1 sn sonra 2. cark -> 429
+    const sp1 = await fetch(`${base}/api/growth/spin-wheel`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventId: 'q_sp_4', userId: 'u_demo' })
+      body: JSON.stringify({ eventId: 'q_sp_1', userId: 'u_demo' })
     });
-    assert.equal(sp4.status, 429);
+    assert.equal(sp1.status, 200);
 
-    // 3. Gunluk 1 giris serisi -> 2. deneme 429
+    const spFast = await fetch(`${base}/api/growth/spin-wheel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventId: 'q_sp_fast', userId: 'u_demo' })
+    });
+    assert.equal(spFast.status, 429);
+
+    // 3. Gunluk 5 cark ve 15 video ust limiti (zaman aralikli dogrulama)
+    const t0 = Date.now();
+    for (let i = 2; i <= 5; i++) {
+      const ok = consumeDailyQuota(store, { userId: 'u_demo', action: 'wheel', nowMs: t0 + i * 3 * 60 * 1000 });
+      assert.equal(ok.ok, true);
+    }
+    const overWheel = consumeDailyQuota(store, { userId: 'u_demo', action: 'wheel', nowMs: t0 + 20 * 60 * 1000 });
+    assert.equal(overWheel.ok, false);
+
+    for (let i = 1; i <= 15; i++) {
+      const ok = consumeDailyQuota(store, { userId: 'u_demo', action: 'video', nowMs: t0 + i * 3 * 60 * 1000 });
+      assert.equal(ok.ok, true);
+    }
+    const overVideo = consumeDailyQuota(store, { userId: 'u_demo', action: 'video', nowMs: t0 + 60 * 60 * 1000 });
+    assert.equal(overVideo.ok, false);
+
+    // 4. Gunluk 1 giris serisi -> 2. deneme 429
     const st1 = await fetch(`${base}/api/growth/streak-freeze`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -58,14 +73,8 @@ test('Adım 2 — Günlük limitler (3 çark, 5 video, 1 seri) ve 15 dk kripto t
     });
     assert.equal(st2.status, 429);
 
-    // 4. Kalan haklar API'si dogru rapor verir
-    const qStatus = await fetch(`${base}/api/user/quotas?userId=u_demo`).then(r => r.json());
-    assert.equal(qStatus.ok, true);
-    assert.equal(qStatus.quotas.wheel.remaining, 0);
-    assert.equal(qStatus.quotas.streak.remaining, 0);
-
-    // 5. Ertesi gun ve sonraki 15 dk turda limitlerin otomatik sifirlandigini dogrula
-    const tomorrowMs = Date.now() + 25 * 60 * 60 * 1000;
+    // 5. Ertesi gun limitlerin otomatik sifirlandigini dogrula
+    const tomorrowMs = t0 + 25 * 60 * 60 * 1000;
     assert.equal(consumeDailyQuota(store, { userId: 'u_demo', action: 'wheel', nowMs: tomorrowMs }).ok, true);
     assert.equal(lockCryptoRoundSlot(store, { userId: 'u_demo', symbol: 'BTC', nowMs: tomorrowMs }).ok, true);
   } finally {

@@ -1,13 +1,18 @@
 export const DAILY_LIMITS = {
-  wheel: 3,   // Gunde en fazla 3 sans carki
-  video: 5,   // Gunde en fazla 5 hizli video odulu
+  wheel: 5,   // Gunde en fazla 5 sans carki
+  video: 15,  // Gunde en fazla 15 hizli video odulu
   streak: 1   // Gunde en fazla 1 giris serisi odulu
+};
+
+export const ACTION_COOLDOWN_MS = {
+  wheel: 2 * 60 * 1000,  // 2 dakika (reklam agi ban korumasi)
+  video: 2 * 60 * 1000,  // 2 dakika (reklam agi ban korumasi)
+  streak: 0
 };
 
 export const CRYPTO_ROUND_MS = 15 * 60 * 1000; // 15 dakika
 
 function getTurkeyDateKey(nowMs = Date.now()) {
-  // UTC+3 (Turkiye saati) gun anahtari: YYYY-MM-DD
   return new Date(nowMs + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
@@ -25,7 +30,8 @@ function ensureQuotaBucket(store, userId, nowMs = Date.now()) {
       wheel: 0,
       video: 0,
       streak: 0,
-      cryptoLocks: {} // { BTC: windowId, ... }
+      lastActionAt: {},
+      cryptoLocks: {}
     };
     store.quotas.set(userId, fresh);
     return fresh;
@@ -34,15 +40,16 @@ function ensureQuotaBucket(store, userId, nowMs = Date.now()) {
 }
 
 /**
- * Gunluk kota kontrolu (wheel: 3, video: 5, streak: 1)
+ * Gunluk kota + 2 dakika reklam ban korumasi bekleme kontrolu
  */
-export function consumeDailyQuota(store, { userId, action, nowMs = Date.now() }) {
+export function consumeDailyQuota(store, { userId, action, nowMs = Date.now(), skipCooldown = false }) {
   const limit = DAILY_LIMITS[action];
   if (!limit) return { ok: true };
 
   const bucket = ensureQuotaBucket(store, userId, nowMs);
+  const labels = { wheel: 'Günlük Şans Çarkı', video: 'Hızlı Video', streak: 'Günlük Giriş Serisi' };
+
   if (bucket[action] >= limit) {
-    const labels = { wheel: 'Günlük Şans Çarkı', video: 'Hızlı Video', streak: 'Günlük Giriş Serisi' };
     return {
       ok: false,
       statusCode: 429,
@@ -52,7 +59,20 @@ export function consumeDailyQuota(store, { userId, action, nowMs = Date.now() })
     };
   }
 
+  const cooldownMs = ACTION_COOLDOWN_MS[action] || 0;
+  const lastAt = bucket.lastActionAt[action] || 0;
+  if (!skipCooldown && cooldownMs > 0 && lastAt > 0 && (nowMs - lastAt) < cooldownMs) {
+    const remainSec = Math.max(1, Math.ceil((cooldownMs - (nowMs - lastAt)) / 1000));
+    return {
+      ok: false,
+      statusCode: 429,
+      reason: `${labels[action]} için reklam koruması aktif. ${remainSec} sn sonra tekrar dene.`,
+      retryAfterSec: remainSec
+    };
+  }
+
   bucket[action] += 1;
+  bucket.lastActionAt[action] = nowMs;
   return { ok: true, used: bucket[action], limit, remaining: limit - bucket[action] };
 }
 
@@ -81,9 +101,6 @@ export function lockCryptoRoundSlot(store, { userId, symbol, nowMs = Date.now() 
   return { ok: true, symbol: key, windowId };
 }
 
-/**
- * Kullanicinin gunluk kalan hak ozeti
- */
 export function getUserQuotaStatus(store, userId, nowMs = Date.now()) {
   const bucket = ensureQuotaBucket(store, userId, nowMs);
   return {

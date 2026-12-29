@@ -70,7 +70,7 @@ function sendJson(res, statusCode, payload) {
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature'
+    'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-Admin-Key'
   });
   res.end(JSON.stringify(payload));
 }
@@ -79,9 +79,16 @@ export function createAddonServer({
   store = createSystemStore(),
   webhookSecret = process.env.WEBHOOK_SECRET || 'dev_bilemezsinki_secret',
   offerwallSecret = process.env.OFFERWALL_SECRET || 'dev_offerwall_secret',
+  adminApiKey = process.env.ADMIN_API_KEY || '',
   requireKycForWithdraw = true,
   snapshotFile = process.env.SNAPSHOT_FILE || ''
 } = {}) {
+  const isAdminRequest = (req) => {
+    if (!adminApiKey) return true; // Test/gelistirme modunda anahtar tanimlanmadiysa acik
+    const key = req.headers['x-admin-key'];
+    return typeof key === 'string' && key === adminApiKey;
+  };
+
   if (snapshotFile) {
     loadStoreSnapshot(store, snapshotFile);
   }
@@ -102,7 +109,7 @@ export function createAddonServer({
       res.writeHead(204, {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature'
+        'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-Admin-Key'
       });
       res.end();
       return;
@@ -273,11 +280,14 @@ export function createAddonServer({
       }
 
       if (req.method === 'GET' && url.pathname === '/api/sponsors/leads') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
         return sendJson(res, 200, { ok: true, leads: store.sponsorLeads || [] });
       }
 
       if (req.method === 'GET' && url.pathname === '/api/state') {
         const currentUser = store.users.get(url.searchParams.get('userId') || 'u_demo') || null;
+        const admin = isAdminRequest(req);
+        const fullTreasury = getTreasurySummary(store);
         return sendJson(res, 200, {
           blockNumber: store.blockNumber,
           currentUser,
@@ -286,10 +296,10 @@ export function createAddonServer({
           copyCoupons: store.copyCoupons,
           clans: getClanWarStandings(store),
           shop: BILEMEZSINKI_REWARD_CATALOG,
-          treasury: getTreasurySummary(store),
+          treasury: admin ? fullTreasury : { pendingPoolUsd: fullTreasury.pendingPoolUsd, isSolvent: fullTreasury.isSolvent },
           recentBlocks: store.ledgers.blocks.slice(0, 6),
-          recentRevenue: store.ledgers.revenue.slice(-8).reverse(),
-          auditCount: (store.auditChain || []).length
+          recentRevenue: admin ? store.ledgers.revenue.slice(-8).reverse() : [],
+          auditCount: admin ? (store.auditChain || []).length : undefined
         });
       }
 
@@ -325,6 +335,7 @@ export function createAddonServer({
       }
 
       if (req.method === 'GET' && url.pathname === '/api/admin/apml-report') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
         return sendJson(res, 200, { ok: true, report: generateApmlComplianceReport(store) });
       }
 
