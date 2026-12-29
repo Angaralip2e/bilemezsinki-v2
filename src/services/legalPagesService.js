@@ -55,8 +55,8 @@ export const LEGAL_DOCUMENTS = {
   },
   uyum: {
     slug: 'uyum',
-    title: 'Sırbistan Uyum, Adil Oyun & Telif Garantisi',
-    enTitle: 'Serbia Compliance, Fair Play & Copyright',
+    title: 'Adil Oyun, Uyum & Telif Garantisi',
+    enTitle: 'Fair Play, Compliance & Copyright',
     badge: 'ZERO_THIRD_PARTY_LOGOS',
     updatedAt: UPDATED_AT,
     summary: 'Bilemezsinki 2.0, Sırbistan dijital varlık ve şans oyunları mevzuatına uyumlu sıfır depozito ilkesiyle ve üçüncü taraf logosu içermeyen özgün görsellerle çalışır.',
