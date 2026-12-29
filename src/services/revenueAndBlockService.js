@@ -17,6 +17,7 @@ export function recordExternalRevenue(store, {
   grossUsd,
   userId = null,
   directOfferwallBonus = false,
+  holdDirectBonus = false,
   note = ''
 }) {
   if (!eventId) throw new Error('eventId zorunludur.');
@@ -46,12 +47,14 @@ export function recordExternalRevenue(store, {
   if (channel === 'offerwall' && directOfferwallBonus && userId) {
     directUserPart = Number((kpBudget * 0.60).toFixed(6));
     globalPoolPart = Number((kpBudget - directUserPart).toFixed(6));
-    addUsdtLedger(store, {
-      userId,
-      deltaAvailable: directUserPart,
-      reason: `offerwall_direct:${note || eventId}`,
-      refId: eventId
-    });
+    if (!holdDirectBonus) {
+      addUsdtLedger(store, {
+        userId,
+        deltaAvailable: directUserPart,
+        reason: `offerwall_direct:${note || eventId}`,
+        refId: eventId
+      });
+    }
   }
 
   store.treasury.grossRevenueUsd = Number((store.treasury.grossRevenueUsd + gross).toFixed(6));

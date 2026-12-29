@@ -1,3 +1,5 @@
+import { createDefaultEpinVault } from '../services/epinVaultService.js';
+
 /**
  * Kasa Hep Kazanir (Solvency-Locked) Dis Gelir Paylasim Oranlari
  * Sirbistan sifir gri alan kurali: Kullanicidan ucretli guc/odul satisi yok.
@@ -24,6 +26,8 @@ export function createSystemStore() {
     auditChain: [],
     amlFlags: [],
     deviceIndex: new Map(),
+    escrowHolds: [],
+    epinVault: createDefaultEpinVault(nowIso),
     treasury: {
       grossRevenueUsd: 0,
       pendingPoolUsd: 0,

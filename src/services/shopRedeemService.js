@@ -1,10 +1,11 @@
 import { addUsdtLedger, ensureUser } from '../db/store.js';
 import { getRewardById } from '../config/rewardCatalog.js';
+import { assignNextEpinCode, getAvailableEpinCount } from './epinVaultService.js';
 
 /**
  * bilemezsinki.com /shop & /giveaways odul teslim motoru.
- * Kasa Kilidi: Nakit maliyetli oduller (VP, Steam, USDT) yalnizca kasanin
- * dagitilabilir odul havuzu/bakiyesi yeterli oldugunda onaylanir -> zarar ihtimali 0.
+ * Kasa Kilidi: Nakit maliyetli oduller (VP, Steam, UC, USDT) yalnizca kasanin
+ * dagitilabilir odul havuzu/bakiyesi yeterli ve (anlik E-Pin icin) kod stogu varken onaylanir -> zarar ihtimali 0.
  */
 export function redeemCatalogReward(store, {
   userId,
@@ -38,7 +39,7 @@ export function redeemCatalogReward(store, {
     return { ok: true, redemption: ticket, remainingCh: user.chPoints };
   }
 
-  // 2. Nakit maliyetli oduller (E-Pin VP/Steam veya Lisansli USDT)
+  // 2. Nakit maliyetli oduller (E-Pin VP/Steam/UC veya Lisansli USDT)
   if (reward.category === 'crypto' && (!destination || destination.trim().length < 6)) {
     return { ok: false, reason: 'Lisanslı USDT ödülü için geçerli alıcı adresi gerekir.' };
   }
@@ -52,6 +53,8 @@ export function redeemCatalogReward(store, {
     };
   }
 
+  // Once tum bakiye, fon ve stok kontrolleri yapilir (stok yoksa SIFIR kesinti)
+  let availableChFund = 0;
   if (paymentMode === 'ch') {
     if (reward.costCh <= 0) {
       return { ok: false, reason: 'Bu ödül yalnızca USDT bakiyesiyle alınabilir.' };
@@ -60,21 +63,36 @@ export function redeemCatalogReward(store, {
       return { ok: false, reason: `Yetersiz CH puanı (${reward.costCh} CH gerekli).` };
     }
     if (reward.supplierCostUsd > 0) {
-      const availableChFund = Number((store.treasury.chRewardFundUsd || 0).toFixed(6));
+      availableChFund = Number((store.treasury.chRewardFundUsd || 0).toFixed(6));
       if (availableChFund < reward.supplierCostUsd) {
         return {
           ok: false,
           reason: 'Kasa koruması: CH ödül fonu şu an bu E-Pin maliyetini karşılamıyor; yeni dış gelirle otomatik açılır.'
         };
       }
+    }
+  } else {
+    if (user.usdtAvailable < reward.costUsdt) {
+      return { ok: false, reason: `Yetersiz USDT bakiyesi ($${reward.costUsdt.toFixed(2)} gerekli).` };
+    }
+  }
+
+  if (reward.delivery === 'ANINDA_KOD' && getAvailableEpinCount(store, reward.id) < 1) {
+    return {
+      ok: false,
+      outOfStock: true,
+      reason: 'Bu E-Pin ürününün anlık kod stoğu tükendi; yeni stok eklendiğinde otomatik açılır.'
+    };
+  }
+
+  // Kontroller gecti -> kesinti + atomik kod atamasi
+  if (paymentMode === 'ch') {
+    if (reward.supplierCostUsd > 0) {
       store.treasury.chRewardFundUsd = Number((availableChFund - reward.supplierCostUsd).toFixed(6));
       store.treasury.shopPayoutSpentUsd = Number(((store.treasury.shopPayoutSpentUsd || 0) + reward.supplierCostUsd).toFixed(6));
     }
     user.chPoints -= reward.costCh;
   } else {
-    if (user.usdtAvailable < reward.costUsdt) {
-      return { ok: false, reason: `Yetersiz USDT bakiyesi ($${reward.costUsdt.toFixed(2)} gerekli).` };
-    }
     addUsdtLedger(store, {
       userId,
       deltaAvailable: -reward.costUsdt,
@@ -83,8 +101,14 @@ export function redeemCatalogReward(store, {
     });
   }
 
+  const redemptionId = `rdm_${store.ledgers.withdrawals.length + 1}`;
+  let assigned = null;
+  if (reward.delivery === 'ANINDA_KOD') {
+    assigned = assignNextEpinCode(store, { rewardId: reward.id, userId, redemptionId });
+  }
+
   const redemption = {
-    id: `rdm_${store.ledgers.withdrawals.length + 1}`,
+    id: redemptionId,
     ts: new Date().toISOString(),
     userId,
     rewardId: reward.id,
@@ -94,6 +118,8 @@ export function redeemCatalogReward(store, {
     guaranteedHouseProfitUsd: Number((reward.minGrossRevenueBackedUsd * 0.60).toFixed(2)),
     delivery: reward.delivery,
     destination: destination || 'IN_APP_CODE_INBOX',
+    deliveredCode: assigned && assigned.ok ? assigned.code : null,
+    maskedCode: assigned && assigned.ok ? assigned.maskedCode : null,
     status: reward.delivery === 'ANINDA_KOD' ? 'DELIVERED_DIGITAL_CODE' : 'QUEUED_FOR_LICENSED_PROVIDER'
   };
   store.ledgers.withdrawals.unshift(redemption);
@@ -102,6 +128,7 @@ export function redeemCatalogReward(store, {
     ok: true,
     redemption,
     remainingCh: user.chPoints,
-    remainingUsdt: user.usdtAvailable
+    remainingUsdt: user.usdtAvailable,
+    stockRemaining: reward.delivery === 'ANINDA_KOD' ? getAvailableEpinCount(store, reward.id) : null
   };
 }

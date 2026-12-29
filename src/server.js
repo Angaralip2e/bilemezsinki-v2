@@ -75,6 +75,19 @@ import {
   getPartnerOverview,
   recordPartnerReferralActivity
 } from './services/partnerService.js';
+import {
+  createOfferwallHold,
+  getAdminHoldsOverview,
+  getUserHoldsOverview,
+  releaseMaturedHolds,
+  resolveOfferwallHoldDays
+} from './services/escrowHoldService.js';
+import {
+  getAdminEpinVaultSummary,
+  getEpinStockCounts,
+  getUserDeliveredCodes,
+  importEpinCodes
+} from './services/epinVaultService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -555,6 +568,7 @@ export function createAddonServer({
           secret: offerwallSecret,
           payload: json
         });
+        if (result.ok) persist();
         return sendJson(res, result.statusCode || 200, result);
       }
 
@@ -585,8 +599,28 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/revenue/record') {
         const { json } = await readJsonBody(req);
-        const result = recordExternalRevenue(store, json);
-        return sendJson(res, 200, { ok: true, ...result });
+        const holdDays = (json.applyHold && json.channel === 'offerwall' && json.directOfferwallBonus && json.userId)
+          ? resolveOfferwallHoldDays(Number(json.grossUsd))
+          : 0;
+        const result = recordExternalRevenue(store, {
+          ...json,
+          holdDirectBonus: holdDays > 0
+        });
+        let hold = null;
+        if (!result.duplicate && holdDays > 0 && result.record.directUserPart > 0) {
+          hold = createOfferwallHold(store, {
+            transactionId: json.eventId || result.record.eventId,
+            eventId: result.record.eventId,
+            userId: json.userId,
+            provider: json.provider || 'Offerwall',
+            offerTitle: json.note || 'Offerwall Görevi',
+            grossUsd: Number(json.grossUsd),
+            amountUsd: result.record.directUserPart,
+            holdDays
+          });
+        }
+        if (!result.duplicate) persist();
+        return sendJson(res, 200, { ok: true, ...result, holdDays, hold });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/blocks/distribute') {
@@ -629,19 +663,66 @@ export function createAddonServer({
       }
 
       if (req.method === 'GET' && url.pathname === '/api/shop/catalog') {
-        return sendJson(res, 200, { ok: true, items: BILEMEZSINKI_REWARD_CATALOG });
+        const counts = getEpinStockCounts(store);
+        const items = BILEMEZSINKI_REWARD_CATALOG.map(item => ({
+          ...item,
+          stockCount: item.delivery === 'ANINDA_KOD' ? (counts[item.id] || 0) : null
+        }));
+        return sendJson(res, 200, { ok: true, items, stockCounts: counts });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/shop/redeem') {
         const { json } = await readJsonBody(req);
         const result = redeemCatalogReward(store, json);
         if (result.ok) {
+          const auditPayload = { ...result.redemption };
+          delete auditPayload.deliveredCode;
           appendAuditLog(store, {
             eventType: 'SHOP_REWARD_REDEEMED',
             actorId: json.userId,
-            payload: result.redemption
+            payload: auditPayload
           });
+          persist();
         }
+        return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/user/holds') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, getUserHoldsOverview(store, uid));
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/user/codes') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, getUserDeliveredCodes(store, uid));
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/admin/holds') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
+        return sendJson(res, 200, getAdminHoldsOverview(store));
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/admin/holds/release') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
+        const { json } = await readJsonBody(req);
+        const result = releaseMaturedHolds(store, {
+          holdId: json.holdId || null,
+          force: Boolean(json.force)
+        });
+        if (result.releasedCount > 0) persist();
+        return sendJson(res, 200, { ...result, overview: getAdminHoldsOverview(store) });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/admin/epin-vault') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
+        return sendJson(res, 200, getAdminEpinVaultSummary(store));
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/admin/epin-vault/import') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
+        const { json } = await readJsonBody(req);
+        const result = importEpinCodes(store, json);
+        if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
 

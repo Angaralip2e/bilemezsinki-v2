@@ -24,6 +24,8 @@ export function saveStoreSnapshot(store, filePath) {
     userFavorites: store.userFavorites || {},
     userAlarms: store.userAlarms || {},
     partnerWallets: store.partnerWallets || {},
+    escrowHolds: store.escrowHolds || [],
+    epinVault: store.epinVault || [],
     referrals: store.referrals || [],
     ledgers: store.ledgers
   };
@@ -58,6 +60,8 @@ export function loadStoreSnapshot(store, filePath) {
     if (raw.userFavorites) store.userFavorites = raw.userFavorites;
     if (raw.userAlarms) store.userAlarms = raw.userAlarms;
     if (raw.partnerWallets) store.partnerWallets = raw.partnerWallets;
+    if (Array.isArray(raw.escrowHolds)) store.escrowHolds = raw.escrowHolds;
+    if (Array.isArray(raw.epinVault)) store.epinVault = raw.epinVault;
     if (Array.isArray(raw.referrals)) store.referrals = raw.referrals;
     if (raw.ledgers) store.ledgers = { ...store.ledgers, ...raw.ledgers };
     return true;

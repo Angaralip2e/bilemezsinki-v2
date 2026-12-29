@@ -661,6 +661,16 @@
             </button>
           </div>
           <div id="earnTasks" class="space-y-2.5"></div>
+          <div class="pt-3 border-t border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-amber-300">Güvenlik Onayında Bekleyen Ödüller (Hold)</h3>
+                <p class="text-[11px] text-slate-400">Büyük görevlerde chargeback / bot koruması: reklam ağı onaylayınca (14–30 gün) otomatik kullanılabilir KP’ye aktarılır.</p>
+              </div>
+              <span id="userPendingKpBadge" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono font-bold text-amber-300">Bekleyen: 0 KP</span>
+            </div>
+            <div id="userHoldsList" class="space-y-1.5 text-xs"></div>
+          </div>
         </div>
 
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2.5">
@@ -865,6 +875,16 @@
           </div>
         </div>
         <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Teslim Alınan E-Pin Kodlarım</h3>
+              <p class="text-xs text-slate-400">Satın aldığın anlık dijital kodlar yalnızca sana özel bu kutuda saklanır. Audit kayıtlarında maskelenir.</p>
+            </div>
+            <span id="deliveredCodesCount" class="px-2.5 py-1 rounded-full bg-[#0e1324] border border-slate-700 text-[11px] font-mono text-cyan-300">0 kod</span>
+          </div>
+          <div id="deliveredCodesList" class="space-y-2 text-xs"></div>
+        </div>
       </div>
 
       <!-- SEKME 5: PROFİLİM, KUPONLARIM & BAŞARIM ROZETLERİ -->
@@ -1099,6 +1119,49 @@
           <div id="admLeadsList" class="space-y-1.5 text-xs text-slate-300">
             <div class="text-slate-400">Henüz başvuru yok. Üstteki "Sponsor Ol" penceresinden test başvurusu gönderebilirsin.</div>
           </div>
+        </div>
+
+        <!-- E-PİN KOD STOK KASASI (ADMIN) -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-cyan-300">E-Pin Kod Stok Kasası (Admin)</h2>
+              <p class="text-xs text-slate-400">Tedarikçiden alınan PIN kodlarını satır satır yükle. Stok 0 olursa mağazada alım otomatik kilitlenir.</p>
+            </div>
+            <span id="admVaultTotal" class="px-2.5 py-1 rounded-full bg-[#0e1324] border border-slate-700 text-[11px] font-mono text-emerald-400">8 hazır kod</span>
+          </div>
+          <div id="admVaultCounts" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            <select id="admVaultReward" class="px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-slate-100">
+              <option value="uc_60">PUBG Mobile 60 UC</option>
+              <option value="vp_375">Valorant 375 VP</option>
+              <option value="gift_media_1m">Dijital Yayın &amp; Müzik 1 Ay</option>
+              <option value="steam_5">Steam $5 Cüzdan Kodu</option>
+            </select>
+            <input id="admVaultNote" type="text" maxlength="60" placeholder="Parti notu (örn. Aralık 2026 Stok)" class="px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-slate-100" />
+            <button id="btnImportEpinCodes" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold cursor-pointer transition">
+              Stok Kasasına Yükle
+            </button>
+          </div>
+          <textarea id="admVaultCodes" rows="2" placeholder="Her satıra 1 PIN kodu yaz (örn: SUP-UC60-9001-XXXX)" class="w-full px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-xs font-mono text-slate-100"></textarea>
+          <div id="admVaultRecent" class="space-y-1 text-[11px] font-mono text-slate-300 max-h-36 overflow-y-auto"></div>
+        </div>
+
+        <!-- OFFERWALL HOLD (ESCROW) YÖNETİMİ (ADMIN) -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-amber-300">Offerwall Hold (14–30 Gün Güvenlik Kilidi) Yönetimi</h2>
+              <p class="text-xs text-slate-400">Orta ($2–$4.99 → 14g) ve yüksek (≥$5 → 30g) görev ödülleri reklam ağı onaylayana kadar burada bekler.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="admHoldsSummary" class="text-[11px] font-mono text-amber-300">0 kilitli · $0.00</span>
+              <button id="btnReleaseMaturedHolds" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-[11px] font-semibold text-amber-300 cursor-pointer transition">
+                Vadesi Gelenleri Serbest Bırak
+              </button>
+            </div>
+          </div>
+          <div id="admHoldsList" class="space-y-1.5 text-xs"></div>
         </div>
 
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
@@ -1834,19 +1897,22 @@
       sponsorClaim: null
     };
 
-    function addRevenue(channel, gross, directUser = null) {
+    function addRevenue(channel, gross, directUser = null, opts = {}) {
       const s = SPLITS[channel];
       const kpBudget = +(gross * s.kpPool).toFixed(4);
       const chFund = +(gross * s.chFund).toFixed(4);
       const reserve = +(gross * s.reserve).toFixed(4);
       const house = +(gross - kpBudget - chFund - reserve).toFixed(4);
       let directKp = 0;
+      let directUsd = 0;
       let poolUsd = kpBudget;
       if (channel === 'offerwall' && directUser) {
-        const directUsd = +(kpBudget * 0.60).toFixed(4);
+        directUsd = +(kpBudget * 0.60).toFixed(4);
         poolUsd = +(kpBudget - directUsd).toFixed(4);
         directKp = Math.round(directUsd * KP_PER_USD);
-        directUser.kp += directKp;
+        if (!opts.holdDirect) {
+          directUser.kp += directKp;
+        }
       }
       state.treasury.gross = +(state.treasury.gross + gross).toFixed(4);
       state.treasury.poolUsd = +(state.treasury.poolUsd + poolUsd).toFixed(4);
@@ -2263,17 +2329,24 @@
         slipEl.innerHTML = '<div class="p-3 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-center text-xs text-slate-400">Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.</div>';
       }
 
-      // Görevler
+      // Görevler (14-30 Gün Hold Korumalı)
       const et = document.getElementById('earnTasks');
       et.innerHTML = '';
       state.tasks.forEach(tk => {
         const directKp = Math.round(tk.gross * SPLITS.offerwall.kpPool * 0.60 * KP_PER_USD);
+        const holdDays = resolveHoldDaysClient(tk.gross);
+        const holdBadge = holdDays > 0
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono text-[10px] font-semibold">${holdDays} Gün Güvenlik Beklemesi (Hold)</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[10px] font-semibold">Anında Onay</span>`;
         const div = document.createElement('div');
         div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap items-center justify-between gap-2';
         div.innerHTML = `
-          <div>
-            <div class="text-[13px] font-semibold text-white">${tk.title}</div>
-            <div class="text-xs text-slate-400 mt-0.5">Ödül: <strong class="text-cyan-400">+${directKp} KP</strong> + <strong class="text-slate-200">${tk.gp} GP</strong> · <span class="text-emerald-400">Anında Onay</span></div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="text-[13px] font-semibold text-white">${tk.title}</div>
+              ${holdBadge}
+            </div>
+            <div class="text-xs text-slate-400">Ödül: <strong class="text-cyan-400">+${directKp} KP</strong> + <strong class="text-slate-200">${tk.gp} GP</strong></div>
           </div>
           <button type="button" class="do-task px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${tk.done ? 'bg-slate-800 text-slate-500' : 'bg-teal-600 hover:bg-teal-500 text-white'}" ${tk.done ? 'disabled' : ''}>
             ${tk.done ? 'Tamamlandı ✓' : 'Görevi Yap'}
@@ -2282,23 +2355,43 @@
         div.querySelector('.do-task').addEventListener('click', async () => {
           tk.done = true;
           if (apiConnected) {
-            await apiPost('/api/revenue/record', {
+            const res = await apiPost('/api/revenue/record', {
               eventId: `task_${tk.id}_${Date.now()}`,
               channel: 'offerwall',
               grossUsd: tk.gross,
               userId: API_USER_ID,
               directOfferwallBonus: true,
+              applyHold: true,
               note: tk.title
             });
             addXp(35);
-            toast(`Görev (API) onaylandı! +${directKp} KP ve %60 kasa kârı işlendi.`);
+            toast(res.holdDays > 0
+              ? `Görev (API) alındı! +${directKp} KP güvenlik onayında (${res.holdDays} gün Hold) bekletiliyor.`
+              : `Görev (API) onaylandı! +${directKp} KP ve %60 kasa kârı işlendi.`);
             await syncFromServer();
             return;
           }
-          addRevenue('offerwall', tk.gross, u);
+          addRevenue('offerwall', tk.gross, u, { holdDirect: holdDays > 0 });
+          if (holdDays > 0) {
+            const amtUsd = +(tk.gross * SPLITS.offerwall.kpPool * 0.60).toFixed(4);
+            state.holds.unshift({
+              id: `hold_local_${Date.now()}`,
+              offerTitle: tk.title,
+              userId: API_USER_ID,
+              grossUsd: tk.gross,
+              amountUsd: amtUsd,
+              kpAmount: Math.round(amtUsd * KP_PER_USD),
+              holdDays,
+              status: 'HELD',
+              createdAt: new Date().toISOString(),
+              releaseAt: new Date(Date.now() + holdDays * 86400000).toISOString()
+            });
+            toast(`Görev alındı! +${directKp} KP güvenlik onayına (${holdDays} gün Hold) alındı.`);
+          } else {
+            toast(`Görev onaylandı! +${directKp} Sanal KP + ${tk.gp} GP eklendi.`);
+          }
           u.power += tk.gp;
           addXp(35);
-          toast(`Görev onaylandı! +${directKp} Sanal KP + ${tk.gp} GP eklendi.`);
           render();
         });
         et.appendChild(div);
@@ -2392,6 +2485,13 @@
       filteredShop.forEach(item => {
         const imgSrc = SHOP_IMAGES[item.id] || './assets/shop-pro-badge.svg';
         const catLabel = SHOP_CAT_LABELS[item.cat] || (item.mode === 'ch' ? 'Dijital Kod' : 'Sanal KP Paketi');
+        const rewardId = SHOP_TO_REWARD_ID[item.id] || null;
+        const isEpin = item.supplierCostUsd > 0 && rewardId;
+        const stockCount = isEpin ? getClientStockCount(rewardId) : null;
+        const outOfStock = isEpin && stockCount < 1;
+        const stockBadge = isEpin
+          ? `<span class="absolute bottom-2.5 left-3 text-[10px] font-mono px-2 py-0.5 rounded-md bg-black/75 backdrop-blur border ${outOfStock ? 'border-rose-500/50 text-rose-400' : 'border-emerald-500/40 text-emerald-400'} font-semibold">${outOfStock ? 'Stok Tükendi' : `Stok: ${stockCount} kod`}</span>`
+          : '';
         const card = document.createElement('div');
         card.className = 'group rounded-2xl bg-[#12172b] border border-slate-800 hover:border-teal-500/45 transition overflow-hidden flex flex-col justify-between';
         card.innerHTML = `
@@ -2401,6 +2501,7 @@
               <div class="absolute inset-0 bg-gradient-to-t from-[#11161f] via-transparent to-black/30"></div>
               <span class="absolute top-3 left-3 text-[10px] px-2 py-0.5 rounded-md bg-black/70 backdrop-blur border border-white/10 text-slate-200 font-medium">${catLabel}</span>
               <span class="absolute top-3 right-3 font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-black/75 backdrop-blur border border-teal-500/40 text-cyan-300">${item.price} ${item.mode.toUpperCase()}</span>
+              ${stockBadge}
             </div>
             <div class="p-4 pb-3 space-y-1">
               <div class="text-sm font-bold text-white">${escapeHtml(item.title)}</div>
@@ -2408,16 +2509,21 @@
             </div>
           </div>
           <div class="px-4 pb-4">
-            <button type="button" class="rdm-btn w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
-              ${item.price} ${item.mode.toUpperCase()} ile Al
+            <button type="button" ${outOfStock ? 'disabled' : ''} class="rdm-btn w-full py-2.5 rounded-xl ${outOfStock ? 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed' : 'bg-teal-600 hover:bg-teal-500 text-white cursor-pointer'} text-xs font-semibold transition">
+              ${outOfStock ? 'Stok Tükendi' : `${item.price} ${item.mode.toUpperCase()} ile Al`}
             </button>
           </div>
         `;
         card.querySelector('.rdm-btn').addEventListener('click', async () => {
+          if (outOfStock) return;
           if (apiConnected && item.mode === 'ch') {
             const rewardMap = { vp: 'vp_375', uc: 'uc_60', steam: 'steam_5', media: 'gift_media_1m', tkt: 'raffle_ticket' };
             const res = await apiPost('/api/shop/redeem', { userId: API_USER_ID, rewardId: rewardMap[item.id] || item.id, paymentMode: 'ch' });
-            toast(res.ok ? `${item.title} (API) onaylandı ve teslim edildi!` : res.reason);
+            if (res.ok && res.redemption && res.redemption.deliveredCode) {
+              toast(`${item.title} kodu teslim edildi! "Teslim Alınan E-Pin Kodlarım" kutusundan kopyalayabilirsin.`);
+            } else {
+              toast(res.ok ? `${item.title} (API) onaylandı ve teslim edildi!` : res.reason);
+            }
             if (res.ok && typeof pushTickerEvent === 'function') pushTickerEvent(me().name || 'Sen', `${item.title} aldı`, `${item.price} CH`, 'text-cyan-400');
             await syncFromServer();
             return;
@@ -2428,13 +2534,25 @@
               toast('Kasa koruması: CH ödül fonu şu an bu E-Pin maliyetini karşılamıyor; yeni dış gelirle otomatik açılır.');
               return;
             }
+            let assignedCode = null;
+            if (isEpin) {
+              const slot = state.epinVault.find(e => e.rewardId === rewardId && e.status === 'AVAILABLE');
+              if (!slot) { toast('Bu E-Pin ürününün anlık kod stoğu tükendi.'); return; }
+              slot.status = 'ASSIGNED';
+              slot.assignedToUserId = API_USER_ID;
+              slot.assignedAt = new Date().toISOString();
+              assignedCode = slot.code;
+              state.deliveredCodes.unshift({
+                id: slot.id, rewardId, title: item.title, code: slot.code, maskedCode: maskCodeClient(slot.code), assignedAt: slot.assignedAt
+              });
+            }
             if (item.supplierCostUsd > 0) {
               state.treasury.chFundUsd = +((state.treasury.chFundUsd || 0) - item.supplierCostUsd).toFixed(4);
             }
             u.ch -= item.price;
-            state.logs.unshift(`[SHOP] ${item.title} (${item.price} CH) teslim edildi.`);
+            state.logs.unshift(`[SHOP] ${item.title} (${item.price} CH) teslim edildi${assignedCode ? ` · ${maskCodeClient(assignedCode)}` : ''}.`);
             if (typeof pushTickerEvent === 'function') pushTickerEvent(u.name || 'Sen', `${item.title} aldı`, `${item.price} CH`, 'text-cyan-400');
-            toast(`${item.title} teslim edildi!`);
+            toast(assignedCode ? `${item.title} teslim edildi! Kodun aşağıda "Teslim Alınan E-Pin Kodlarım" kutusunda.` : `${item.title} teslim edildi!`);
           } else {
             if (u.kp < item.price) { toast(`Yetersiz KP (${item.price} KP gerekli).`); return; }
             u.kp -= item.price;
@@ -2537,6 +2655,10 @@
       if (typeof renderTournamentTab === 'function') renderTournamentTab();
       if (typeof renderPartnerPanel === 'function') renderPartnerPanel();
       if (typeof renderAdminProjection === 'function') renderAdminProjection();
+      if (typeof renderUserHolds === 'function') renderUserHolds();
+      if (typeof renderDeliveredCodes === 'function') renderDeliveredCodes();
+      if (typeof renderAdminVault === 'function') renderAdminVault();
+      if (typeof renderAdminHolds === 'function') renderAdminHolds();
     }
 
     const API_USER_ID = 'u_demo';
@@ -2567,14 +2689,20 @@
 
     async function syncFromServer() {
       try {
-        const [st, mkt, profRes, tournRes, bullRes, partRes] = await Promise.all([
+        const [st, mkt, profRes, tournRes, bullRes, partRes, holdsRes, codesRes, catRes] = await Promise.all([
           apiGet(`/api/state?userId=${API_USER_ID}`),
           apiGet('/api/market/prices').catch(() => null),
           apiGet(`/api/user/profile?userId=${API_USER_ID}`).catch(() => null),
           apiGet(`/api/tournaments/active?userId=${API_USER_ID}`).catch(() => null),
           apiGet(`/api/bulletin?userId=${API_USER_ID}`).catch(() => null),
-          apiGet(`/api/partner/overview?userId=${API_USER_ID}`).catch(() => null)
+          apiGet(`/api/partner/overview?userId=${API_USER_ID}`).catch(() => null),
+          apiGet(`/api/user/holds?userId=${API_USER_ID}`).catch(() => null),
+          apiGet(`/api/user/codes?userId=${API_USER_ID}`).catch(() => null),
+          apiGet('/api/shop/catalog').catch(() => null)
         ]);
+        if (holdsRes && holdsRes.ok) state.serverHolds = holdsRes;
+        if (codesRes && codesRes.ok && Array.isArray(codesRes.codes)) state.serverDeliveredCodes = codesRes.codes;
+        if (catRes && catRes.ok && catRes.stockCounts) state.serverShopStock = catRes.stockCounts;
         if (profRes && profRes.ok && profRes.profile) {
           state.serverProfile = profRes.profile;
           if (Array.isArray(profRes.profile.coupons)) {
@@ -2647,11 +2775,17 @@
           state.logs = [...blkLogs, ...revLogs].slice(0, 12);
         }
         if (adminUnlocked) {
-          const leadsRes = await apiGet('/api/sponsors/leads').catch(() => null);
+          const [leadsRes, vaultRes, admHoldsRes] = await Promise.all([
+            apiGet('/api/sponsors/leads').catch(() => null),
+            apiGet('/api/admin/epin-vault').catch(() => null),
+            apiGet('/api/admin/holds').catch(() => null)
+          ]);
           if (leadsRes && Array.isArray(leadsRes.leads)) {
             state.sponsorLeads = leadsRes.leads;
             renderSponsorLeads();
           }
+          if (vaultRes && vaultRes.ok) state.serverVault = vaultRes;
+          if (admHoldsRes && admHoldsRes.ok) state.serverAdminHolds = admHoldsRes;
         }
         render();
       } catch {
@@ -4719,6 +4853,247 @@
       a.remove();
       URL.revokeObjectURL(url);
       toast('APML ve Kasa raporu JSON dosyası olarak indirildi.');
+    });
+
+    // =========================================================================
+    // CANLI ALTYAPI FAZ 1: OFFERWALL HOLD (14-30G) & E-PİN KOD STOK KASASI
+    // =========================================================================
+    const SHOP_TO_REWARD_ID = { vp: 'vp_375', uc: 'uc_60', steam: 'steam_5', media: 'gift_media_1m' };
+    const REWARD_LABELS = {
+      uc_60: 'PUBG Mobile 60 UC',
+      vp_375: 'Valorant 375 VP',
+      gift_media_1m: 'Dijital Yayın & Müzik 1 Ay',
+      steam_5: 'Steam $5 Kodu'
+    };
+
+    state.holds = [];
+    state.serverHolds = null;
+    state.serverAdminHolds = null;
+    state.deliveredCodes = [];
+    state.serverDeliveredCodes = null;
+    state.serverShopStock = null;
+    state.serverVault = null;
+    state.epinVault = [
+      { id: 'pin_1', rewardId: 'uc_60', code: 'DEMO-UC60-1001-A7K2', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_2', rewardId: 'uc_60', code: 'DEMO-UC60-1002-B9M4', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_3', rewardId: 'vp_375', code: 'DEMO-VP375-2001-C3P8', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_4', rewardId: 'vp_375', code: 'DEMO-VP375-2002-D5R6', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_5', rewardId: 'steam_5', code: 'DEMO-STM5-3001-E1T9', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_6', rewardId: 'steam_5', code: 'DEMO-STM5-3002-F4V2', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_7', rewardId: 'gift_media_1m', code: 'DEMO-MED1M-4001-G8W5', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null },
+      { id: 'pin_8', rewardId: 'gift_media_1m', code: 'DEMO-MED1M-4002-H2Y7', batchNote: 'Demo Başlangıç Stoğu', status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null }
+    ];
+
+    function resolveHoldDaysClient(gross) {
+      const g = Number(gross) || 0;
+      if (g >= 5.0) return 30;
+      if (g >= 2.0) return 14;
+      return 0;
+    }
+
+    function maskCodeClient(code) {
+      const c = String(code || '').trim();
+      return c.length <= 4 ? '****' : `****-${c.slice(-4)}`;
+    }
+
+    function getClientStockCount(rewardId) {
+      if (apiConnected && state.serverShopStock && rewardId in state.serverShopStock) {
+        return state.serverShopStock[rewardId];
+      }
+      return state.epinVault.filter(e => e.rewardId === rewardId && e.status === 'AVAILABLE').length;
+    }
+
+    function renderUserHolds() {
+      const listEl = document.getElementById('userHoldsList');
+      const badgeEl = document.getElementById('userPendingKpBadge');
+      if (!listEl || !badgeEl) return;
+      const active = (apiConnected && state.serverHolds)
+        ? (state.serverHolds.activeHolds || [])
+        : state.holds.filter(h => h.status === 'HELD');
+      const pendingKp = (apiConnected && state.serverHolds)
+        ? state.serverHolds.pendingKp
+        : active.reduce((s, h) => s + (h.kpAmount || 0), 0);
+      badgeEl.textContent = `Bekleyen: ${pendingKp} KP`;
+      if (!active.length) {
+        listEl.innerHTML = '<div class="p-2.5 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-slate-400 text-[11px]">Şu an güvenlik onayında bekleyen (Hold) ödülün yok. $2+ görevler burada görünür.</div>';
+        return;
+      }
+      listEl.innerHTML = active.map(h => `
+        <div class="p-2.5 rounded-xl bg-[#0e1324] border border-amber-500/35 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-semibold text-white">${escapeHtml(h.offerTitle)}</div>
+            <div class="text-[11px] font-mono text-slate-400">${h.holdDays}g Hold · Açılış: ${new Date(h.releaseAt).toLocaleDateString('tr-TR')}</div>
+          </div>
+          <span class="font-mono font-bold text-amber-300">+${h.kpAmount} KP</span>
+        </div>
+      `).join('');
+    }
+
+    function renderDeliveredCodes() {
+      const listEl = document.getElementById('deliveredCodesList');
+      const countEl = document.getElementById('deliveredCodesCount');
+      if (!listEl || !countEl) return;
+      const codes = (apiConnected && Array.isArray(state.serverDeliveredCodes))
+        ? state.serverDeliveredCodes
+        : state.deliveredCodes;
+      countEl.textContent = `${codes.length} kod`;
+      if (!codes.length) {
+        listEl.innerHTML = '<div class="p-3 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-slate-400">Henüz teslim alınan E-Pin kodu yok. Yukarıdan CH ile bir dijital kod aldığında burada görünür.</div>';
+        return;
+      }
+      listEl.innerHTML = codes.map((c, idx) => `
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-teal-500/35 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-semibold text-white">${escapeHtml(c.title)}</div>
+            <div class="font-mono text-cyan-300 text-xs tracking-wider mt-0.5 select-all">${escapeHtml(c.code)}</div>
+          </div>
+          <button type="button" data-copy-pin="${idx}" class="copy-pin-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-semibold cursor-pointer transition">
+            Kodu Kopyala
+          </button>
+        </div>
+      `).join('');
+      listEl.querySelectorAll('.copy-pin-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const item = codes[Number(btn.dataset.copyPin)];
+          if (!item) return;
+          try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(item.code); } catch {}
+          toast(`E-Pin kodu kopyalandı (${item.maskedCode || maskCodeClient(item.code)}).`);
+        });
+      });
+    }
+
+    function renderAdminVault() {
+      const countsEl = document.getElementById('admVaultCounts');
+      const totalEl = document.getElementById('admVaultTotal');
+      const recEl = document.getElementById('admVaultRecent');
+      if (!countsEl || !totalEl || !recEl) return;
+
+      const summary = (apiConnected && state.serverVault)
+        ? state.serverVault
+        : {
+            stockCounts: Object.keys(REWARD_LABELS).reduce((acc, k) => {
+              acc[k] = state.epinVault.filter(e => e.rewardId === k && e.status === 'AVAILABLE').length;
+              return acc;
+            }, {}),
+            totalAvailable: state.epinVault.filter(e => e.status === 'AVAILABLE').length,
+            items: [...state.epinVault].reverse().map(e => ({
+              rewardId: e.rewardId, maskedCode: maskCodeClient(e.code), status: e.status, batchNote: e.batchNote
+            }))
+          };
+
+      totalEl.textContent = `${summary.totalAvailable} hazır kod`;
+      countsEl.innerHTML = Object.entries(REWARD_LABELS).map(([rid, label]) => {
+        const cnt = summary.stockCounts[rid] || 0;
+        const low = cnt <= 1;
+        return `
+          <div class="p-2.5 rounded-xl bg-[#0e1324] border ${low ? 'border-amber-500/45' : 'border-slate-800'}">
+            <div class="text-[11px] text-slate-400 truncate">${escapeHtml(label)}</div>
+            <div class="font-mono font-bold ${low ? 'text-amber-300' : 'text-emerald-400'} mt-0.5">${cnt} kod</div>
+          </div>
+        `;
+      }).join('');
+
+      recEl.innerHTML = (summary.items || []).slice(0, 8).map(i => `
+        <div class="px-2.5 py-1.5 rounded-lg bg-[#0e1324] border border-slate-800 flex items-center justify-between gap-2">
+          <span class="truncate">${escapeHtml(REWARD_LABELS[i.rewardId] || i.rewardId)} · ${escapeHtml(i.maskedCode)}</span>
+          <span class="${i.status === 'AVAILABLE' ? 'text-emerald-400' : 'text-slate-500'}">${i.status === 'AVAILABLE' ? 'HAZIR' : 'VERİLDİ'}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminHolds() {
+      const sumEl = document.getElementById('admHoldsSummary');
+      const listEl = document.getElementById('admHoldsList');
+      if (!sumEl || !listEl) return;
+
+      const overview = (apiConnected && state.serverAdminHolds)
+        ? state.serverAdminHolds
+        : (() => {
+            const active = state.holds.filter(h => h.status === 'HELD');
+            return {
+              activeCount: active.length,
+              totalHeldUsd: active.reduce((s, h) => s + (h.amountUsd || 0), 0),
+              holds: state.holds
+            };
+          })();
+
+      sumEl.textContent = `${overview.activeCount} kilitli · $${Number(overview.totalHeldUsd || 0).toFixed(2)}`;
+      const holds = overview.holds || [];
+      if (!holds.length) {
+        listEl.innerHTML = '<div class="p-2.5 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-slate-400 text-[11px]">Henüz güvenlik beklemesinde (Hold) görev yok. Kazan sekmesinden $3 veya $6 görev tamamlayıp test edebilirsin.</div>';
+        return;
+      }
+      listEl.innerHTML = holds.slice(0, 10).map(h => `
+        <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-semibold text-white truncate">${escapeHtml(h.offerTitle)} <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(h.userId)})</span></div>
+            <div class="text-[11px] font-mono text-slate-400">${h.holdDays}g · +${h.kpAmount} KP · ${h.status}</div>
+          </div>
+          ${h.status === 'HELD'
+            ? `<button type="button" data-rel-hold="${escapeHtml(h.id)}" class="rel-hold-btn px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold cursor-pointer transition">Onayla &amp; Serbest Bırak</button>`
+            : `<span class="text-[11px] font-mono text-slate-500">${h.status === 'RELEASED' ? 'SERBEST' : 'İADE ALINDI'}</span>`}
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.rel-hold-btn').forEach(btn => {
+        btn.addEventListener('click', () => releaseHoldAction(btn.dataset.relHold, true));
+      });
+    }
+
+    async function releaseHoldAction(holdId = null, force = false) {
+      if (apiConnected) {
+        const res = await apiPost('/api/admin/holds/release', { holdId, force });
+        if (res.ok === false) { toast(res.reason || 'Serbest bırakma başarısız.'); return; }
+        state.serverAdminHolds = res.overview;
+        toast(`${res.releasedCount} hold kaydı serbest bırakıldı (+$${Number(res.releasedUsd || 0).toFixed(2)}).`);
+        await syncFromServer();
+        return;
+      }
+      let released = 0;
+      const nowMs = Date.now();
+      state.holds.forEach(h => {
+        if (h.status !== 'HELD') return;
+        if (holdId && h.id !== holdId) return;
+        if (!force && new Date(h.releaseAt).getTime() > nowMs) return;
+        h.status = 'RELEASED';
+        me().kp += h.kpAmount || 0;
+        released += 1;
+      });
+      toast(released > 0 ? `${released} hold ödülü kullanılabilir KP bakiyesine aktarıldı!` : 'Vadesi gelen bekleyen ödül bulunamadı.');
+      render();
+    }
+
+    document.getElementById('btnReleaseMaturedHolds').addEventListener('click', () => releaseHoldAction(null, false));
+
+    document.getElementById('btnImportEpinCodes').addEventListener('click', async () => {
+      const rewardId = document.getElementById('admVaultReward').value;
+      const rawCodes = document.getElementById('admVaultCodes').value.trim();
+      const batchNote = document.getElementById('admVaultNote').value.trim() || 'Admin Toplu Yükleme';
+      if (!rawCodes) { toast('Yüklenecek en az 1 PIN kodu gir.'); return; }
+      if (apiConnected) {
+        const res = await apiPost('/api/admin/epin-vault/import', { rewardId, rawCodes, batchNote });
+        if (!res.ok) { toast(res.reason || 'Kod yüklenemedi.'); return; }
+        document.getElementById('admVaultCodes').value = '';
+        toast(`${res.importedCount} yeni kod stok kasasına yüklendi${res.skippedDuplicates ? ` (${res.skippedDuplicates} tekrar atlandı)` : ''}.`);
+        await syncFromServer();
+        return;
+      }
+      const existing = new Set(state.epinVault.map(e => e.code.toUpperCase()));
+      let added = 0; let skipped = 0;
+      rawCodes.split(/[\r\n,;]+/).forEach(r => {
+        const c = r.trim();
+        if (c.length < 4) return;
+        if (existing.has(c.toUpperCase())) { skipped += 1; return; }
+        existing.add(c.toUpperCase());
+        state.epinVault.push({
+          id: `pin_${state.epinVault.length + 1}`, rewardId, code: c, batchNote, status: 'AVAILABLE', addedAt: new Date().toISOString(), assignedToUserId: null, assignedAt: null
+        });
+        added += 1;
+      });
+      if (!added) { toast('Girilen kodların tamamı stokta zaten mevcut veya geçersiz.'); return; }
+      document.getElementById('admVaultCodes').value = '';
+      toast(`${added} yeni kod stok kasasına yüklendi${skipped ? ` (${skipped} tekrar atlandı)` : ''}.`);
+      render();
     });
 
     addRevenue('b2b_sponsor', 40.0);
