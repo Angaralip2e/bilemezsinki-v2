@@ -63,7 +63,7 @@ test('Tek Senaryo (Sırbistan Onaylı): KYC, Offerwall S2S + Chargeback, AML, Ak
       body: owPayload
     }).then(r => r.json());
     assert.equal(owRes.ok, true);
-    assert.equal(owRes.record.houseProfitPart, 2.5); // %50 kasa net kar
+    assert.equal(owRes.record.houseProfitPart, 3.0); // %60 kasa net kar
 
     const cbPayload = JSON.stringify({
       transactionId: 'tx_9001',

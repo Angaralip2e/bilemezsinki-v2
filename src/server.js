@@ -247,18 +247,18 @@ export function createAddonServer({
         const rev = recordExternalRevenue(store, {
           eventId: json.eventId || `vid_${Date.now()}_${Math.random()}`,
           channel: 'rewarded_video',
-          grossUsd: 0.02,
+          grossUsd: 0.015,
           userId,
           note: 'quick_watch_video'
         });
         const user = store.users.get(userId);
         if (user) {
-          user.chPoints += 15;
-          user.basePower += 10;
+          user.chPoints += 3;
+          user.basePower += 15;
           user.lastActiveAt = new Date().toISOString();
         }
         persist();
-        return sendJson(res, 200, { ok: true, gainedCh: 15, gainedGp: 10, quota: q, revenue: rev, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ok: true, gainedCh: 3, gainedGp: 15, quota: q, revenue: rev, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/streak-freeze') {
@@ -305,7 +305,7 @@ export function createAddonServer({
             selections: json.selections,
             shieldedByVideo: Boolean(json.shieldedByVideo),
             gainedPower: result.gainedPower,
-            gainedCh: result.effectiveStatus === 'WON' ? Math.round((Number(json.totalOdds) || 1) * 40) : 0
+            gainedCh: result.effectiveStatus === 'WON' ? Math.min(15, Math.max(2, Math.round((Number(json.totalOdds) || 1) * 3))) : 0
           });
         }
         persist();

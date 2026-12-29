@@ -47,7 +47,7 @@ test('Adım 8 — Turnuva API: katılım, 2x video derbi tahmini, viral davet ve
     assert.equal(join2.alreadyJoined, true);
     assert.equal(join2.gainedPower, 0);
 
-    // 3. 2x Video Boost derbi tahmini -> $0.03 rewarded_video (+$0.015 net kâr), 2 kat puan, ikinci tahmin 400
+    // 3. 2x Video Boost derbi tahmini -> $0.015 rewarded_video (+$0.00975 net kâr), 2 kat puan, ikinci tahmin 400
     const profitBeforeVideo = store.treasury.houseNetProfitUsd;
     const pick1 = await fetch(`${base}/api/tournaments/pick`, {
       method: 'POST',
@@ -63,8 +63,8 @@ test('Adım 8 — Turnuva API: katılım, 2x video derbi tahmini, viral davet ve
     assert.equal(pick1.boosted, true);
     assert.equal(pick1.pointsEarned, 360);
     assert.equal(pick1.gainedPower, 60);
-    assert.equal(pick1.gainedCh, 15);
-    assert.ok(Math.abs((store.treasury.houseNetProfitUsd - profitBeforeVideo) - 0.015) < 0.0001);
+    assert.equal(pick1.gainedCh, 3);
+    assert.ok(Math.abs((store.treasury.houseNetProfitUsd - profitBeforeVideo) - 0.00975) < 0.0001);
     assert.equal(pick1.treasury.isSolvent, true);
 
     const pickDup = await fetch(`${base}/api/tournaments/pick`, {
@@ -78,7 +78,7 @@ test('Adım 8 — Turnuva API: katılım, 2x video derbi tahmini, viral davet ve
     });
     assert.equal(pickDup.status, 400);
 
-    // 4. Viral derbi daveti -> referrals +1, +80 GP, +120 TP, +20 CH ve sıralama yükselişi
+    // 4. Viral derbi daveti -> referrals +1, +80 GP, +120 TP, +5 CH ve sıralama yükselişi
     const inv = await fetch(`${base}/api/tournaments/invite`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -87,11 +87,11 @@ test('Adım 8 — Turnuva API: katılım, 2x video derbi tahmini, viral davet ve
     assert.equal(inv.ok, true);
     assert.equal(inv.pointsEarned, 120);
     assert.equal(inv.gainedPower, 80);
-    assert.equal(inv.gainedCh, 20);
+    assert.equal(inv.gainedCh, 5);
     assert.equal(store.users.get('u_demo').referrals, startRefs + 1);
     assert.equal(inv.overview.myPoints, 480);
 
-    // 5. Sponsorlu derbi sorusu -> $0.05 b2b_sponsor (%55 kasa net kârı = +$0.0275), +100 TP, +25 CH, tekrarında 400
+    // 5. Sponsorlu derbi sorusu -> $0.05 b2b_sponsor (%65 kasa net kârı = +$0.0325), +100 TP, +8 CH, tekrarında 400
     const profitBeforeSponsor = store.treasury.houseNetProfitUsd;
     const sq1 = await fetch(`${base}/api/tournaments/sponsor-bonus`, {
       method: 'POST',
@@ -100,12 +100,12 @@ test('Adım 8 — Turnuva API: katılım, 2x video derbi tahmini, viral davet ve
     }).then(r => r.json());
     assert.equal(sq1.ok, true);
     assert.equal(sq1.pointsEarned, 100);
-    assert.equal(sq1.gainedCh, 25);
+    assert.equal(sq1.gainedCh, 8);
     assert.equal(sq1.gainedPower, 35);
-    assert.ok(Math.abs((store.treasury.houseNetProfitUsd - profitBeforeSponsor) - 0.0275) < 0.0001);
+    assert.ok(Math.abs((store.treasury.houseNetProfitUsd - profitBeforeSponsor) - 0.0325) < 0.0001);
     assert.equal(sq1.overview.myPoints, 580);
     assert.equal(sq1.overview.myRank, 2); // GoaldirMaster(640) -> u_demo(580) -> BTC_Kahini(520)
-    assert.equal(store.users.get('u_demo').chPoints, startCh + 15 + 20 + 25);
+    assert.equal(store.users.get('u_demo').chPoints, startCh + 3 + 5 + 8);
 
     const sqDup = await fetch(`${base}/api/tournaments/sponsor-bonus`, {
       method: 'POST',

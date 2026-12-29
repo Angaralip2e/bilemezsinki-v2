@@ -9,7 +9,7 @@ import {
 /**
  * Dis gelir kaydi (Offerwall, Odullu Video, B2B Sponsor, VIP PRO).
  * Idempotent: Ayni eventId ikinci kez islenmez.
- * Kasa Kilidi: Kasa once kendi net karini (%50-%60) ve %10 rezervi ayirir; kalan havuza gider.
+ * Kasa Kilidi: Kasa once kendi net karini (%60-%65), %10 rezervi ve %7.5 CH/Partner fonunu ayirir; kalan KP havuzuna gider.
  */
 export function recordExternalRevenue(store, {
   eventId,
@@ -34,17 +34,18 @@ export function recordExternalRevenue(store, {
 
   store.processedEvents.add(eventId);
 
-  const totalPlayerBudget = Number((gross * split.playerPool).toFixed(6));
+  const kpBudget = Number((gross * split.kpPool).toFixed(6));
+  const chFundPart = Number((gross * split.chFund).toFixed(6));
   const reservePart = Number((gross * split.reserve).toFixed(6));
-  const houseProfitPart = Number((gross - totalPlayerBudget - reservePart).toFixed(6));
+  const houseProfitPart = Number((gross - kpBudget - chFundPart - reservePart).toFixed(6));
 
   let directUserPart = 0;
-  let globalPoolPart = totalPlayerBudget;
+  let globalPoolPart = kpBudget;
 
-  // Offerwall gorevlerinde oyuncu payinin %60'i direkt gorevi yapana, %40'i tek kuresel blok havuzuna gider
+  // Offerwall gorevlerinde KP havuzunun %60'i direkt gorevi yapana (%13.5 brut), %40'i tek kuresel blok havuzuna (%9.0 brut) gider
   if (channel === 'offerwall' && directOfferwallBonus && userId) {
-    directUserPart = Number((totalPlayerBudget * 0.60).toFixed(6));
-    globalPoolPart = Number((totalPlayerBudget - directUserPart).toFixed(6));
+    directUserPart = Number((kpBudget * 0.60).toFixed(6));
+    globalPoolPart = Number((kpBudget - directUserPart).toFixed(6));
     addUsdtLedger(store, {
       userId,
       deltaAvailable: directUserPart,
@@ -55,6 +56,7 @@ export function recordExternalRevenue(store, {
 
   store.treasury.grossRevenueUsd = Number((store.treasury.grossRevenueUsd + gross).toFixed(6));
   store.treasury.pendingPoolUsd = Number((store.treasury.pendingPoolUsd + globalPoolPart).toFixed(6));
+  store.treasury.chRewardFundUsd = Number(((store.treasury.chRewardFundUsd || 0) + chFundPart).toFixed(6));
   store.treasury.reserveUsd = Number((store.treasury.reserveUsd + reservePart).toFixed(6));
   store.treasury.houseNetProfitUsd = Number((store.treasury.houseNetProfitUsd + houseProfitPart).toFixed(6));
 
@@ -65,6 +67,7 @@ export function recordExternalRevenue(store, {
     grossUsd: gross,
     directUserPart,
     globalPoolPart,
+    chFundPart,
     reservePart,
     houseProfitPart,
     note
@@ -219,12 +222,18 @@ export function getTreasurySummary(store) {
   const houseMarginPct = t.grossRevenueUsd > 0
     ? Number(((t.houseNetProfitUsd / t.grossRevenueUsd) * 100).toFixed(2))
     : 0;
-  const totalCommittedToPlayers = Number((t.pendingPoolUsd + t.distributedPoolUsd).toFixed(6));
+  const totalCommittedToPlayers = Number((
+    t.pendingPoolUsd +
+    t.distributedPoolUsd +
+    (t.chRewardFundUsd || 0) +
+    (t.shopPayoutSpentUsd || 0) +
+    (t.partnerCommittedUsd || 0)
+  ).toFixed(6));
 
   return {
     ...t,
     houseMarginPct,
     totalCommittedToPlayers,
-    isSolvent: t.houseNetProfitUsd >= 0 && t.pendingPoolUsd >= 0 && totalCommittedToPlayers <= t.grossRevenueUsd + 1e-6
+    isSolvent: t.houseNetProfitUsd >= 0 && t.pendingPoolUsd >= 0 && (t.chRewardFundUsd || 0) >= 0 && totalCommittedToPlayers <= t.grossRevenueUsd + 1e-6
   };
 }

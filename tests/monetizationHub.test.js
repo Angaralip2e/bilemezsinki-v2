@@ -53,7 +53,7 @@ test('Kazanç Merkezi: Tüm gelir kanalları bağlı, 4 günlük görev tamamlan
       body: JSON.stringify({ userId: 'u_demo' })
     }).then(r => r.json());
     assert.equal(claim1.ok, true);
-    assert.equal(claim1.gainedCh, 50);
+    assert.equal(claim1.gainedCh, 10);
 
     const claim2 = await fetch(`${base}/api/monetization/claim-daily-bonus`, {
       method: 'POST',

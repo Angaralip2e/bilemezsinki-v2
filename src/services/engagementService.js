@@ -33,11 +33,11 @@ export function playAndSettleCryptoRound(store, {
       user.chPoints -= 100;
       turboApplied = true;
     } else {
-      // Odullu video reklam geliri kasaya yazilir ($0.025 ort. yuksek eCPM video)
+      // Odullu video reklam geliri kasaya yazilir ($0.015 muhafazakar eCPM video)
       revenueTriggered = recordExternalRevenue(store, {
         eventId: `${eventId || Date.now()}_turbo_ad`,
         channel: 'rewarded_video',
-        grossUsd: 0.025,
+        grossUsd: 0.015,
         userId,
         note: `2x_turbo_${symbol}`
       });
@@ -60,7 +60,7 @@ export function playAndSettleCryptoRound(store, {
 
   if (outcome.won) {
     user.overclockPct = Math.min(50, (user.overclockPct || 0) + outcome.gainedOverclockPct);
-    user.chPoints += 35;
+    user.chPoints += 3;
   }
 
   return {
@@ -105,7 +105,7 @@ export function processCouponSettledEvent(store, {
     revenueTriggered = recordExternalRevenue(store, {
       eventId: `${eventId}_shield_ad`,
       channel: 'rewarded_video',
-      grossUsd: 0.03,
+      grossUsd: 0.015,
       userId,
       note: 'coupon_shield'
     });
@@ -124,7 +124,7 @@ export function processCouponSettledEvent(store, {
       dailyStreakDays: user.streakDays
     });
     gainedPower = scored.gainedPower;
-    user.chPoints += Math.round((Number(totalOdds) || 1) * 40);
+    user.chPoints += Math.min(15, Math.max(2, Math.round((Number(totalOdds) || 1) * 3)));
   } else if (effectiveStatus === 'SHIELDED') {
     gainedPower = 85; // Kalkan sayesinde kayip yerine guclu koruma puani
   }
@@ -164,7 +164,7 @@ export function copyProCoupon(store, { eventId, userId, copyCouponId, useProPass
     revenueTriggered = recordExternalRevenue(store, {
       eventId: `${eventId || Date.now()}_copy_ad`,
       channel: 'rewarded_video',
-      grossUsd: 0.025,
+      grossUsd: 0.015,
       userId,
       note: `copy_coupon_${copyCouponId}`
     });

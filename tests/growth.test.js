@@ -32,7 +32,7 @@ test('Sanal KP->CH çevrimi, Günlük Çark, Seri Kurtarma, %25 Partner Referans
     }).then(r => r.json());
     assert.equal(conv.ok, true);
     assert.equal(conv.kpBurned, 25);
-    assert.equal(conv.gainedCh, 25);
+    assert.equal(conv.gainedCh, 250);
     assert.equal(conv.remainingKp, 40);
 
     // 4. Gunluk Cark + Seri Kurtarma (odullu video kasaya gelir yazar)
@@ -59,7 +59,7 @@ test('Sanal KP->CH çevrimi, Günlük Çark, Seri Kurtarma, %25 Partner Referans
       body: JSON.stringify({ partnerId: 'u_demo', referredUserId: 'u_yeni_1' })
     }).then(r => r.json());
     assert.equal(ref.ok, true);
-    assert.equal(ref.link.revSharePct, 25);
+    assert.equal(ref.link.revSharePct, 3);
 
     const clans = await fetch(`${base}/api/growth/clans`).then(r => r.json());
     assert.equal(clans.ok, true);

@@ -1,4 +1,4 @@
-import { addUsdtLedger, ensureUser } from '../db/store.js';
+import { addUsdtLedger, ensureUser, HIGH_MARGIN_SPLITS } from '../db/store.js';
 import { verifyWebhookSignature } from '../addonEngine.js';
 import { recordExternalRevenue } from './revenueAndBlockService.js';
 import { appendAuditLog } from './auditAndComplianceService.js';
@@ -6,7 +6,7 @@ import { appendAuditLog } from './auditAndComplianceService.js';
 /**
  * Offerwall S2S Postback Isleyici (BitLabs / Torox / Lootably modeli)
  * - HMAC-SHA256 imza dogrulamasi
- * - COMPLETED: %50 kasa net kar, %10 rezerv, %40 oyuncu (direkt + blok havuzu)
+ * - COMPLETED: %60 kasa net kar, %10 rezerv, %22.5 KP havuzu, %7.5 CH & Partner fonu
  * - CHARGEBACK: Reklam agi iptal gonderirse kullanici bakiyesinden geri alinir + 10Y audit log
  */
 export function processOfferwallPostback(store, {
@@ -33,7 +33,7 @@ export function processOfferwallPostback(store, {
       return { ok: true, statusCode: 200, duplicate: true };
     }
     store.processedEvents.add(cbEventId);
-    const clawbackUsd = Number((Number(grossUsd) * 0.40 * 0.60).toFixed(6));
+    const clawbackUsd = Number((Number(grossUsd) * HIGH_MARGIN_SPLITS.offerwall.kpPool * 0.60).toFixed(6));
     addUsdtLedger(store, {
       userId,
       deltaAvailable: -clawbackUsd,

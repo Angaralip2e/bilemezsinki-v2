@@ -162,7 +162,7 @@ export function getUserProfile(store, userId = 'u_demo') {
       current: Math.min(3, user.referrals || 0),
       target: 3,
       unlocked: (user.referrals || 0) >= 3,
-      rewardText: '%25 Gelir Payı'
+      rewardText: '%3–%7 Partner Payı'
     },
     {
       id: 'pro_candidate',

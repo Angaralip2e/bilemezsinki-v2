@@ -23,7 +23,7 @@ test('B2B Reklamveren Motoru: Canlı Medya Kiti, %55 Kasa Kârı ve CTR/CPA Perf
     assert.equal(mk.mediaKit.packages[0].minBudgetUsd, 100);
     assert.equal(mk.mediaKit.packages[0].guaranteedActions, 2000);
 
-    // 2. Pesin B2B Sponsorluk Kampanyasi ($1000 -> $550 net kasa kari, $350 blok havuzu, $100 rezerv)
+    // 2. Pesin B2B Sponsorluk Kampanyasi ($1000 -> $650 net kasa kari, $175 KP blok havuzu, $75 CH/Partner fonu, $100 rezerv)
     const created = await fetch(`${base}/api/sponsors/campaigns`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -37,8 +37,9 @@ test('B2B Reklamveren Motoru: Canlı Medya Kiti, %55 Kasa Kârı ve CTR/CPA Perf
       })
     }).then(r => r.json());
     assert.equal(created.ok, true);
-    assert.equal(created.revenueSplit.houseProfitPart, 550);
-    assert.equal(created.revenueSplit.globalPoolPart, 350);
+    assert.equal(created.revenueSplit.houseProfitPart, 650);
+    assert.equal(created.revenueSplit.globalPoolPart, 175);
+    assert.equal(created.revenueSplit.chFundPart, 75);
 
     const cid = created.campaign.campaignId;
 

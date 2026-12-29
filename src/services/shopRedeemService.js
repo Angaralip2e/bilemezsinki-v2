@@ -43,7 +43,7 @@ export function redeemCatalogReward(store, {
     return { ok: false, reason: 'Lisanslı USDT ödülü için geçerli alıcı adresi gerekir.' };
   }
 
-  // Kasa guvencesi: Sistemdeki toplam onayli brut gelir, bu odulun 2x karsiligini desteklemeli
+  // Kasa guvencesi: Sistemdeki toplam onayli brut gelir, bu odulun 4x karsiligini desteklemeli
   const minBacked = reward.minGrossRevenueBackedUsd;
   if (store.treasury.grossRevenueUsd < minBacked) {
     return {
@@ -58,6 +58,17 @@ export function redeemCatalogReward(store, {
     }
     if (user.chPoints < reward.costCh) {
       return { ok: false, reason: `Yetersiz CH puanı (${reward.costCh} CH gerekli).` };
+    }
+    if (reward.supplierCostUsd > 0) {
+      const availableChFund = Number((store.treasury.chRewardFundUsd || 0).toFixed(6));
+      if (availableChFund < reward.supplierCostUsd) {
+        return {
+          ok: false,
+          reason: 'Kasa koruması: CH ödül fonu şu an bu E-Pin maliyetini karşılamıyor; yeni dış gelirle otomatik açılır.'
+        };
+      }
+      store.treasury.chRewardFundUsd = Number((availableChFund - reward.supplierCostUsd).toFixed(6));
+      store.treasury.shopPayoutSpentUsd = Number(((store.treasury.shopPayoutSpentUsd || 0) + reward.supplierCostUsd).toFixed(6));
     }
     user.chPoints -= reward.costCh;
   } else {
@@ -80,7 +91,7 @@ export function redeemCatalogReward(store, {
     title: reward.title,
     paymentMode,
     supplierCostUsd: reward.supplierCostUsd,
-    guaranteedHouseProfitUsd: Number((reward.minGrossRevenueBackedUsd - reward.supplierCostUsd).toFixed(2)),
+    guaranteedHouseProfitUsd: Number((reward.minGrossRevenueBackedUsd * 0.60).toFixed(2)),
     delivery: reward.delivery,
     destination: destination || 'IN_APP_CODE_INBOX',
     status: reward.delivery === 'ANINDA_KOD' ? 'DELIVERED_DIGITAL_CODE' : 'QUEUED_FOR_LICENSED_PROVIDER'

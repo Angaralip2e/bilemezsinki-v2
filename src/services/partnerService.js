@@ -1,16 +1,16 @@
-import { ensureUser, HIGH_MARGIN_SPLITS } from '../db/store.js';
+import { CH_PER_USD, ensureUser, HIGH_MARGIN_SPLITS } from '../db/store.js';
 import { recordExternalRevenue } from './revenueAndBlockService.js';
 import { appendAuditLog } from './auditAndComplianceService.js';
 
 export function resolvePartnerTier(referralsCount = 0) {
   const n = Math.max(0, Number(referralsCount) || 0);
-  if (n >= 20) {
-    return { code: 'GOLD', name: 'Altın Partner', sharePct: 25, nextTierName: null, nextTarget: 20 };
+  if (n >= 50) {
+    return { code: 'GOLD', name: 'Altın Partner', sharePct: 7, nextTierName: null, nextTarget: 50 };
   }
-  if (n >= 5) {
-    return { code: 'SILVER', name: 'Gümüş Partner', sharePct: 20, nextTierName: 'Altın Partner (%25)', nextTarget: 20 };
+  if (n >= 10) {
+    return { code: 'SILVER', name: 'Gümüş Partner', sharePct: 5, nextTierName: 'Altın Partner (%7)', nextTarget: 50 };
   }
-  return { code: 'BRONZE', name: 'Bronz Partner', sharePct: 15, nextTierName: 'Gümüş Partner (%20)', nextTarget: 5 };
+  return { code: 'BRONZE', name: 'Bronz Partner', sharePct: 3, nextTierName: 'Gümüş Partner (%5)', nextTarget: 10 };
 }
 
 function ensurePartnerWallet(store, userId) {
@@ -51,6 +51,8 @@ export function getPartnerOverview(store, userId = 'u_demo') {
 
 /**
  * Davet edilen üyelerin ödüllü video/görev aksiyonlarından dış gelir + partner komisyonu üretir.
+ * Partner payı (%3-%5-%7) ASLA kasa net kârına (%65) veya rezerve (%10) dokunmaz;
+ * yalnızca ayrılmış %7.5 CH & Partner fonu içinden karşılanır.
  */
 export function recordPartnerReferralActivity(store, {
   eventId,
@@ -58,7 +60,7 @@ export function recordPartnerReferralActivity(store, {
   actionCount = 5
 } = {}) {
   const count = Math.max(1, Math.min(50, Math.floor(Number(actionCount) || 5)));
-  const grossUsd = Number((count * 0.025).toFixed(4));
+  const grossUsd = Number((count * 0.015).toFixed(4));
 
   const rev = recordExternalRevenue(store, {
     eventId: eventId || `pact_${partnerId}_${Date.now()}_${Math.random()}`,
@@ -71,7 +73,14 @@ export function recordPartnerReferralActivity(store, {
   const user = ensureUser(store, partnerId);
   const wallet = ensurePartnerWallet(store, partnerId);
   const tier = resolvePartnerTier(user.referrals || 0);
-  const addedPendingCh = Math.max(3, Math.round(grossUsd * 100 * (tier.sharePct / 100)));
+  const partnerBudgetUsd = Number((grossUsd * (tier.sharePct / 100)).toFixed(6));
+  const maxAffordableCh = Math.floor((store.treasury.chRewardFundUsd || 0) * CH_PER_USD);
+  const rawCh = Math.floor(partnerBudgetUsd * CH_PER_USD);
+  const addedPendingCh = Math.min(maxAffordableCh, Math.max(rawCh > 0 ? rawCh : (maxAffordableCh >= 1 ? 1 : 0), 0));
+  const partnerCostUsd = Number((addedPendingCh / CH_PER_USD).toFixed(6));
+
+  store.treasury.chRewardFundUsd = Number(Math.max(0, (store.treasury.chRewardFundUsd || 0) - partnerCostUsd).toFixed(6));
+  store.treasury.partnerCommittedUsd = Number(((store.treasury.partnerCommittedUsd || 0) + partnerCostUsd).toFixed(6));
 
   wallet.pendingCh += addedPendingCh;
   wallet.activeInvitedActions += count;
@@ -81,6 +90,7 @@ export function recordPartnerReferralActivity(store, {
     ok: true,
     actionCount: count,
     grossUsd,
+    partnerCostUsd,
     addedPendingCh,
     revenueTriggered: rev,
     partner: getPartnerOverview(store, partnerId).partner
@@ -118,7 +128,7 @@ export function claimPartnerCommission(store, { userId = 'u_demo' } = {}) {
 }
 
 /**
- * Site sahibi için HIGH_MARGIN_SPLITS (>=%50 net marj) uyumlu aylık/yıllık kâr projeksiyonu.
+ * Site sahibi için HIGH_MARGIN_SPLITS (%60-%65 net marj, 4 kovalı kilit) uyumlu aylık/yıllık kâr projeksiyonu.
  */
 export function calculateOwnerProjection({
   dau = 1000,
@@ -139,10 +149,12 @@ export function calculateOwnerProjection({
   const sSplit = HIGH_MARGIN_SPLITS.b2b_sponsor;
 
   const monthlyGrossUsd = Number((videoGross + offerwallGross + sponsorGross).toFixed(2));
-  const monthlyPlayerPoolUsd = Number((videoGross * vSplit.playerPool + offerwallGross * oSplit.playerPool + sponsorGross * sSplit.playerPool).toFixed(2));
+  const monthlyKpPoolUsd = Number((videoGross * vSplit.kpPool + offerwallGross * oSplit.kpPool + sponsorGross * sSplit.kpPool).toFixed(2));
+  const monthlyChAndPartnerFundUsd = Number((videoGross * vSplit.chFund + offerwallGross * oSplit.chFund + sponsorGross * sSplit.chFund).toFixed(2));
+  const monthlyPlayerPoolUsd = Number((monthlyKpPoolUsd + monthlyChAndPartnerFundUsd).toFixed(2));
   const monthlyReserveUsd = Number((videoGross * vSplit.reserve + offerwallGross * oSplit.reserve + sponsorGross * sSplit.reserve).toFixed(2));
   const monthlyOwnerNetProfitUsd = Number((videoGross * vSplit.houseProfit + offerwallGross * oSplit.houseProfit + sponsorGross * sSplit.houseProfit).toFixed(2));
-  const netMarginPct = monthlyGrossUsd > 0 ? Number(((monthlyOwnerNetProfitUsd / monthlyGrossUsd) * 100).toFixed(1)) : 50;
+  const netMarginPct = monthlyGrossUsd > 0 ? Number(((monthlyOwnerNetProfitUsd / monthlyGrossUsd) * 100).toFixed(1)) : 60;
 
   return {
     ok: true,
@@ -156,6 +168,8 @@ export function calculateOwnerProjection({
       offerwallGrossUsd: Number(offerwallGross.toFixed(2)),
       sponsorGrossUsd: Number(sponsorGross.toFixed(2)),
       grossUsd: monthlyGrossUsd,
+      kpPoolUsd: monthlyKpPoolUsd,
+      chAndPartnerFundUsd: monthlyChAndPartnerFundUsd,
       playerPoolUsd: monthlyPlayerPoolUsd,
       reserveUsd: monthlyReserveUsd,
       ownerNetProfitUsd: monthlyOwnerNetProfitUsd

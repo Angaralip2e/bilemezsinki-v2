@@ -38,7 +38,15 @@ export function loadStoreSnapshot(store, filePath) {
   try {
     const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     if (typeof raw.blockNumber === 'number') store.blockNumber = raw.blockNumber;
-    if (raw.treasury) store.treasury = { ...store.treasury, ...raw.treasury };
+    if (raw.treasury) {
+      store.treasury = {
+        chRewardFundUsd: 0,
+        shopPayoutSpentUsd: 0,
+        partnerCommittedUsd: 0,
+        ...store.treasury,
+        ...raw.treasury
+      };
+    }
     if (Array.isArray(raw.processedEvents)) store.processedEvents = new Set(raw.processedEvents);
     if (Array.isArray(raw.auditChain)) store.auditChain = raw.auditChain;
     if (Array.isArray(raw.amlFlags)) store.amlFlags = raw.amlFlags;

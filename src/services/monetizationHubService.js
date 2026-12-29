@@ -40,46 +40,46 @@ export function getMonetizationOverview(store, userId, { isAdmin = false, nowMs 
     {
       id: 'rewarded_video',
       title: 'Ödüllü Video İzle',
-      reward: '+15 CH & +10 GP',
+      reward: '+3 CH & +15 GP',
       progress: `${quota.video.used} / ${quota.video.limit}`,
       channel: 'rewarded_video',
-      houseMarginPct: 50,
+      houseMarginPct: 65,
       actionId: 'quickVideo'
     },
     {
       id: 'daily_wheel',
       title: 'Günlük Şans Çarkı (Video)',
-      reward: '+15..50 CH / GP',
+      reward: '+2..6 CH / GP',
       progress: `${quota.wheel.used} / ${quota.wheel.limit}`,
       channel: 'rewarded_video',
-      houseMarginPct: 50,
+      houseMarginPct: 65,
       actionId: 'quickWheel'
     },
     {
       id: 'offerwall',
       title: 'Oyun & Uygulama Görevleri',
-      reward: '+150..450 KP',
+      reward: '+40..250 KP',
       progress: 'Anında Onay',
       channel: 'offerwall',
-      houseMarginPct: 50,
+      houseMarginPct: 60,
       actionId: 'tab-kazan'
     },
     {
       id: 'survey_wall',
       title: '3 Dakikalık Anketler',
-      reward: '+60..120 KP',
+      reward: '+20..60 KP',
       progress: 'Her Gün Yeni',
       channel: 'offerwall',
-      houseMarginPct: 50,
+      houseMarginPct: 60,
       actionId: 'tab-kazan'
     },
     {
       id: 'brand_box',
       title: 'Sponsorlu Marka Kutusu & Derbi',
-      reward: '+20 CH & +120 GP',
+      reward: '+5 CH & +30 GP',
       progress: 'B2B Sponsor',
       channel: 'b2b_sponsor',
-      houseMarginPct: 55,
+      houseMarginPct: 65,
       actionId: 'btnOpenGiftBox'
     },
     {
@@ -88,7 +88,7 @@ export function getMonetizationOverview(store, userId, { isAdmin = false, nowMs 
       reward: '2× Güç & İade Koruması',
       progress: 'Tahmin İçi Gelir',
       channel: 'rewarded_video',
-      houseMarginPct: 50,
+      houseMarginPct: 65,
       actionId: 'tab-tahmin'
     }
   ];
@@ -101,7 +101,7 @@ export function getMonetizationOverview(store, userId, { isAdmin = false, nowMs 
     dailyQuests,
     completedCount,
     totalQuests: dailyQuests.length,
-    dailyBonusCh: 50,
+    dailyBonusCh: 10,
     dailyBonusReady: completedCount === dailyQuests.length && !dailyBonusClaimed,
     dailyBonusClaimed,
     methods
@@ -129,7 +129,7 @@ export function getMonetizationOverview(store, userId, { isAdmin = false, nowMs 
 export function claimDailyQuestBonus(store, userId, nowMs = Date.now()) {
   const overview = getMonetizationOverview(store, userId, { isAdmin: false, nowMs });
   if (overview.dailyBonusClaimed) {
-    return { ok: false, reason: 'Bugünkü +50 CH Günlük Görev Kutusu ödülünü zaten aldın.' };
+    return { ok: false, reason: 'Bugünkü +10 CH Günlük Görev Kutusu ödülünü zaten aldın.' };
   }
   if (!overview.dailyBonusReady) {
     return {

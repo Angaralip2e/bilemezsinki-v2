@@ -23,7 +23,7 @@ test('Kupon oynama, Hızlı Video ve Sunucu Yeniden Başlatma (Disk Kalıcılı�
       body: JSON.stringify({ userId: 'u_demo' })
     }).then(r => r.json());
     assert.equal(vid.ok, true);
-    assert.equal(vid.gainedCh, 15);
+    assert.equal(vid.gainedCh, 3);
 
     const cpn = await fetch(`${base1}/api/coupons/play`, {
       method: 'POST',

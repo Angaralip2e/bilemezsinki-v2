@@ -3,10 +3,10 @@ import { recordExternalRevenue } from './revenueAndBlockService.js';
 import { registerPartnerReferral } from './growthService.js';
 
 function getPrizeLabelForRank(rank) {
-  if (rank === 1) return '1.500 CH + 400 KP';
-  if (rank === 2) return '1.000 CH + 250 KP';
-  if (rank === 3) return '750 CH + 150 KP';
-  if (rank <= 10) return '250 CH + 50 KP';
+  if (rank === 1) return '1.500 CH + 200 KP';
+  if (rank === 2) return '1.000 CH + 125 KP';
+  if (rank === 3) return '750 CH + 75 KP';
+  if (rank <= 10) return '250 CH + 25 KP';
   return 'Katılım +GP';
 }
 
@@ -17,7 +17,7 @@ function createDefaultTournament() {
     title: 'Haftalık Büyük Derbi & Kripto Turnuvası',
     subtitle: 'Ücretsiz katıl, derbi tahminleriyle turnuva puanı (TP) topla, sponsorlu havuzdan CH & Sanal KP kazan.',
     entryFeeLabel: 'Ücretsiz (0 TL)',
-    prizeSummary: '5.000 CH + 1.500 Sanal KP + Dijital Kodlar',
+    prizeSummary: '5.000 CH + 500 Sanal KP + Dijital Kodlar',
     sponsorSlotLabel: 'Markalı Turnuva Slotu · $300 / 6.000 Doğrulanmış Aksiyon',
     endsAt: new Date(Date.now() + (3 * 86400 + 14 * 3600 + 22 * 60) * 1000).toISOString(),
     derbies: [
@@ -63,7 +63,7 @@ function createDefaultTournament() {
       prompt: 'Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?',
       options: ['İlk Yarı', 'İkinci Yarı', 'Gol Olmaz'],
       rewardTp: 100,
-      rewardCh: 25,
+      rewardCh: 8,
       cpvaUsd: 0.05
     },
     participants: [
@@ -218,7 +218,7 @@ export function joinTournament(store, { userId = 'u_demo' } = {}) {
 }
 
 /**
- * Derbi maçı tahmini gönderme; isteğe bağlı 2x Video Boost ile %50 net kâr ($0.03 rewarded_video).
+ * Derbi maçı tahmini gönderme; isteğe bağlı 2x Video Boost ile %65 net kâr ($0.015 rewarded_video).
  */
 export function submitDerbyPick(store, {
   eventId,
@@ -250,7 +250,7 @@ export function submitDerbyPick(store, {
     revenueTriggered = recordExternalRevenue(store, {
       eventId: `${eventId || Date.now()}_${userId}_derby2x`,
       channel: 'rewarded_video',
-      grossUsd: 0.03,
+      grossUsd: 0.015,
       userId,
       note: `derby_2x_${derbyId}`
     });
@@ -258,7 +258,7 @@ export function submitDerbyPick(store, {
 
   const pointsEarned = use2xVideoBoost ? derby.basePoints * 2 : derby.basePoints;
   const gainedPower = (use2xVideoBoost ? 60 : 30) + joinBonusGp;
-  const gainedCh = 15;
+  const gainedCh = 3;
 
   addPowerLedger(store, {
     userId,
@@ -296,7 +296,7 @@ export function submitDerbyPick(store, {
 }
 
 /**
- * Viral Derbi Daveti (Üye Toplama): Referans kaydeder (+80 GP) + +120 TP + 20 CH verir.
+ * Viral Derbi Daveti (Üye Toplama): Referans kaydeder (+80 GP) + +120 TP + 5 CH verir.
  */
 export function claimTournamentInviteBoost(store, { userId = 'u_demo', invitedHandle } = {}) {
   const t = ensureTournament(store);
@@ -312,21 +312,21 @@ export function claimTournamentInviteBoost(store, { userId = 'u_demo', invitedHa
   const { participant, user } = ensureParticipant(t, store, userId);
   participant.points += 120;
   participant.invitesCount += 1;
-  user.chPoints += 20;
+  user.chPoints += 5;
   user.lastActiveAt = new Date().toISOString();
 
   return {
     ok: true,
     pointsEarned: 120,
     gainedPower: 80,
-    gainedCh: 20,
+    gainedCh: 5,
     partnerTotalReferrals: refRes.partnerTotalReferrals,
     overview: getTournamentOverview(store, userId).tournament
   };
 }
 
 /**
- * Sponsorlu Derbi Sorusu ($0.05 CPVA B2B sponsor geliri -> %55 net kasa kârı).
+ * Sponsorlu Derbi Sorusu ($0.05 CPVA B2B sponsor geliri -> %65 net kasa kârı).
  */
 export function claimSponsoredTournamentBonus(store, { eventId, userId = 'u_demo', answer } = {}) {
   const t = ensureTournament(store);
@@ -349,7 +349,7 @@ export function claimSponsoredTournamentBonus(store, { eventId, userId = 'u_demo
 
   const { participant, user } = ensureParticipant(t, store, userId);
   participant.points += sq.rewardTp || 100;
-  user.chPoints += sq.rewardCh || 25;
+  user.chPoints += sq.rewardCh || 8;
   user.lastActiveAt = new Date().toISOString();
 
   addPowerLedger(store, {
@@ -368,7 +368,7 @@ export function claimSponsoredTournamentBonus(store, { eventId, userId = 'u_demo
     ok: true,
     answer: cleanAnswer,
     pointsEarned: sq.rewardTp || 100,
-    gainedCh: sq.rewardCh || 25,
+    gainedCh: sq.rewardCh || 8,
     gainedPower: 35,
     revenueTriggered,
     overview: getTournamentOverview(store, userId).tournament

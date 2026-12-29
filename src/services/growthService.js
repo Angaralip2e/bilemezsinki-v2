@@ -1,9 +1,10 @@
 import { addPowerLedger, addUsdtLedger, ensureUser } from '../db/store.js';
 import { recordExternalRevenue } from './revenueAndBlockService.js';
 import { appendAuditLog } from './auditAndComplianceService.js';
+import { resolvePartnerTier } from './partnerService.js';
 
 export const KP_PER_USD = 100;       // 100 KP = $1.00 sanal referans deger
-export const CH_PER_KP = 1.0;        // 1 KP -> 1 CH sanal cevrim orani (ileride dinamik ayarlanabilir)
+export const CH_PER_KP = 10;         // 1 KP -> 10 CH (1.000 CH = $1 baz; E-Pinler 1.250 CH/$1 -> arbitraj 0)
 
 /**
  * Sanal KP -> CH cevrimi (su an %100 sanal; ileride on-chain tokena acilabilir).
@@ -59,7 +60,7 @@ export function spinDailyWheel(store, { eventId, userId }) {
   const rev = recordExternalRevenue(store, {
     eventId: `${eventId || Date.now()}_wheel_ad`,
     channel: 'rewarded_video',
-    grossUsd: 0.02,
+    grossUsd: 0.015,
     userId,
     note: 'daily_wheel_spin'
   });
@@ -67,10 +68,10 @@ export function spinDailyWheel(store, { eventId, userId }) {
   if (eventId) store.processedEvents.add(eventId);
 
   const prizes = [
-    { type: 'CH', amount: 15, label: '+15 CH' },
-    { type: 'CH', amount: 30, label: '+30 CH' },
-    { type: 'OC', amount: 10, label: '+%10 Overclock' },
-    { type: 'GP', amount: 60, label: '+60 GP' }
+    { type: 'CH', amount: 2, label: '+2 CH' },
+    { type: 'CH', amount: 4, label: '+4 CH' },
+    { type: 'OC', amount: 5, label: '+%5 Overclock' },
+    { type: 'GP', amount: 40, label: '+40 GP' }
   ];
   const prize = prizes[store.ledgers.revenue.length % prizes.length];
 
@@ -94,7 +95,7 @@ export function activateStreakFreeze(store, { eventId, userId }) {
   const rev = recordExternalRevenue(store, {
     eventId: `${eventId || Date.now()}_streak_ad`,
     channel: 'rewarded_video',
-    grossUsd: 0.02,
+    grossUsd: 0.015,
     userId,
     note: 'streak_freeze'
   });
@@ -106,7 +107,7 @@ export function activateStreakFreeze(store, { eventId, userId }) {
 }
 
 /**
- * Referans & Partner Takibi (Kucuk YouTube/Telegram kanallari icin %25 gelir ortagi takibi)
+ * Referans & Partner Takibi (Kademeli %3 -> %5 -> %7 partner payi, yalnizca %7.5 fondan)
  */
 export function registerPartnerReferral(store, { partnerId, referredUserId }) {
   if (!store.referrals) store.referrals = [];
@@ -121,7 +122,8 @@ export function registerPartnerReferral(store, { partnerId, referredUserId }) {
   partner.referrals = (partner.referrals || 0) + 1;
   addPowerLedger(store, { userId: partnerId, delta: 80, reason: 'partner_referral_signup', refId: referredUserId });
 
-  const link = { partnerId, referredUserId, revSharePct: 25, createdAt: new Date().toISOString() };
+  const tier = resolvePartnerTier(partner.referrals);
+  const link = { partnerId, referredUserId, revSharePct: tier.sharePct, createdAt: new Date().toISOString() };
   store.referrals.push(link);
   return { ok: true, link, partnerTotalReferrals: partner.referrals };
 }

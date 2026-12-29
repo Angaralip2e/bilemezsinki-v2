@@ -39,7 +39,7 @@ test('Uçtan uca sistem: Tüm modüller birbirine bağlı çalışır ve kasa he
       body: JSON.stringify(revBody)
     }).then(r => r.json());
     assert.equal(r1.duplicate, false);
-    assert.equal(r1.record.houseProfitPart, 5.0); // %50 kasa net kari
+    assert.equal(r1.record.houseProfitPart, 6.0); // %60 kasa net kari
 
     const r2 = await fetch(`${base}/api/revenue/record`, {
       method: 'POST',
@@ -115,7 +115,7 @@ test('Uçtan uca sistem: Tüm modüller birbirine bağlı çalışır ve kasa he
     assert.equal(blkRes.ok, true);
     assert.ok(blkRes.block.distributedUsd > 0);
     assert.equal(blkRes.treasury.isSolvent, true);
-    assert.ok(blkRes.treasury.houseMarginPct >= 50);
+    assert.ok(blkRes.treasury.houseMarginPct >= 60);
 
     // 7. +18 KYC dogrulamasi + Lisansli payout cekim talebi ($1.00+)
     const kycOk = await fetch(`${base}/api/kyc/verify`, {
@@ -139,19 +139,19 @@ test('Uçtan uca sistem: Tüm modüller birbirine bağlı çalışır ve kasa he
     assert.equal(wdRes.ok, true);
     assert.equal(wdRes.withdrawal.status, 'QUEUED_FOR_LICENSED_PROVIDER');
 
-    // 8. bilemezsinki /shop katalogu: Valorant 375 VP (100 CH) ve Cekilis Bileti (25 CH)
+    // 8. bilemezsinki /shop katalogu: PUBG 60 UC (1250 CH, 4x kasa + CH fonu) ve Cekilis Bileti (50 CH)
     const cat = await fetch(`${base}/api/shop/catalog`).then(r => r.json());
     assert.equal(cat.ok, true);
-    assert.ok(cat.items.some(i => i.id === 'vp_375'));
+    assert.ok(cat.items.some(i => i.id === 'uc_60' && i.costCh === 1250));
 
-    const vpRes = await fetch(`${base}/api/shop/redeem`, {
+    const ucRes = await fetch(`${base}/api/shop/redeem`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId: 'u_demo', rewardId: 'vp_375', paymentMode: 'ch' })
+      body: JSON.stringify({ userId: 'u_demo', rewardId: 'uc_60', paymentMode: 'ch' })
     }).then(r => r.json());
-    assert.equal(vpRes.ok, true);
-    assert.equal(vpRes.redemption.status, 'DELIVERED_DIGITAL_CODE');
-    assert.equal(vpRes.redemption.guaranteedHouseProfitUsd, 2.8);
+    assert.equal(ucRes.ok, true);
+    assert.equal(ucRes.redemption.status, 'DELIVERED_DIGITAL_CODE');
+    assert.equal(ucRes.redemption.guaranteedHouseProfitUsd, 2.4);
 
     const tktRes = await fetch(`${base}/api/shop/redeem`, {
       method: 'POST',

@@ -3,10 +3,12 @@
  * Sirbistan sifir gri alan kurali: Kullanicidan ucretli guc/odul satisi yok.
  * Yalnizca dis gelir kanallari (offerwall, rewarded_video, b2b_sponsor) blok havuzunu besler.
  */
+export const CH_PER_USD = 1000; // 1.000 CH = $1.00 baz değer (E-Pin mağazası %25 kasa marjlı: 1.250 CH/$1)
+
 export const HIGH_MARGIN_SPLITS = {
-  offerwall:      { playerPool: 0.40, reserve: 0.10, houseProfit: 0.50 },
-  rewarded_video: { playerPool: 0.40, reserve: 0.10, houseProfit: 0.50 },
-  b2b_sponsor:    { playerPool: 0.35, reserve: 0.10, houseProfit: 0.55 }
+  offerwall:      { playerPool: 0.30, kpPool: 0.225, chFund: 0.075, reserve: 0.10, houseProfit: 0.60 },
+  rewarded_video: { playerPool: 0.25, kpPool: 0.175, chFund: 0.075, reserve: 0.10, houseProfit: 0.65 },
+  b2b_sponsor:    { playerPool: 0.25, kpPool: 0.175, chFund: 0.075, reserve: 0.10, houseProfit: 0.65 }
 };
 
 export const MIN_WITHDRAWAL_USD = 1.0;
@@ -26,6 +28,9 @@ export function createSystemStore() {
       grossRevenueUsd: 0,
       pendingPoolUsd: 0,
       distributedPoolUsd: 0,
+      chRewardFundUsd: 0,
+      shopPayoutSpentUsd: 0,
+      partnerCommittedUsd: 0,
       reserveUsd: 0,
       houseNetProfitUsd: 0
     },
@@ -50,7 +55,7 @@ export function createSystemStore() {
         selectionKeys: ['m1:KG Var', 'm2:MS 1'],
         shieldedByVideo: false,
         gainedPower: 465,
-        gainedCh: 130,
+        gainedCh: 10,
         settledAt: new Date(Date.now() - 1 * 86400000).toISOString(),
         ts: new Date(Date.now() - 1 * 86400000).toISOString()
       },
@@ -85,7 +90,7 @@ export function createSystemStore() {
         selectionKeys: ['m4:MS 1'],
         shieldedByVideo: false,
         gainedPower: 224,
-        gainedCh: 69,
+        gainedCh: 5,
         settledAt: new Date(Date.now() - 3 * 86400000).toISOString(),
         ts: new Date(Date.now() - 3 * 86400000).toISOString()
       },
@@ -112,7 +117,7 @@ export function createSystemStore() {
       title: 'Haftalık Büyük Derbi & Kripto Turnuvası',
       subtitle: 'Ücretsiz katıl, derbi tahminleriyle turnuva puanı (TP) topla, sponsorlu havuzdan CH & Sanal KP kazan.',
       entryFeeLabel: 'Ücretsiz (0 TL)',
-      prizeSummary: '5.000 CH + 1.500 Sanal KP + Dijital Kodlar',
+      prizeSummary: '5.000 CH + 500 Sanal KP + Dijital Kodlar',
       sponsorSlotLabel: 'Markalı Turnuva Slotu · $300 / 6.000 Doğrulanmış Aksiyon',
       endsAt: new Date(Date.now() + (3 * 86400 + 14 * 3600 + 22 * 60) * 1000).toISOString(),
       derbies: [
@@ -158,7 +163,7 @@ export function createSystemStore() {
         prompt: 'Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?',
         options: ['İlk Yarı', 'İkinci Yarı', 'Gol Olmaz'],
         rewardTp: 100,
-        rewardCh: 25,
+        rewardCh: 8,
         cpvaUsd: 0.05
       },
       participants: [
@@ -173,7 +178,7 @@ export function createSystemStore() {
     userFavorites: { u_demo: ['m1'] },
     userAlarms: { u_demo: ['m1'] },
     partnerWallets: {
-      u_demo: { pendingCh: 65, totalClaimedCh: 120, activeInvitedActions: 14, lastUpdatedAt: nowIso }
+      u_demo: { pendingCh: 18, totalClaimedCh: 45, activeInvitedActions: 14, lastUpdatedAt: nowIso }
     },
     ledgers: {
       revenue: [],
@@ -188,7 +193,7 @@ export function createSystemStore() {
     { id: 'u_pro1', username: 'GoaldirMaster', isPro: true, streakDays: 9, basePower: 3400, overclockPct: 20, chPoints: 2400, usdtAvailable: 3.20, usdtPending: 0.40, kycStatus: 'VERIFIED', lastActiveAt: nowIso },
     { id: 'u_pro2', username: 'BTC_Kahini', isPro: true, streakDays: 7, basePower: 2550, overclockPct: 15, chPoints: 1800, usdtAvailable: 2.10, usdtPending: 0.25, kycStatus: 'VERIFIED', lastActiveAt: nowIso },
     { id: 'u_r3',   username: 'AnatolianBets', isPro: false, streakDays: 4, basePower: 1650, overclockPct: 10, chPoints: 950, usdtAvailable: 1.40, usdtPending: 0.15, kycStatus: 'UNVERIFIED', lastActiveAt: nowIso },
-    { id: 'u_demo', username: 'Sen (Oyuncu)', isPro: true, streakDays: 5, basePower: 920, overclockPct: 15, chPoints: 1200, usdtAvailable: 0.65, usdtPending: 0.20, kycStatus: 'UNVERIFIED', lastActiveAt: nowIso }
+    { id: 'u_demo', username: 'Sen (Oyuncu)', isPro: true, streakDays: 5, basePower: 920, overclockPct: 15, chPoints: 1400, usdtAvailable: 0.65, usdtPending: 0.20, kycStatus: 'UNVERIFIED', lastActiveAt: nowIso }
   ];
 
   for (const u of seedUsers) {
@@ -207,7 +212,7 @@ export function ensureUser(store, userId, username = 'Oyuncu') {
       streakDays: 1,
       basePower: 100,
       overclockPct: 0,
-      chPoints: 200,
+      chPoints: 25,
       usdtAvailable: 0,
       usdtPending: 0,
       kycStatus: 'UNVERIFIED',
