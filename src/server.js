@@ -21,7 +21,7 @@ import {
 } from './services/engagementService.js';
 import { BILEMEZSINKI_REWARD_CATALOG } from './config/rewardCatalog.js';
 import { redeemCatalogReward } from './services/shopRedeemService.js';
-import { fetchLiveCryptoPrices } from './services/marketFeedService.js';
+import { fetchCryptoKlines, fetchLiveCryptoPrices } from './services/marketFeedService.js';
 import {
   appendAuditLog,
   evaluateAmlRisk,
@@ -181,6 +181,14 @@ export function createAddonServer({
       if (req.method === 'GET' && url.pathname === '/api/market/prices') {
         const feed = await fetchLiveCryptoPrices();
         return sendJson(res, 200, { ok: true, ...feed });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/market/klines') {
+        const symbol = url.searchParams.get('symbol') || 'BTC';
+        const interval = url.searchParams.get('interval') || '15m';
+        const limit = Number(url.searchParams.get('limit') || 24);
+        const data = await fetchCryptoKlines({ symbol, interval, limit });
+        return sendJson(res, 200, data);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/growth/clans') {

@@ -360,9 +360,10 @@
         <!-- 7/24 KRİPTO ARENASI -->
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-sm sm:text-base font-bold text-white">7/24 Kripto Arenası</h2>
               <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono">● CANLI</span>
+              <span id="marketFeedBadge" class="text-[10px] font-mono text-slate-400">Canlı Akış · 4sn</span>
             </div>
             <label class="flex items-center gap-2 text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 cursor-pointer">
               <input id="chkTurbo" type="checkbox" checked class="accent-teal-400" />
@@ -878,6 +879,122 @@
     </div>
   </div>
 
+  <!-- MODAL 7: CANLI KRİPTO GRAFİK & DETAYLI TEKNİK ANALİZ -->
+  <div id="cryptoAnalysisModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="glass-card border border-slate-700 rounded-2xl max-w-3xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <!-- Üst Başlık: Coin Rozeti + Canlı Fiyat + Kaynak -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="caCoinBadge" class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0"></div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="caTitle" class="text-base font-bold text-white">BTC / USDT</h3>
+              <span id="caChange" class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">+0.00%</span>
+              <span id="caSourceBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Canlı Akış</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="caPrice" class="text-xl font-extrabold font-mono text-white tracking-tight">$92,480</span>
+              <span class="text-[11px] text-slate-400 font-mono">4 sn otomatik güncelleme</span>
+            </div>
+          </div>
+        </div>
+        <button id="caClose" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 cursor-pointer">Kapat</button>
+      </div>
+
+      <!-- Kontroller: Coin Geçişi + Zaman Dilimi + Grafik Tipi -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-[#0e1324] border border-slate-800">
+          <button type="button" data-ca-sym="BTC" class="ca-sym-btn px-2.5 py-1 rounded-lg font-mono font-semibold cursor-pointer transition">BTC</button>
+          <button type="button" data-ca-sym="ETH" class="ca-sym-btn px-2.5 py-1 rounded-lg font-mono font-semibold cursor-pointer transition">ETH</button>
+          <button type="button" data-ca-sym="SOL" class="ca-sym-btn px-2.5 py-1 rounded-lg font-mono font-semibold cursor-pointer transition">SOL</button>
+          <button type="button" data-ca-sym="TON" class="ca-sym-btn px-2.5 py-1 rounded-lg font-mono font-semibold cursor-pointer transition">TON</button>
+        </div>
+
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-[#0e1324] border border-slate-800">
+          <button type="button" data-ca-tf="1m" class="ca-tf-btn px-2.5 py-1 rounded-lg font-mono cursor-pointer transition">1dk</button>
+          <button type="button" data-ca-tf="5m" class="ca-tf-btn px-2.5 py-1 rounded-lg font-mono cursor-pointer transition">5dk</button>
+          <button type="button" data-ca-tf="15m" class="ca-tf-btn px-2.5 py-1 rounded-lg font-mono cursor-pointer transition">15dk</button>
+          <button type="button" data-ca-tf="1h" class="ca-tf-btn px-2.5 py-1 rounded-lg font-mono cursor-pointer transition">1s</button>
+        </div>
+
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-[#0e1324] border border-slate-800">
+          <button type="button" data-ca-mode="candle" class="ca-mode-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer transition">Mum Grafik</button>
+          <button type="button" data-ca-mode="area" class="ca-mode-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer transition">Alan Grafik</button>
+        </div>
+      </div>
+
+      <!-- Etkileşimli OHLC Bilgi Satırı -->
+      <div id="caOhlcBar" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-800 text-[11px] font-mono text-slate-300">
+        <span>Mum verisi yükleniyor...</span>
+      </div>
+
+      <!-- Ana Grafik Alanı -->
+      <div class="chart-well rounded-2xl p-3">
+        <div id="caChartMount" class="w-full min-h-[230px] flex items-center justify-center text-xs text-slate-400">
+          Grafik hazırlanıyor...
+        </div>
+        <div class="flex flex-wrap items-center gap-4 pt-2 px-1 text-[10px] font-mono text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span>EMA 7</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-indigo-400 inline-block"></span>EMA 20</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Destek</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-400 inline-block"></span>Direnç</span>
+        </div>
+      </div>
+
+      <!-- 4 Teknik Analiz Gösterge Kartı -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">RSI (14)</span>
+            <span id="caRsiLabel" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Nötr</span>
+          </div>
+          <div id="caRsiVal" class="text-lg font-bold font-mono text-white">50.0</div>
+          <div class="relative w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="caRsiBar" class="h-full bg-teal-400 rounded-full transition-all" style="width:50%"></div>
+          </div>
+          <div class="flex justify-between text-[9px] font-mono text-slate-500"><span>30 Satım</span><span>70 Alım</span></div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1">
+          <div class="text-[11px] text-slate-400">EMA 7 / EMA 20</div>
+          <div id="caEmaTrend" class="text-base font-bold text-emerald-400">Yükseliş</div>
+          <div id="caEmaDetail" class="text-[11px] font-mono text-slate-400 leading-snug">-</div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1">
+          <div class="text-[11px] text-slate-400">Destek / Direnç</div>
+          <div class="text-[11px] font-mono flex justify-between"><span class="text-slate-400">Direnç</span><strong id="caResistance" class="text-rose-400">-</strong></div>
+          <div class="text-[11px] font-mono flex justify-between"><span class="text-slate-400">Destek</span><strong id="caSupport" class="text-emerald-400">-</strong></div>
+          <div class="text-[10px] text-slate-500 font-mono pt-0.5">Seçili zaman dilimi</div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Teknik Özet</span>
+            <span id="caSignalScore" class="text-[10px] font-mono text-slate-400">50/100</span>
+          </div>
+          <div id="caSignalBadge" class="inline-flex px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono bg-slate-800 text-slate-200">NÖTR</div>
+          <div id="caSentimentText" class="text-[10px] text-slate-400">Boğa / Ayı dengesi</div>
+        </div>
+      </div>
+
+      <!-- Doğrudan Analiz Ekranından Tahmin Ver -->
+      <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-slate-400">
+          <span class="font-semibold text-white">Hızlı Tahmin:</span> Üstteki <strong>2x Turbo (Video)</strong> açıksa doğru tahminde 2× güç kazanırsın.
+        </div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+          <button id="caPlayUp" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-semibold transition cursor-pointer">
+            ▲ Yükselir (15 Dk Tahmin)
+          </button>
+          <button id="caPlayDown" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold transition cursor-pointer">
+            ▼ Düşer (15 Dk Tahmin)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBİL ALT GEZİNME ÇUBUĞU -->
   <div id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#101426]/95 backdrop-blur border-t border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1 text-[11px]">
     <button data-mtab="tahmin" class="m-tab py-1.5 rounded-lg text-center text-cyan-300 font-bold">Tahmin</button>
@@ -1067,9 +1184,9 @@
     }
 
     function sparklineSvg(pts, isDown, symbol = 'x') {
-      const w = 220, h = 68, padX = 6, rightPad = 10;
+      const w = 320, h = 74, padX = 6, rightPad = 12;
       const mapX = i => padX + (i / Math.max(1, pts.length - 1)) * (w - padX - rightPad);
-      const mapY = v => Math.max(8, Math.min(58, 8 + ((v - 4) / 22) * 50));
+      const mapY = v => Math.max(9, Math.min(62, 9 + ((v - 4) / 22) * 53));
       const coords = pts.map((v, i) => ({ x: +mapX(i).toFixed(1), y: +mapY(v).toFixed(1) }));
       let lineD = `M ${coords[0].x},${coords[0].y}`;
       for (let i = 1; i < coords.length; i++) {
@@ -1080,16 +1197,16 @@
       }
       const last = coords[coords.length - 1];
       const first = coords[0];
-      const areaD = `${lineD} L ${last.x},64 L ${first.x},64 Z`;
+      const areaD = `${lineD} L ${last.x},69 L ${first.x},69 Z`;
       const stroke = isDown ? '#fb7185' : '#2dd4bf';
       const gradId = `cg_${String(symbol).replace(/[^a-zA-Z0-9]/g, '')}`;
       const volBars = coords.map((pt, i) => {
         const delta = i > 0 ? Math.abs(pts[i] - pts[i - 1]) : 2;
-        const bh = Math.max(4, Math.min(14, Math.round(4 + delta * 1.9)));
-        return `<rect x="${(pt.x - 2.6).toFixed(1)}" y="${64 - bh}" width="5.2" height="${bh}" rx="1.2" fill="${stroke}" opacity="0.16" />`;
+        const bh = Math.max(5, Math.min(16, Math.round(5 + delta * 2.1)));
+        return `<rect x="${(pt.x - 3.6).toFixed(1)}" y="${69 - bh}" width="7.2" height="${bh}" rx="1.4" fill="${stroke}" opacity="0.16" />`;
       }).join('');
       return `
-        <svg viewBox="0 0 ${w} ${h}" class="w-full h-[68px] block">
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-[74px] block">
           <defs>
             <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${stroke}" stop-opacity="0.30" />
@@ -1097,15 +1214,15 @@
             </linearGradient>
           </defs>
           <line x1="0" y1="18" x2="${w}" y2="18" stroke="#334155" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="0.9" />
-          <line x1="0" y1="36" x2="${w}" y2="36" stroke="#334155" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="0.9" />
-          <line x1="0" y1="54" x2="${w}" y2="54" stroke="#334155" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="0.9" />
+          <line x1="0" y1="38" x2="${w}" y2="38" stroke="#334155" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="0.9" />
+          <line x1="0" y1="58" x2="${w}" y2="58" stroke="#334155" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="0.9" />
           ${volBars}
           <path d="${areaD}" fill="url(#${gradId})" />
           <line x1="${first.x}" y1="${last.y}" x2="${last.x}" y2="${last.y}" stroke="${stroke}" stroke-opacity="0.3" stroke-dasharray="2 3" stroke-width="1" />
-          <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
           <circle cx="${last.x}" cy="${last.y}" r="6.5" fill="${stroke}" class="live-dot-ring" />
-          <circle cx="${last.x}" cy="${last.y}" r="3.4" fill="${stroke}" stroke="#0d121a" stroke-width="1.2" />
-          <circle cx="${last.x}" cy="${last.y}" r="1.2" fill="#ffffff" />
+          <circle cx="${last.x}" cy="${last.y}" r="3.6" fill="${stroke}" stroke="#0d121a" stroke-width="1.3" />
+          <circle cx="${last.x}" cy="${last.y}" r="1.3" fill="#ffffff" />
         </svg>
       `;
     }
@@ -1152,7 +1269,7 @@
       `).join('');
 
       // Kripto Kartları (Mat Fintech / Binance Pro Kalitesi + Keskin Vektör Coin İkonları)
-      const COIN_BADGES = {
+      const COIN_BADGES = window.__COIN_BADGES = {
         BTC: {
           cls: 'bg-amber-500/12 border-amber-500/30 text-amber-400',
           svg: '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none"><path d="M9 6h4.5a3 3 0 0 1 0 6H9V6Z" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h5.2a3.2 3.2 0 0 1 0 6.4H9V12Z" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 3.5V6M13.5 3.5V6M10.5 18.4v2.1M13.5 18.4v2.1" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -1175,19 +1292,22 @@
       state.cryptos.forEach(c => {
         const isDown = c.chg.startsWith('-');
         const badge = COIN_BADGES[c.symbol] || { cls: 'bg-slate-800 border-slate-700', svg: UI_ICONS.zap };
-        const formattedPrice = `$${c.price.toLocaleString('en-US', { minimumFractionDigits: c.price >= 1000 ? 0 : 2, maximumFractionDigits: 2 })}`;
+        const formattedPrice = formatCoinPrice(c.price);
         const div = document.createElement('div');
         div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition space-y-2.5';
         div.innerHTML = `
           <div class="flex justify-between items-center gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
               <span class="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${badge.cls}">${badge.svg}</span>
               <div class="text-xs font-semibold text-white truncate">${c.name}</div>
             </div>
-            <span class="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded whitespace-nowrap shrink-0 ${isDown ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-emerald-400'}">${c.chg}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <span data-coin-chg="${c.symbol}" class="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded whitespace-nowrap ${isDown ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-emerald-400'}">${c.chg}</span>
+              <button type="button" class="anl-btn px-1.5 py-0.5 rounded bg-slate-800/90 hover:bg-teal-500/20 border border-slate-700 hover:border-teal-500/40 text-[10px] font-semibold text-cyan-300 cursor-pointer transition">Analiz</button>
+            </div>
           </div>
-          <div class="text-base font-bold font-mono text-white tracking-tight">${formattedPrice}</div>
-          <div class="chart-well rounded-xl px-2 py-1.5">${sparklineSvg(c.pts, isDown, c.symbol)}</div>
+          <div data-coin-price="${c.symbol}" class="text-base font-bold font-mono text-white tracking-tight">${formattedPrice}</div>
+          <div data-coin-chart="${c.symbol}" class="chart-well rounded-xl px-2 py-1.5 cursor-pointer hover:border-teal-500/40 transition" title="Canlı detaylı grafik ve teknik analiz için tıkla">${sparklineSvg(c.pts, isDown, c.symbol)}</div>
           <div class="space-y-1">
             <div class="flex justify-between text-[10px] text-slate-400 font-mono">
               <span class="text-emerald-400">%${c.upPct} Boğa</span>
@@ -1202,41 +1322,10 @@
             <button type="button" class="dn py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition cursor-pointer">▼ Düşer</button>
           </div>
         `;
-        const play = async (dir) => {
-          state.quests.crypto = true;
-          const turbo = document.getElementById('chkTurbo').checked;
-          const pick = dir === 'YÜKSELİR' ? 'UP' : 'DOWN';
-          const closePrice = +(c.price * (1 + (Math.random() - 0.48) * 0.01)).toFixed(c.price > 100 ? 2 : 3);
-          if (apiConnected) {
-            const res = await apiPost('/api/rounds/play', {
-              eventId: `cr_${c.symbol}_${Date.now()}`,
-              userId: API_USER_ID,
-              symbol: c.symbol,
-              pick,
-              startPrice: c.price,
-              closePrice,
-              use2xTurbo: turbo,
-              turboSource: 'rewarded_video'
-            });
-            addXp(25);
-            c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
-            toast(`${c.symbol} (API) ${dir}: ${res.outcome?.won ? 'BİLDİN!' : 'Katılım'} +${res.gainedPower} GP`);
-            await syncFromServer();
-            return;
-          }
-          if (turbo) addRevenue('rewarded_video', 0.025);
-          const won = Math.random() > 0.42;
-          const gain = won ? (turbo ? 280 : 140) : 15;
-          u.power += gain;
-          if (won) u.ch += 15;
-          addXp(25);
-          c.price = closePrice;
-          c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
-          toast(`${c.symbol} ${dir}: ${won ? 'BİLDİN!' : 'Katılım'} +${gain} GP · +25 Sezon XP`);
-          render();
-        };
-        div.querySelector('.up').addEventListener('click', () => play('YÜKSELİR'));
-        div.querySelector('.dn').addEventListener('click', () => play('DÜŞER'));
+        div.querySelector('.anl-btn').addEventListener('click', () => openCryptoAnalysis(c.symbol));
+        div.querySelector(`[data-coin-chart="${c.symbol}"]`).addEventListener('click', () => openCryptoAnalysis(c.symbol));
+        div.querySelector('.up').addEventListener('click', () => playCryptoRound(c.symbol, 'YÜKSELİR'));
+        div.querySelector('.dn').addEventListener('click', () => playCryptoRound(c.symbol, 'DÜŞER'));
         cg.appendChild(div);
       });
 
@@ -2216,10 +2305,532 @@
       render();
     });
 
+    // =========================================================================
+    // ADIM 6: CANLI KRİPTO FİYAT AKIŞI (4 SN) & DETAYLI TEKNİK ANALİZ MOTORU
+    // =========================================================================
+    function formatCoinPrice(val) {
+      const n = Number(val) || 0;
+      if (n >= 1000) return `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+      if (n >= 10) return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      return `$${n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}`;
+    }
+
+    function formatShortTime(ts) {
+      const d = new Date(Number(ts) || Date.now());
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function playCryptoRound(symbol, dir) {
+      const c = state.cryptos.find(x => x.symbol === symbol);
+      if (!c) return;
+      const u = me();
+      state.quests.crypto = true;
+      const turbo = document.getElementById('chkTurbo').checked;
+      const pick = dir === 'YÜKSELİR' ? 'UP' : 'DOWN';
+      const closePrice = +(c.price * (1 + (Math.random() - 0.48) * 0.008)).toFixed(c.price > 100 ? 2 : 3);
+      if (apiConnected) {
+        const res = await apiPost('/api/rounds/play', {
+          eventId: `cr_${c.symbol}_${Date.now()}`,
+          userId: API_USER_ID,
+          symbol: c.symbol,
+          pick,
+          startPrice: c.price,
+          closePrice,
+          use2xTurbo: turbo,
+          turboSource: 'rewarded_video'
+        });
+        if (res && res.ok === false) {
+          toast(res.reason || 'Bu kripto turu şu an kilitli (15 dk bekleme).');
+          return;
+        }
+        addXp(25);
+        c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
+        toast(`${c.symbol} (API) ${dir}: ${res.outcome?.won ? 'BİLDİN!' : 'Katılım'} +${res.gainedPower} GP`);
+        await syncFromServer();
+        return;
+      }
+      if (turbo) addRevenue('rewarded_video', 0.025);
+      const won = Math.random() > 0.42;
+      const gain = won ? (turbo ? 280 : 140) : 15;
+      u.power += gain;
+      if (won) u.ch += 15;
+      addXp(25);
+      c.price = closePrice;
+      c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
+      toast(`${c.symbol} ${dir}: ${won ? 'BİLDİN!' : 'Katılım'} +${gain} GP · +25 Sezon XP`);
+      render();
+      if (caState.open && caState.symbol === c.symbol) {
+        updateAnalysisLivePrice(closePrice);
+      }
+    }
+
+    function computeEmaClient(vals, period) {
+      if (!vals.length) return [];
+      const k = 2 / (period + 1);
+      const out = [vals[0]];
+      for (let i = 1; i < vals.length; i++) out.push(vals[i] * k + out[i - 1] * (1 - k));
+      return out;
+    }
+
+    function computeClientIndicators(candles) {
+      if (!candles || !candles.length) {
+        return { ema7: 0, ema20: 0, ema7Series: [], ema20Series: [], emaTrend: 'Nötr', rsi14: 50, rsiLabel: 'Nötr', support: 0, resistance: 0, changePct: 0, totalVolume: 0, signalScore: 50, signal: 'NÖTR' };
+      }
+      const closes = candles.map(c => Number(c.c));
+      const last = closes[closes.length - 1] || 1;
+      const ema7Series = computeEmaClient(closes, 7);
+      const ema20Series = computeEmaClient(closes, 20);
+      const ema7 = ema7Series[ema7Series.length - 1];
+      const ema20 = ema20Series[ema20Series.length - 1];
+      const emaTrend = ema7 >= ema20 ? 'Yükseliş' : 'Düşüş';
+
+      const diffs = [];
+      for (let i = 1; i < closes.length; i++) diffs.push(closes[i] - closes[i - 1]);
+      const p = Math.min(14, diffs.length);
+      let rsi14 = 50;
+      if (p > 0) {
+        let ag = 0, al = 0;
+        for (let i = 0; i < p; i++) { if (diffs[i] >= 0) ag += diffs[i]; else al += Math.abs(diffs[i]); }
+        ag /= p; al /= p;
+        for (let i = p; i < diffs.length; i++) {
+          ag = (ag * (p - 1) + (diffs[i] > 0 ? diffs[i] : 0)) / p;
+          al = (al * (p - 1) + (diffs[i] < 0 ? Math.abs(diffs[i]) : 0)) / p;
+        }
+        rsi14 = al === 0 ? (ag === 0 ? 50 : 100) : 100 - 100 / (1 + ag / al);
+      }
+      rsi14 = Number(Math.max(0, Math.min(100, rsi14)).toFixed(1));
+      const rsiLabel = rsi14 < 30 ? 'Aşırı Satım' : rsi14 > 70 ? 'Aşırı Alım' : 'Nötr';
+
+      const support = Math.min(...candles.map(c => Number(c.l)));
+      const resistance = Math.max(...candles.map(c => Number(c.h)));
+      const firstOpen = Number(candles[0].o) || last;
+      const changePct = Number((((last - firstOpen) / firstOpen) * 100).toFixed(2));
+      const totalVolume = candles.reduce((s, c) => s + (Number(c.v) || 0), 0);
+
+      let score = 50 + (ema7 >= ema20 ? 18 : -18);
+      if (rsi14 < 30) score += 16;
+      else if (rsi14 > 70) score -= 16;
+      else score += (rsi14 - 50) * 0.25;
+      if (resistance > support) score += (((last - support) / (resistance - support)) - 0.5) * 20;
+      const signalScore = Math.round(Math.max(0, Math.min(100, score)));
+      const signal = signalScore >= 60 ? 'AL' : signalScore <= 40 ? 'SAT' : 'NÖTR';
+      return { ema7, ema20, ema7Series, ema20Series, emaTrend, rsi14, rsiLabel, support, resistance, changePct, totalVolume, signalScore, signal };
+    }
+
+    function buildSimulatedCandles(symbol, interval, basePrice, limit = 28) {
+      const stepMap = { '1m': 60000, '5m': 300000, '15m': 900000, '1h': 3600000 };
+      const step = stepMap[interval] || 900000;
+      const now = Date.now();
+      const seed = symbol.charCodeAt(0) + symbol.charCodeAt(1);
+      const candles = [];
+      let prev = basePrice * 0.992;
+      for (let i = limit - 1; i >= 0; i--) {
+        const idx = limit - 1 - i;
+        const wave = Math.sin((idx + seed) * 0.52) * 0.0028 + Math.cos((idx + seed) * 0.21) * 0.0017;
+        const o = prev;
+        const c = i === 0 ? basePrice : o * (1 + wave + 0.0003);
+        const wScale = Math.abs(c - o) * 0.5 + basePrice * 0.0011;
+        const h = Math.max(o, c) + wScale * (0.65 + (Math.sin(idx * 1.4 + seed) + 1) * 0.22);
+        const l = Math.min(o, c) - wScale * (0.65 + (Math.cos(idx * 1.2 + seed) + 1) * 0.22);
+        const v = Number((140 + Math.abs(Math.sin(idx + seed)) * 390).toFixed(2));
+        candles.push({ t: now - i * step, o, h, l, c, v });
+        prev = c;
+      }
+      return candles;
+    }
+
+    const caState = {
+      open: false,
+      symbol: 'BTC',
+      interval: '15m',
+      mode: 'candle',
+      candles: [],
+      indicators: null,
+      source: 'canli_simulasyon',
+      hoverIdx: -1
+    };
+
+    function updateOhlcBar(idx) {
+      const bar = document.getElementById('caOhlcBar');
+      if (!bar || !caState.candles.length) return;
+      const safeIdx = idx >= 0 && idx < caState.candles.length ? idx : caState.candles.length - 1;
+      const c = caState.candles[safeIdx];
+      const up = c.c >= c.o;
+      const cls = up ? 'text-emerald-400' : 'text-rose-400';
+      bar.innerHTML = `
+        <span class="text-slate-400">${safeIdx === caState.candles.length - 1 ? 'SON MUM' : formatShortTime(c.t)}</span>
+        <span>A: <strong class="text-white">${formatCoinPrice(c.o)}</strong></span>
+        <span>Y: <strong class="text-emerald-400">${formatCoinPrice(c.h)}</strong></span>
+        <span>D: <strong class="text-rose-400">${formatCoinPrice(c.l)}</strong></span>
+        <span>K: <strong class="${cls}">${formatCoinPrice(c.c)}</strong></span>
+        <span>Hacim: <strong class="text-cyan-300">${Math.round(c.v).toLocaleString('en-US')}</strong></span>
+      `;
+    }
+
+    function renderAnalysisModal() {
+      const coin = state.cryptos.find(x => x.symbol === caState.symbol) || state.cryptos[0];
+      const badge = (window.__COIN_BADGES && window.__COIN_BADGES[caState.symbol]) || { cls: 'bg-slate-800 border-slate-700', svg: UI_ICONS.zap };
+      const badgeEl = document.getElementById('caCoinBadge');
+      badgeEl.className = `w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${badge.cls}`;
+      badgeEl.innerHTML = badge.svg;
+      document.getElementById('caTitle').textContent = coin.name;
+      document.getElementById('caPrice').textContent = formatCoinPrice(coin.price);
+      const isDown = String(coin.chg).startsWith('-');
+      const chgEl = document.getElementById('caChange');
+      chgEl.textContent = coin.chg;
+      chgEl.className = `text-[11px] font-mono font-semibold px-2 py-0.5 rounded ${isDown ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'}`;
+
+      const srcLabel = caState.source === 'binance_live' ? '● Binance Canlı' : '● Canlı Simülasyon';
+      const srcEl = document.getElementById('caSourceBadge');
+      srcEl.textContent = srcLabel;
+      srcEl.className = `text-[10px] font-mono px-2 py-0.5 rounded-full border ${caState.source === 'binance_live' ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-300'}`;
+
+      document.querySelectorAll('.ca-sym-btn').forEach(b => {
+        const act = b.dataset.caSym === caState.symbol;
+        b.className = `ca-sym-btn px-2.5 py-1 rounded-lg font-mono font-semibold cursor-pointer transition ${act ? 'bg-teal-600 text-white' : 'text-slate-400 hover:text-white'}`;
+      });
+      document.querySelectorAll('.ca-tf-btn').forEach(b => {
+        const act = b.dataset.caTf === caState.interval;
+        b.className = `ca-tf-btn px-2.5 py-1 rounded-lg font-mono cursor-pointer transition ${act ? 'bg-teal-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`;
+      });
+      document.querySelectorAll('.ca-mode-btn').forEach(b => {
+        const act = b.dataset.caMode === caState.mode;
+        b.className = `ca-mode-btn px-2.5 py-1 rounded-lg font-medium cursor-pointer transition ${act ? 'bg-teal-600 text-white font-semibold' : 'text-slate-400 hover:text-white'}`;
+      });
+
+      const ind = caState.indicators || computeClientIndicators(caState.candles);
+      caState.indicators = ind;
+
+      document.getElementById('caRsiVal').textContent = ind.rsi14.toFixed(1);
+      const rsiLbl = document.getElementById('caRsiLabel');
+      rsiLbl.textContent = ind.rsiLabel;
+      rsiLbl.className = `text-[10px] font-mono px-1.5 py-0.5 rounded ${ind.rsi14 < 30 ? 'bg-emerald-500/15 text-emerald-300' : ind.rsi14 > 70 ? 'bg-rose-500/15 text-rose-300' : 'bg-slate-800 text-slate-300'}`;
+      const rsiBar = document.getElementById('caRsiBar');
+      rsiBar.style.width = `${Math.max(2, Math.min(100, ind.rsi14))}%`;
+      rsiBar.className = `h-full rounded-full transition-all ${ind.rsi14 < 30 ? 'bg-emerald-400' : ind.rsi14 > 70 ? 'bg-rose-400' : 'bg-teal-400'}`;
+
+      const emaTrendEl = document.getElementById('caEmaTrend');
+      emaTrendEl.textContent = ind.emaTrend;
+      emaTrendEl.className = `text-base font-bold ${ind.emaTrend === 'Yükseliş' ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('caEmaDetail').textContent = `EMA7 ${formatCoinPrice(ind.ema7)} · EMA20 ${formatCoinPrice(ind.ema20)}`;
+      document.getElementById('caResistance').textContent = formatCoinPrice(ind.resistance);
+      document.getElementById('caSupport').textContent = formatCoinPrice(ind.support);
+
+      document.getElementById('caSignalScore').textContent = `${ind.signalScore}/100`;
+      const sigEl = document.getElementById('caSignalBadge');
+      sigEl.textContent = ind.signal;
+      sigEl.className = `inline-flex px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono ${
+        ind.signal === 'AL' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+        : ind.signal === 'SAT' ? 'bg-rose-500/15 text-rose-300 border border-rose-500/35'
+        : 'bg-slate-800 text-slate-200 border border-slate-700'
+      }`;
+      document.getElementById('caSentimentText').textContent = `Boğa %${coin.upPct} · Ayı %${100 - coin.upPct}`;
+
+      updateOhlcBar(caState.hoverIdx);
+      renderAnalysisChartSvg();
+    }
+
+    function renderAnalysisChartSvg() {
+      const mount = document.getElementById('caChartMount');
+      const candles = caState.candles;
+      if (!mount || !candles.length) return;
+      const ind = caState.indicators || computeClientIndicators(candles);
+
+      const W = 680, H = 230, padL = 12, padR = 76, padT = 18, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minP = Math.min(...candles.map(c => c.l));
+      const maxP = Math.max(...candles.map(c => c.h));
+      const span = Math.max(maxP - minP, maxP * 0.002 || 1);
+      const yMin = minP - span * 0.12;
+      const yMax = maxP + span * 0.12;
+      const mapY = p => padT + ((yMax - p) / (yMax - yMin)) * plotH;
+      const step = plotW / candles.length;
+      const mapX = i => padL + step * i + step / 2;
+      const maxV = Math.max(...candles.map(c => c.v), 1);
+
+      // Izgara & sağ fiyat ekseni
+      let gridSvg = '';
+      for (let g = 0; g <= 3; g++) {
+        const val = yMax - ((yMax - yMin) * g) / 3;
+        const gy = mapY(val).toFixed(1);
+        gridSvg += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#334155" stroke-opacity="0.32" stroke-dasharray="3 3" stroke-width="0.9"/>`;
+        gridSvg += `<text x="${W - padR + 6}" y="${(+gy + 3.5).toFixed(1)}" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">${formatCoinPrice(val)}</text>`;
+      }
+
+      // Destek / Direnç çizgileri
+      const resY = mapY(ind.resistance).toFixed(1);
+      const supY = mapY(ind.support).toFixed(1);
+      const levelsSvg = `
+        <line x1="${padL}" y1="${resY}" x2="${W - padR}" y2="${resY}" stroke="#fb7185" stroke-opacity="0.55" stroke-dasharray="4 4" stroke-width="1"/>
+        <text x="${padL + 4}" y="${Math.max(12, +resY - 4)}" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="8.5">Direnç ${formatCoinPrice(ind.resistance)}</text>
+        <line x1="${padL}" y1="${supY}" x2="${W - padR}" y2="${supY}" stroke="#34d399" stroke-opacity="0.55" stroke-dasharray="4 4" stroke-width="1"/>
+        <text x="${padL + 4}" y="${Math.min(H - padB - 3, +supY + 10)}" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5">Destek ${formatCoinPrice(ind.support)}</text>
+      `;
+
+      // Hacim çubukları
+      const volBaseY = H - 8;
+      const volSvg = candles.map((c, i) => {
+        const up = c.c >= c.o;
+        const vh = Math.max(2, (c.v / maxV) * 26);
+        const bw = Math.max(3, step * 0.54);
+        return `<rect x="${(mapX(i) - bw / 2).toFixed(1)}" y="${(volBaseY - vh).toFixed(1)}" width="${bw.toFixed(1)}" height="${vh.toFixed(1)}" rx="1" fill="${up ? '#2dd4bf' : '#fb7185'}" opacity="0.24"/>`;
+      }).join('');
+
+      // EMA 7 / EMA 20 eğrileri
+      const mkPath = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${mapX(i).toFixed(1)},${mapY(v).toFixed(1)}`).join(' ');
+      const emaSvg = `
+        <path d="${mkPath(ind.ema20Series)}" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.9"/>
+        <path d="${mkPath(ind.ema7Series)}" fill="none" stroke="#fbbf24" stroke-width="1.4" opacity="0.95"/>
+      `;
+
+      // Ana Grafik (Mum veya Alan)
+      let mainSeriesSvg = '';
+      if (caState.mode === 'candle') {
+        const bodyW = Math.max(4, step * 0.56);
+        mainSeriesSvg = candles.map((c, i) => {
+          const cx = mapX(i).toFixed(1);
+          const up = c.c >= c.o;
+          const color = up ? '#2dd4bf' : '#fb7185';
+          const yH = mapY(c.h).toFixed(1);
+          const yL = mapY(c.l).toFixed(1);
+          const yTop = Math.min(mapY(c.o), mapY(c.c));
+          const bH = Math.max(2, Math.abs(mapY(c.c) - mapY(c.o)));
+          return `<line x1="${cx}" y1="${yH}" x2="${cx}" y2="${yL}" stroke="${color}" stroke-width="1.3"/><rect x="${(mapX(i) - bodyW / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bodyW.toFixed(1)}" height="${bH.toFixed(1)}" rx="1.2" fill="${color}"/>`;
+        }).join('');
+      } else {
+        const pts = candles.map((c, i) => ({ x: mapX(i), y: mapY(c.c) }));
+        let lineD = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const midX = ((pts[i - 1].x + pts[i].x) / 2).toFixed(1);
+          lineD += ` C ${midX},${pts[i - 1].y.toFixed(1)} ${midX},${pts[i].y.toFixed(1)} ${pts[i].x.toFixed(1)},${pts[i].y.toFixed(1)}`;
+        }
+        const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)},${padT + plotH} L ${pts[0].x.toFixed(1)},${padT + plotH} Z`;
+        const col = candles[candles.length - 1].c >= candles[0].o ? '#2dd4bf' : '#fb7185';
+        mainSeriesSvg = `
+          <defs><linearGradient id="caAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.34"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+          <path d="${areaD}" fill="url(#caAreaGrad)"/>
+          <path d="${lineD}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+      }
+
+      // Sağ canlı fiyat çizgisi ve etiketi
+      const lastC = candles[candles.length - 1];
+      const lastY = mapY(lastC.c).toFixed(1);
+      const lastX = mapX(candles.length - 1).toFixed(1);
+      const lastColor = lastC.c >= lastC.o ? '#2dd4bf' : '#fb7185';
+      const liveLineSvg = `
+        <line x1="${padL}" y1="${lastY}" x2="${W - padR}" y2="${lastY}" stroke="${lastColor}" stroke-opacity="0.45" stroke-dasharray="2 3" stroke-width="1"/>
+        <circle cx="${lastX}" cy="${lastY}" r="6" fill="${lastColor}" class="live-dot-ring"/>
+        <circle cx="${lastX}" cy="${lastY}" r="3.2" fill="${lastColor}" stroke="#0d121a" stroke-width="1.2"/>
+        <rect x="${W - padR + 2}" y="${(+lastY - 9).toFixed(1)}" width="71" height="18" rx="4" fill="${lastColor}"/>
+        <text x="${W - padR + 37.5}" y="${(+lastY + 3.5).toFixed(1)}" text-anchor="middle" fill="#04151a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">${formatCoinPrice(lastC.c)}</text>
+      `;
+
+      // Hover crosshair & hit-zones
+      const crossIdx = caState.hoverIdx;
+      const crossSvg = (crossIdx >= 0 && crossIdx < candles.length)
+        ? `<line x1="${mapX(crossIdx).toFixed(1)}" y1="${padT}" x2="${mapX(crossIdx).toFixed(1)}" y2="${H - 8}" stroke="#cbd5e1" stroke-opacity="0.45" stroke-dasharray="3 3" stroke-width="1"/>`
+        : '';
+      const hitZones = candles.map((_, i) => `<rect data-idx="${i}" x="${(padL + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${H - padT - 4}" fill="transparent" class="ca-hit cursor-crosshair"/>`).join('');
+
+      mount.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[230px] block select-none">${gridSvg}${levelsSvg}${volSvg}${mainSeriesSvg}${emaSvg}${liveLineSvg}${crossSvg}${hitZones}</svg>`;
+      mount.querySelectorAll('.ca-hit').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          caState.hoverIdx = Number(el.dataset.idx);
+          updateOhlcBar(caState.hoverIdx);
+          renderAnalysisChartSvg();
+        });
+        el.addEventListener('click', () => {
+          caState.hoverIdx = Number(el.dataset.idx);
+          updateOhlcBar(caState.hoverIdx);
+          renderAnalysisChartSvg();
+        });
+      });
+    }
+
+    async function loadAnalysisCandles(symbol, interval) {
+      const coin = state.cryptos.find(x => x.symbol === symbol) || state.cryptos[0];
+      // 1. Bagli Node API uzerinden
+      if (apiConnected) {
+        try {
+          const data = await apiGet(`/api/market/klines?symbol=${symbol}&interval=${interval}&limit=28`);
+          if (data && Array.isArray(data.candles) && data.candles.length >= 2) {
+            caState.candles = data.candles;
+            caState.indicators = data.indicators || computeClientIndicators(data.candles);
+            caState.source = data.source || 'binance_live';
+            return;
+          }
+        } catch {}
+      }
+      // 2. Statik GitHub Pages modunda dogrudan Binance Public CORS API
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 3000);
+        const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}USDT&interval=${interval}&limit=28`, { signal: ctrl.signal });
+        clearTimeout(tm);
+        if (r.ok) {
+          const rows = await r.json();
+          if (Array.isArray(rows) && rows.length >= 2) {
+            caState.candles = rows.map(row => ({
+              t: Number(row[0]), o: Number(row[1]), h: Number(row[2]), l: Number(row[3]), c: Number(row[4]), v: Number(row[5])
+            }));
+            caState.indicators = computeClientIndicators(caState.candles);
+            caState.source = 'binance_live';
+            return;
+          }
+        }
+      } catch {}
+      // 3. Guvenli yerel simulasyon fallback
+      caState.candles = buildSimulatedCandles(symbol, interval, coin.price, 28);
+      caState.indicators = computeClientIndicators(caState.candles);
+      caState.source = 'canli_simulasyon';
+    }
+
+    function updateAnalysisLivePrice(newPrice) {
+      if (!caState.open || !caState.candles.length) return;
+      const last = caState.candles[caState.candles.length - 1];
+      last.c = newPrice;
+      if (newPrice > last.h) last.h = newPrice;
+      if (newPrice < last.l) last.l = newPrice;
+      caState.indicators = computeClientIndicators(caState.candles);
+      renderAnalysisModal();
+    }
+
+    async function openCryptoAnalysis(symbol) {
+      caState.open = true;
+      caState.symbol = symbol;
+      caState.hoverIdx = -1;
+      document.getElementById('cryptoAnalysisModal').classList.remove('hidden');
+      document.getElementById('caChartMount').innerHTML = '<div class="text-xs text-slate-400">Canlı mum verileri yükleniyor...</div>';
+      await loadAnalysisCandles(caState.symbol, caState.interval);
+      renderAnalysisModal();
+    }
+
+    document.getElementById('caClose').addEventListener('click', () => {
+      caState.open = false;
+      document.getElementById('cryptoAnalysisModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.ca-sym-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        caState.symbol = btn.dataset.caSym;
+        caState.hoverIdx = -1;
+        await loadAnalysisCandles(caState.symbol, caState.interval);
+        renderAnalysisModal();
+      });
+    });
+    document.querySelectorAll('.ca-tf-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        caState.interval = btn.dataset.caTf;
+        caState.hoverIdx = -1;
+        await loadAnalysisCandles(caState.symbol, caState.interval);
+        renderAnalysisModal();
+      });
+    });
+    document.querySelectorAll('.ca-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        caState.mode = btn.dataset.caMode;
+        renderAnalysisModal();
+      });
+    });
+    document.getElementById('caPlayUp').addEventListener('click', () => playCryptoRound(caState.symbol, 'YÜKSELİR'));
+    document.getElementById('caPlayDown').addEventListener('click', () => playCryptoRound(caState.symbol, 'DÜŞER'));
+
+    function patchCryptoCardsInPlace() {
+      state.cryptos.forEach(c => {
+        const isDown = String(c.chg).startsWith('-');
+        const pEl = document.querySelector(`[data-coin-price="${c.symbol}"]`);
+        if (pEl) pEl.textContent = formatCoinPrice(c.price);
+        const cEl = document.querySelector(`[data-coin-chg="${c.symbol}"]`);
+        if (cEl) {
+          cEl.textContent = c.chg;
+          cEl.className = `text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded whitespace-nowrap ${isDown ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-emerald-400'}`;
+        }
+        const chEl = document.querySelector(`[data-coin-chart="${c.symbol}"]`);
+        if (chEl) chEl.innerHTML = sparklineSvg(c.pts, isDown, c.symbol);
+      });
+    }
+
+    async function refreshLiveMarketTick() {
+      let feedSource = 'sim';
+      if (apiConnected) {
+        try {
+          const mkt = await apiGet('/api/market/prices');
+          if (mkt && mkt.prices) {
+            feedSource = mkt.source === 'binance_live' ? 'binance' : 'sim';
+            state.cryptos.forEach(c => {
+              if (Number.isFinite(Number(mkt.prices[c.symbol]))) {
+                const prev = c.price;
+                const next = Number(mkt.prices[c.symbol]);
+                c.price = next;
+                const diffRatio = prev > 0 ? (next - prev) / prev : 0;
+                const lastPt = c.pts[c.pts.length - 1] ?? 14;
+                const shift = Math.max(-3, Math.min(3, Math.round(-diffRatio * 1800) || (Math.random() > 0.5 ? -1 : 1)));
+                c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, lastPt + shift))];
+              }
+            });
+          }
+        } catch {}
+      } else {
+        try {
+          const symbolsParam = encodeURIComponent(JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'TONUSDT']));
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 2800);
+          const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${symbolsParam}`, { signal: ctrl.signal });
+          clearTimeout(tm);
+          if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) {
+              feedSource = 'binance';
+              state.cryptos.forEach(c => {
+                const found = list.find(x => x.symbol === `${c.symbol}USDT`);
+                if (found) {
+                  const prev = c.price;
+                  const next = Number(found.lastPrice);
+                  const pct = Number(found.priceChangePercent);
+                  if (Number.isFinite(next)) c.price = next;
+                  if (Number.isFinite(pct)) c.chg = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+                  const lastPt = c.pts[c.pts.length - 1] ?? 14;
+                  const shift = next > prev ? -1 : next < prev ? 1 : (Math.random() > 0.5 ? -1 : 1);
+                  c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, lastPt + shift))];
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+
+      if (feedSource === 'sim') {
+        state.cryptos.forEach(c => {
+          const delta = (Math.random() - 0.49) * 0.0012;
+          c.price = Number((c.price * (1 + delta)).toFixed(c.price >= 100 ? 2 : 3));
+          const curPct = parseFloat(String(c.chg).replace('%', '')) || 0;
+          const nextPct = curPct + delta * 100;
+          c.chg = `${nextPct >= 0 ? '+' : ''}${nextPct.toFixed(1)}%`;
+          const lastPt = c.pts[c.pts.length - 1] ?? 14;
+          const nextPt = Math.max(6, Math.min(24, lastPt + (delta >= 0 ? -1 : 1)));
+          c.pts = [...c.pts.slice(1), nextPt];
+        });
+      }
+
+      const feedBadge = document.getElementById('marketFeedBadge');
+      if (feedBadge) {
+        feedBadge.textContent = feedSource === 'binance' ? 'Binance Canlı · 4sn' : 'Canlı Akış · 4sn';
+        feedBadge.className = `text-[10px] font-mono ${feedSource === 'binance' ? 'text-emerald-400' : 'text-slate-400'}`;
+      }
+
+      patchCryptoCardsInPlace();
+      if (caState.open) {
+        const activeCoin = state.cryptos.find(x => x.symbol === caState.symbol);
+        if (activeCoin) updateAnalysisLivePrice(activeCoin.price);
+      }
+    }
+
     addRevenue('b2b_sponsor', 40.0);
     openTab('tahmin');
     render();
-    syncFromServer();
+    syncFromServer().finally(() => refreshLiveMarketTick());
+    setInterval(refreshLiveMarketTick, 4000);
   </script>
 </body>
 </html>
