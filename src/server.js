@@ -235,6 +235,31 @@ export function createAddonServer({
         return sendJson(res, result.ok ? 200 : 404, result);
       }
 
+      if (req.method === 'POST' && url.pathname === '/api/sponsors/leads') {
+        const { json } = await readJsonBody(req);
+        if (!json.brandName || !json.contact) {
+          return sendJson(res, 400, { ok: false, reason: 'Marka adı ve iletişim bilgisi (E-posta/Telegram) zorunludur.' });
+        }
+        if (!store.sponsorLeads) store.sponsorLeads = [];
+        const lead = {
+          id: `lead_${store.sponsorLeads.length + 1}`,
+          brandName: String(json.brandName).trim().slice(0, 80),
+          contact: String(json.contact).trim().slice(0, 100),
+          packageCode: json.packageCode || 'BRANDED_ROUND',
+          note: String(json.note || '').trim().slice(0, 240),
+          status: 'NEW',
+          ts: new Date().toISOString()
+        };
+        store.sponsorLeads.unshift(lead);
+        appendAuditLog(store, { eventType: 'SPONSOR_LEAD_RECEIVED', actorId: lead.brandName, payload: lead });
+        persist();
+        return sendJson(res, 200, { ok: true, lead });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/sponsors/leads') {
+        return sendJson(res, 200, { ok: true, leads: store.sponsorLeads || [] });
+      }
+
       if (req.method === 'GET' && url.pathname === '/api/state') {
         const currentUser = store.users.get(url.searchParams.get('userId') || 'u_demo') || null;
         return sendJson(res, 200, {

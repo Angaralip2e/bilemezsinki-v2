@@ -190,8 +190,8 @@
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm sm:text-base font-bold">Görev, Anket &amp; Cashback Duvarı</h2>
-              <p class="text-xs text-slate-400">Her onaylı görev sana <strong>Sanal KP + GP</strong> verir; kasaya otomatik <strong>%50 net kâr</strong> kilitler.</p>
+              <h2 class="text-sm sm:text-base font-bold text-white">Görev, Anket &amp; Cashback Duvarı</h2>
+              <p class="text-xs text-slate-400">Onaylı oyun görevleri, kısa anketler ve partner kampanyalarıyla anında <strong>KP + GP</strong> kazan.</p>
             </div>
             <button id="btnSponsorDerbi" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:opacity-90 cursor-pointer">
               Sponsorlu Derbiye Katıl (+120 GP)
@@ -339,6 +339,16 @@
             <div id="admReserve" class="text-lg font-bold font-mono mt-1">$0.00</div>
           </div>
         </div>
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-center">
+            <h2 class="text-sm font-bold text-emerald-300">🤝 Gelen B2B Sponsorluk Başvuruları</h2>
+            <span id="admLeadCount" class="text-xs font-mono text-slate-400">0 başvuru</span>
+          </div>
+          <div id="admLeadsList" class="space-y-1.5 text-xs text-slate-300">
+            <div class="text-slate-400">Henüz başvuru yok. Üstteki "Sponsor Ol" penceresinden test başvurusu gönderebilirsin.</div>
+          </div>
+        </div>
+
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
           <div class="flex justify-between items-center">
             <h2 class="text-sm font-bold">10 Yıllık Değiştirilemez Kasa &amp; APML Defteri</h2>
@@ -536,6 +546,21 @@
       </div>
       <div class="p-3 rounded-xl bg-[#0e1324] border border-emerald-500/30 text-xs text-slate-300">
         <strong>Marka Güvencesi:</strong> Üçüncü parti kulüp/lig arması kullanılmaz; canlı CTR, tekil kullanıcı ve CPA raporu kampanya boyunca şeffaf sunulur.
+      </div>
+      <div class="pt-2 border-t border-slate-800 space-y-2 text-xs">
+        <div class="font-bold text-white">Hızlı Sponsorluk Teklifi Bırak</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="spBrand" type="text" placeholder="Marka / Proje Adı" class="px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-white" />
+          <input id="spContact" type="text" placeholder="E-posta veya Telegram (@...)" class="px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-white" />
+        </div>
+        <select id="spPackage" class="w-full px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-slate-200">
+          <option value="VERIFIED_ACTION">Garantili Görev / Hediye Kutusu ($250+)</option>
+          <option value="BRANDED_ROUND" selected>24s Markalı Kripto Turu ($500+)</option>
+          <option value="DERBY_NIGHT">Özel Derbi / Büyük Maç Gecesi ($1,500+)</option>
+        </select>
+        <button id="btnSendSponsorLead" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold hover:opacity-95 cursor-pointer">
+          Sponsorluk Başvurusu Gönder
+        </button>
       </div>
     </div>
   </div>
@@ -884,7 +909,7 @@
         div.innerHTML = `
           <div>
             <div class="text-xs font-bold text-white">${tk.title}</div>
-            <div class="text-xs text-slate-400">Ödül: <strong class="text-cyan-300">+${directKp} KP</strong> + ${tk.gp} GP · <span class="text-emerald-400">Kasa Net Kâr: +$${(tk.gross * 0.5).toFixed(2)}</span></div>
+            <div class="text-xs text-slate-400">Ödül: <strong class="text-cyan-300">+${directKp} KP</strong> + <strong class="text-purple-300">${tk.gp} GP</strong> · <span class="text-emerald-400">Anında Onay</span></div>
           </div>
           <button type="button" class="do-task px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${tk.done ? 'bg-slate-800 text-slate-500' : 'bg-cyan-400 text-slate-950'}" ${tk.done ? 'disabled' : ''}>
             ${tk.done ? 'Tamamlandı' : 'Görevi Yap'}
@@ -1437,12 +1462,40 @@
       }, 3250);
     });
 
-    // B2B Sponsor Ol Modalı
+    // B2B Sponsor Ol Modalı & Başvuru Formu
+    state.sponsorLeads = [];
+    function renderSponsorLeads() {
+      document.getElementById('admLeadCount').textContent = `${state.sponsorLeads.length} başvuru`;
+      document.getElementById('admLeadsList').innerHTML = state.sponsorLeads.length
+        ? state.sponsorLeads.map(l => `<div class="p-2 rounded-lg bg-[#0e1324] border border-emerald-500/30 flex justify-between gap-2"><span><strong class="text-white">${l.brandName}</strong> (${l.contact})</span><span class="font-mono text-emerald-400">${l.packageCode}</span></div>`).join('')
+        : '<div class="text-slate-400">Henüz başvuru yok. Üstteki "Sponsor Ol" penceresinden test başvurusu gönderebilirsin.</div>';
+    }
+
     document.getElementById('btnOpenSponsor').addEventListener('click', () => {
       document.getElementById('sponsorModal').classList.remove('hidden');
     });
     document.getElementById('smClose').addEventListener('click', () => {
       document.getElementById('sponsorModal').classList.add('hidden');
+    });
+    document.getElementById('btnSendSponsorLead').addEventListener('click', async () => {
+      const brandName = document.getElementById('spBrand').value.trim();
+      const contact = document.getElementById('spContact').value.trim();
+      const packageCode = document.getElementById('spPackage').value;
+      if (!brandName || !contact) {
+        toast('Lütfen Marka Adı ve E-posta/Telegram bilgisini gir.');
+        return;
+      }
+      if (apiConnected) {
+        await apiPost('/api/sponsors/leads', { brandName, contact, packageCode }).catch(() => {});
+      }
+      state.sponsorLeads.unshift({ brandName, contact, packageCode });
+      state.logs.unshift(`[B2B BAŞVURU] ${brandName} (${contact}) · Paket: ${packageCode}`);
+      document.getElementById('spBrand').value = '';
+      document.getElementById('spContact').value = '';
+      document.getElementById('sponsorModal').classList.add('hidden');
+      renderSponsorLeads();
+      render();
+      toast(`🤝 Sponsorluk başvurusu alındı (${brandName}) — Admin Kasa ekranına düştü!`);
     });
 
     // Viral Kazanç Kutlama Kartı
