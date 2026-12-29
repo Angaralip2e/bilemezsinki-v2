@@ -28,6 +28,17 @@ export function createSystemStore() {
     deviceIndex: new Map(),
     escrowHolds: [],
     epinVault: createDefaultEpinVault(nowIso),
+    authCredentials: {},
+    authSessions: new Map(),
+    revokedTokens: new Set(),
+    security: {
+      ipUsers: {},
+      deviceUsers: {},
+      blockedEvents: [],
+      rateBuckets: new Map(),
+      dailyInvites: {},
+      usedAdNonces: new Set()
+    },
     treasury: {
       grossRevenueUsd: 0,
       pendingPoolUsd: 0,

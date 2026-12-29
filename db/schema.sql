@@ -111,3 +111,56 @@ DROP TRIGGER IF EXISTS trg_audit_no_update ON audit_log_10y;
 CREATE TRIGGER trg_audit_no_update
   BEFORE UPDATE OR DELETE ON audit_log_10y
   FOR EACH ROW EXECUTE FUNCTION prevent_audit_mutation();
+
+-- Faz 2: Gercek Kullanici Kimlik Bilgileri (scrypt hashli)
+CREATE TABLE IF NOT EXISTS auth_credentials (
+  email             TEXT PRIMARY KEY,
+  user_id           TEXT NOT NULL REFERENCES users(id),
+  password_hash     TEXT NOT NULL,
+  provider          TEXT NOT NULL DEFAULT 'local',
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Faz 1: Offerwall 14-30 Gun Guvenlik Beklemesi (Hold / Escrow)
+CREATE TABLE IF NOT EXISTS escrow_holds (
+  id                TEXT PRIMARY KEY,
+  transaction_id    TEXT NOT NULL,
+  user_id           TEXT NOT NULL REFERENCES users(id),
+  provider          TEXT NOT NULL,
+  gross_usd         NUMERIC(14, 6) NOT NULL,
+  amount_usd        NUMERIC(14, 6) NOT NULL,
+  hold_days         INTEGER NOT NULL,
+  status            TEXT NOT NULL,
+  release_at        TIMESTAMPTZ NOT NULL,
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Faz 1: E-Pin Kod Stok Kasasi (tedarikci PINleri sifrelenmis saklanir)
+CREATE TABLE IF NOT EXISTS epin_vault (
+  id                  TEXT PRIMARY KEY,
+  reward_id           TEXT NOT NULL,
+  code_encrypted      TEXT NOT NULL,
+  batch_note          TEXT,
+  status              TEXT NOT NULL DEFAULT 'AVAILABLE',
+  assigned_to_user_id TEXT,
+  assigned_at         TIMESTAMPTZ,
+  created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Faz 2: Anti-Hile ve Guvenlik Olaylari
+CREATE TABLE IF NOT EXISTS security_events (
+  id                 BIGSERIAL PRIMARY KEY,
+  event_type         TEXT NOT NULL,
+  user_id            TEXT,
+  ip_address         TEXT,
+  device_fingerprint TEXT,
+  reason             TEXT,
+  created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Faz 2: Atomik Sistem Snapshot (PostgreSQL adaptor kaydi)
+CREATE TABLE IF NOT EXISTS system_snapshots (
+  snapshot_key      TEXT PRIMARY KEY,
+  payload_json      JSONB NOT NULL,
+  updated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

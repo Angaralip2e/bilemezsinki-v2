@@ -88,6 +88,23 @@ import {
   getUserDeliveredCodes,
   importEpinCodes
 } from './services/epinVaultService.js';
+import {
+  loginAccount,
+  loginWithBilemezsinkiSso,
+  registerAccount,
+  revokeSessionToken,
+  verifySessionToken
+} from './services/authService.js';
+import {
+  checkRateLimit,
+  evaluateUserTrustScore,
+  getAdminSecurityOverview,
+  setUserBanStatus,
+  trackDeviceAndIp,
+  validateReferralAntiCheat,
+  verifyRewardedAdProof,
+  verifyTurnstileToken
+} from './services/antiCheatService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -107,13 +124,20 @@ function readJsonBody(req) {
   });
 }
 
-function sendJson(res, statusCode, payload) {
-  res.writeHead(statusCode, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-Admin-Key'
-  });
-  res.end(JSON.stringify(payload));
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || '';
+}
+
+function getBearerToken(req) {
+  const auth = req.headers.authorization;
+  if (typeof auth === 'string' && auth.startsWith('Bearer ')) {
+    return auth.slice(7).trim();
+  }
+  return '';
 }
 
 export function createAddonServer({
@@ -122,15 +146,69 @@ export function createAddonServer({
   offerwallSecret = process.env.OFFERWALL_SECRET || 'dev_offerwall_secret',
   adminApiKey = process.env.ADMIN_API_KEY || '',
   requireKycForWithdraw = true,
+  requireAuth = process.env.REQUIRE_AUTH === 'true' || process.env.NODE_ENV === 'production',
+  strictSecurity = process.env.STRICT_SECURITY === 'true' || process.env.NODE_ENV === 'production',
+  jwtSecret = process.env.JWT_SECRET || 'bilemezsinki_dev_jwt_secret',
+  ssoSecret = process.env.SSO_SECRET || webhookSecret,
+  turnstileSecret = process.env.TURNSTILE_SECRET_KEY || '',
+  turnstileFetch = globalThis.fetch,
+  adSsvSecret = process.env.AD_SSV_SECRET || '',
+  allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean),
+  rateLimitGeneral = 120,
+  rateLimitSensitive = 30,
   snapshotFile = process.env.SNAPSHOT_FILE || '',
   autoStartScheduler = false,
   blockIntervalMs = Number(process.env.BLOCK_INTERVAL_MS || 600000)
 } = {}) {
   const startedAtMs = Date.now();
+  const buildCorsHeaders = (req) => {
+    const reqOrigin = req?.headers?.origin || '';
+    const allowOrigin = allowedOrigins.length > 0
+      ? (allowedOrigins.includes(reqOrigin) ? reqOrigin : allowedOrigins[0])
+      : '*';
+    return {
+      'Access-Control-Allow-Origin': allowOrigin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Device-Fingerprint, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-Admin-Key'
+    };
+  };
+  const sendJson = (res, statusCode, payload, extraHeaders = {}, req = null) => {
+    res.writeHead(statusCode, {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...buildCorsHeaders(req),
+      ...extraHeaders
+    });
+    res.end(JSON.stringify(payload));
+  };
   const isAdminRequest = (req) => {
-    if (!adminApiKey) return true; // Test/gelistirme modunda anahtar tanimlanmadiysa acik
+    if (!adminApiKey) return !strictSecurity;
     const key = req.headers['x-admin-key'];
     return typeof key === 'string' && key === adminApiKey;
+  };
+  const resolveActor = (req, fallbackUserId = 'u_demo') => {
+    const token = getBearerToken(req);
+    if (token) {
+      const check = verifySessionToken(store, token, jwtSecret);
+      if (!check.ok) return { ok: false, statusCode: check.banned ? 403 : 401, reason: check.reason };
+      return { ok: true, authenticated: true, userId: check.userId, role: check.role };
+    }
+    const uid = fallbackUserId || 'u_demo';
+    const existing = store.users.get(uid);
+    if (existing && existing.banned) {
+      return { ok: false, statusCode: 403, reason: 'Hesabınız güvenlik incelemesi nedeniyle askıya alındı.' };
+    }
+    return { ok: true, authenticated: false, userId: uid, role: 'guest' };
+  };
+  const requireUserActor = (req, fallbackUserId = 'u_demo') => {
+    const actor = resolveActor(req, fallbackUserId);
+    if (!actor.ok) return actor;
+    if (requireAuth && !actor.authenticated) {
+      return { ok: false, statusCode: 401, reason: 'Bu işlem için oturum açmanız gereklidir.' };
+    }
+    const fp = String(req.headers['x-device-fingerprint'] || '').trim();
+    const ip = getClientIp(req);
+    if (fp || ip) trackDeviceAndIp(store, { userId: actor.userId, deviceFingerprint: fp, ipAddress: ip });
+    return actor;
   };
 
   if (snapshotFile) {
@@ -160,16 +238,31 @@ export function createAddonServer({
 
   const server = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
-      res.writeHead(204, {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-Admin-Key'
-      });
+      res.writeHead(204, buildCorsHeaders(req));
       res.end();
       return;
     }
 
     const url = new URL(req.url || '/', 'http://localhost');
+    const clientIp = getClientIp(req);
+    const deviceFpHeader = String(req.headers['x-device-fingerprint'] || '').trim();
+
+    if (url.pathname.startsWith('/api/') && url.pathname !== '/api/health') {
+      const sensitive = url.pathname.startsWith('/api/auth/')
+        || url.pathname === '/api/shop/redeem'
+        || url.pathname === '/api/withdraw'
+        || url.pathname === '/api/growth/referral'
+        || url.pathname === '/api/tournaments/invite';
+      const rl = checkRateLimit(store, {
+        key: `${clientIp || 'unknown'}:${sensitive ? 'sensitive' : 'general'}`,
+        limit: sensitive ? rateLimitSensitive : rateLimitGeneral,
+        windowMs: 60000,
+        ipAddress: clientIp
+      });
+      if (!rl.ok) {
+        return sendJson(res, 429, { ok: false, reason: rl.reason, retryAfterSec: rl.retryAfterSec }, { 'Retry-After': String(rl.retryAfterSec) }, req);
+      }
+    }
 
     try {
       if (req.method === 'GET' && url.pathname === '/') {
@@ -210,8 +303,101 @@ export function createAddonServer({
           isSolvent: treasury.isSolvent,
           blockNumber: store.blockNumber,
           kpMode: process.env.KP_MODE || 'virtual',
-          db: getDatabaseConfig()
+          db: getDatabaseConfig(),
+          securityMode: {
+            requireAuth,
+            strictSecurity,
+            turnstileEnabled: Boolean(turnstileSecret),
+            adSsvEnabled: Boolean(adSsvSecret)
+          }
         });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/auth/register') {
+        const { json } = await readJsonBody(req);
+        const turn = await verifyTurnstileToken({
+          token: json.turnstileToken || '',
+          ipAddress: clientIp,
+          secret: turnstileSecret,
+          fetchImpl: turnstileFetch
+        });
+        if (!turn.ok) return sendJson(res, 403, { ok: false, reason: turn.reason }, {}, req);
+        const result = registerAccount(store, {
+          email: json.email,
+          username: json.username,
+          password: json.password,
+          deviceFingerprint: json.deviceFingerprint || deviceFpHeader,
+          ipAddress: clientIp,
+          turnstileVerified: !turn.skipped,
+          secret: jwtSecret
+        });
+        if (result.ok) {
+          trackDeviceAndIp(store, { userId: result.user.id, deviceFingerprint: json.deviceFingerprint || deviceFpHeader, ipAddress: clientIp });
+          persist();
+        }
+        return sendJson(res, result.ok ? 200 : (result.statusCode || 400), result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/auth/login') {
+        const { json } = await readJsonBody(req);
+        const result = loginAccount(store, {
+          email: json.email,
+          password: json.password,
+          secret: jwtSecret
+        });
+        if (result.ok) {
+          trackDeviceAndIp(store, { userId: result.user.id, deviceFingerprint: json.deviceFingerprint || deviceFpHeader, ipAddress: clientIp });
+          persist();
+        }
+        return sendJson(res, result.ok ? 200 : (result.statusCode || 401), result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/auth/sso/bilemezsinki') {
+        const { json } = await readJsonBody(req);
+        const result = loginWithBilemezsinkiSso(store, {
+          externalUserId: json.externalUserId,
+          username: json.username,
+          email: json.email,
+          timestamp: json.timestamp,
+          signature: json.signature,
+          ssoSecret,
+          jwtSecret
+        });
+        if (result.ok) {
+          trackDeviceAndIp(store, { userId: result.user.id, deviceFingerprint: json.deviceFingerprint || deviceFpHeader, ipAddress: clientIp });
+          persist();
+        }
+        return sendJson(res, result.ok ? 200 : (result.statusCode || 401), result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/auth/logout') {
+        const tok = getBearerToken(req);
+        const result = revokeSessionToken(store, tok, jwtSecret);
+        persist();
+        return sendJson(res, 200, result, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/auth/me') {
+        const token = getBearerToken(req);
+        if (!token) return sendJson(res, 401, { ok: false, reason: 'Oturum anahtarı eksik.' }, {}, req);
+        const check = verifySessionToken(store, token, jwtSecret);
+        if (!check.ok) return sendJson(res, check.banned ? 403 : 401, { ok: false, reason: check.reason }, {}, req);
+        const user = store.users.get(check.userId);
+        return sendJson(res, 200, {
+          ok: true,
+          user: user ? {
+            id: user.id,
+            username: user.username,
+            email: user.email || null,
+            chPoints: user.chPoints,
+            usdtAvailable: user.usdtAvailable,
+            usdtPending: user.usdtPending,
+            kycStatus: user.kycStatus,
+            authVerified: Boolean(user.authVerified),
+            ssoProvider: user.ssoProvider || null
+          } : null,
+          trust: evaluateUserTrustScore(store, check.userId)
+        }, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/market/prices') {
@@ -233,30 +419,41 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/growth/convert-kp') {
         const { json } = await readJsonBody(req);
-        const result = convertVirtualKpToCh(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = convertVirtualKpToCh(store, { ...json, userId: actor.userId });
         if (result.ok) persist();
-        return sendJson(res, result.ok ? 200 : 400, result);
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/user/quotas') {
-        const uid = url.searchParams.get('userId') || 'u_demo';
-        return sendJson(res, 200, { ok: true, quotas: getUserQuotaStatus(store, uid) });
+        const actor = resolveActor(req, url.searchParams.get('userId') || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        return sendJson(res, 200, { ok: true, quotas: getUserQuotaStatus(store, actor.userId) }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/spin-wheel') {
         const { json } = await readJsonBody(req);
-        const q = consumeDailyQuota(store, { userId: json.userId || 'u_demo', action: 'wheel' });
-        if (!q.ok) return sendJson(res, 429, q);
-        const result = spinDailyWheel(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const adProof = verifyRewardedAdProof(store, { proofToken: json.adProofToken, userId: actor.userId, action: 'spin_wheel', secret: adSsvSecret });
+        if (!adProof.ok) return sendJson(res, 403, { ok: false, reason: adProof.reason }, {}, req);
+        const q = consumeDailyQuota(store, { userId: actor.userId, action: 'wheel' });
+        if (!q.ok) return sendJson(res, 429, q, {}, req);
+        const result = spinDailyWheel(store, { ...json, userId: actor.userId });
         persist();
-        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/watch-video') {
         const { json } = await readJsonBody(req);
-        const userId = json.userId || 'u_demo';
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const adProof = verifyRewardedAdProof(store, { proofToken: json.adProofToken, userId: actor.userId, action: 'watch_video', secret: adSsvSecret });
+        if (!adProof.ok) return sendJson(res, 403, { ok: false, reason: adProof.reason }, {}, req);
+        const userId = actor.userId;
         const q = consumeDailyQuota(store, { userId, action: 'video' });
-        if (!q.ok) return sendJson(res, 429, q);
+        if (!q.ok) return sendJson(res, 429, q, {}, req);
         const rev = recordExternalRevenue(store, {
           eventId: json.eventId || `vid_${Date.now()}_${Math.random()}`,
           channel: 'rewarded_video',
@@ -271,38 +468,57 @@ export function createAddonServer({
           user.lastActiveAt = new Date().toISOString();
         }
         persist();
-        return sendJson(res, 200, { ok: true, gainedCh: 3, gainedGp: 15, quota: q, revenue: rev, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ok: true, gainedCh: 3, gainedGp: 15, quota: q, revenue: rev, treasury: getTreasurySummary(store) }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/streak-freeze') {
         const { json } = await readJsonBody(req);
-        const q = consumeDailyQuota(store, { userId: json.userId || 'u_demo', action: 'streak' });
-        if (!q.ok) return sendJson(res, 429, q);
-        const result = activateStreakFreeze(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const adProof = verifyRewardedAdProof(store, { proofToken: json.adProofToken, userId: actor.userId, action: 'streak_freeze', secret: adSsvSecret });
+        if (!adProof.ok) return sendJson(res, 403, { ok: false, reason: adProof.reason }, {}, req);
+        const q = consumeDailyQuota(store, { userId: actor.userId, action: 'streak' });
+        if (!q.ok) return sendJson(res, 429, q, {}, req);
+        const result = activateStreakFreeze(store, { ...json, userId: actor.userId });
         persist();
-        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/growth/referral') {
         const { json } = await readJsonBody(req);
-        const result = registerPartnerReferral(store, json);
+        const actor = requireUserActor(req, json.partnerId || json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const ac = validateReferralAntiCheat(store, {
+          partnerId: actor.userId,
+          referredUserId: json.referredUserId,
+          partnerIp: json.partnerIp || clientIp,
+          referredIp: json.referredIp || '',
+          partnerDevice: json.partnerDevice || deviceFpHeader,
+          referredDevice: json.referredDevice || ''
+        });
+        if (!ac.ok) return sendJson(res, ac.statusCode || 403, { ok: false, reason: ac.reason }, {}, req);
+        const result = registerPartnerReferral(store, { ...json, partnerId: actor.userId });
         if (result.ok) persist();
-        return sendJson(res, result.ok ? 200 : 400, result);
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/coupons/play') {
         const { json } = await readJsonBody(req);
-        const userId = json.userId || 'u_demo';
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const userId = actor.userId;
         const existingUser = store.users.get(userId);
         const eventId = json.eventId || `cpn_${Date.now()}_${Math.random()}`;
-        const won = typeof json.forceWin === 'boolean' ? json.forceWin : Math.random() > 0.45;
+        const clampedOdds = Math.min(50.0, Math.max(1.05, Number(json.totalOdds) || 2.0));
+        const clampedSelections = Math.min(15, Math.max(1, Math.floor(Number(json.selectionCount) || 1)));
+        const won = (!strictSecurity && typeof json.forceWin === 'boolean') ? json.forceWin : Math.random() > 0.45;
         const result = processCouponSettledEvent(store, {
           eventId,
           userId,
           username: existingUser?.username || 'Sen (Oyuncu)',
           status: won ? 'WON' : 'LOST',
-          totalOdds: Number(json.totalOdds) || 2.0,
-          selectionCount: Number(json.selectionCount) || 1,
+          totalOdds: clampedOdds,
+          selectionCount: clampedSelections,
           isProPredictor: Boolean(existingUser?.isPro),
           dailyStreakDays: existingUser?.streakDays || 1,
           shieldedByVideo: Boolean(json.shieldedByVideo)
@@ -313,12 +529,12 @@ export function createAddonServer({
             eventId,
             userId,
             status: result.effectiveStatus,
-            totalOdds: Number(json.totalOdds) || 2.0,
-            selectionCount: Number(json.selectionCount) || 1,
+            totalOdds: clampedOdds,
+            selectionCount: clampedSelections,
             selections: json.selections,
             shieldedByVideo: Boolean(json.shieldedByVideo),
             gainedPower: result.gainedPower,
-            gainedCh: result.effectiveStatus === 'WON' ? Math.min(15, Math.max(2, Math.round((Number(json.totalOdds) || 1) * 3))) : 0
+            gainedCh: result.effectiveStatus === 'WON' ? Math.min(15, Math.max(2, Math.round(clampedOdds * 3))) : 0
           });
         }
         persist();
@@ -330,6 +546,7 @@ export function createAddonServer({
       }
 
       if (req.method === 'POST' && url.pathname === '/api/sponsors/campaigns') {
+        if (strictSecurity && !isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Bu işlem yalnızca sunucu/admin yetkisiyle yapılabilir.' }, {}, req);
         const { json } = await readJsonBody(req);
         const result = createSponsorCampaign(store, json);
         if (result.ok) persist();
@@ -383,7 +600,9 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/monetization/claim-daily-bonus') {
         const { json } = await readJsonBody(req);
-        const result = claimDailyQuestBonus(store, json.userId || 'u_demo');
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = claimDailyQuestBonus(store, actor.userId);
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
@@ -415,13 +634,16 @@ export function createAddonServer({
       }
 
       if (req.method === 'GET' && url.pathname === '/api/user/profile') {
-        const uid = url.searchParams.get('userId') || 'u_demo';
-        return sendJson(res, 200, getUserProfile(store, uid));
+        const actor = resolveActor(req, url.searchParams.get('userId') || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        return sendJson(res, 200, getUserProfile(store, actor.userId), {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/user/profile') {
         const { json } = await readJsonBody(req);
-        const result = updateUserProfile(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = updateUserProfile(store, { ...json, userId: actor.userId });
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
@@ -433,28 +655,45 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/tournaments/join') {
         const { json } = await readJsonBody(req);
-        const result = joinTournament(store, { userId: json.userId || 'u_demo' });
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = joinTournament(store, { userId: actor.userId });
         persist();
         return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/tournaments/pick') {
         const { json } = await readJsonBody(req);
-        const result = submitDerbyPick(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = submitDerbyPick(store, { ...json, userId: actor.userId });
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/tournaments/invite') {
         const { json } = await readJsonBody(req);
-        const result = claimTournamentInviteBoost(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const ac = validateReferralAntiCheat(store, {
+          partnerId: actor.userId,
+          referredUserId: json.invitedHandle || `tref_check_${Date.now()}`,
+          partnerIp: json.partnerIp || clientIp,
+          referredIp: json.referredIp || '',
+          partnerDevice: json.partnerDevice || deviceFpHeader,
+          referredDevice: json.referredDevice || ''
+        });
+        if (!ac.ok) return sendJson(res, ac.statusCode || 403, { ok: false, reason: ac.reason }, {}, req);
+        const result = claimTournamentInviteBoost(store, { ...json, userId: actor.userId });
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'POST' && url.pathname === '/api/tournaments/sponsor-bonus') {
         const { json } = await readJsonBody(req);
-        const result = claimSponsoredTournamentBonus(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = claimSponsoredTournamentBonus(store, { ...json, userId: actor.userId });
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
       }
@@ -487,6 +726,7 @@ export function createAddonServer({
       }
 
       if (req.method === 'POST' && url.pathname === '/api/partner/activity') {
+        if (strictSecurity && !isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Bu işlem yalnızca sunucu/admin yetkisiyle yapılabilir.' }, {}, req);
         const { json } = await readJsonBody(req);
         const result = recordPartnerReferralActivity(store, {
           eventId: json.eventId,
@@ -499,7 +739,9 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/partner/claim') {
         const { json } = await readJsonBody(req);
-        const result = claimPartnerCommission(store, { userId: json.userId || 'u_demo' });
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = claimPartnerCommission(store, { userId: actor.userId });
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
       }
@@ -555,8 +797,11 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/kyc/verify') {
         const { json } = await readJsonBody(req);
-        const result = verifyUserKyc(store, json);
-        return sendJson(res, result.ok ? 200 : 400, result);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = verifyUserKyc(store, { ...json, userId: actor.userId });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/postback/offerwall') {
@@ -574,17 +819,21 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/rounds/play') {
         const { json } = await readJsonBody(req);
-        const lock = lockCryptoRoundSlot(store, { userId: json.userId || 'u_demo', symbol: json.symbol || 'BTC' });
-        if (!lock.ok) return sendJson(res, 429, lock);
-        const result = playAndSettleCryptoRound(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const lock = lockCryptoRoundSlot(store, { userId: actor.userId, symbol: json.symbol || 'BTC' });
+        if (!lock.ok) return sendJson(res, 429, lock, {}, req);
+        const result = playAndSettleCryptoRound(store, { ...json, userId: actor.userId });
         persist();
-        return sendJson(res, 200, { ...result, roundLock: lock, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ...result, roundLock: lock, treasury: getTreasurySummary(store) }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/copy-coupon') {
         const { json } = await readJsonBody(req);
-        const result = copyProCoupon(store, json);
-        return sendJson(res, result.ok === false ? 400 : 200, { ...result, treasury: getTreasurySummary(store) });
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = copyProCoupon(store, { ...json, userId: actor.userId });
+        return sendJson(res, result.ok === false ? 400 : 200, { ...result, treasury: getTreasurySummary(store) }, {}, req);
       }
 
       if (req.method === 'POST' && url.pathname === '/api/webhook/coupon-settled') {
@@ -598,6 +847,7 @@ export function createAddonServer({
       }
 
       if (req.method === 'POST' && url.pathname === '/api/revenue/record') {
+        if (strictSecurity && !isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Bu işlem yalnızca sunucu/admin yetkisiyle yapılabilir.' }, {}, req);
         const { json } = await readJsonBody(req);
         const holdDays = (json.applyHold && json.channel === 'offerwall' && json.directOfferwallBonus && json.userId)
           ? resolveOfferwallHoldDays(Number(json.grossUsd))
@@ -624,6 +874,7 @@ export function createAddonServer({
       }
 
       if (req.method === 'POST' && url.pathname === '/api/blocks/distribute') {
+        if (strictSecurity && !isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Bu işlem yalnızca sunucu/admin yetkisiyle yapılabilir.' }, {}, req);
         const { json } = await readJsonBody(req);
         const result = distributeGlobalBlock(store, json);
         if (result.ok) {
@@ -638,28 +889,41 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/withdraw') {
         const { json } = await readJsonBody(req);
-        const user = store.users.get(json.userId);
+        const actor = requireUserActor(req, json.userId);
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const turn = await verifyTurnstileToken({
+          token: json.turnstileToken || '',
+          ipAddress: clientIp,
+          secret: turnstileSecret,
+          fetchImpl: turnstileFetch
+        });
+        if (!turn.ok) return sendJson(res, 403, { ok: false, reason: turn.reason }, {}, req);
+        if (strictSecurity && evaluateUserTrustScore(store, actor.userId).score < 40) {
+          return sendJson(res, 403, { ok: false, reason: 'Güven skoru yetersiz (çoklu hesap / bot koruması).' }, {}, req);
+        }
+        const user = store.users.get(actor.userId);
         if (requireKycForWithdraw && (!user || user.kycStatus !== 'VERIFIED')) {
-          return sendJson(res, 403, { ok: false, reason: 'Sırbistan AML/CFT uyumu gereği çekim öncesi +18 KYC doğrulaması zorunludur.' });
+          return sendJson(res, 403, { ok: false, reason: 'Sırbistan AML/CFT uyumu gereği çekim öncesi +18 KYC doğrulaması zorunludur.' }, {}, req);
         }
         const risk = evaluateAmlRisk(store, {
-          userId: json.userId,
+          userId: actor.userId,
           amountUsd: json.amountUsd,
-          deviceFingerprint: json.deviceFingerprint || '',
-          ipAddress: req.socket?.remoteAddress || ''
+          deviceFingerprint: json.deviceFingerprint || deviceFpHeader,
+          ipAddress: clientIp
         });
         if (!risk.allowed) {
-          return sendJson(res, 403, { ok: false, reason: 'İşlem AML/çoklu hesap incelemesine alındı.', amlFlag: risk.flag });
+          return sendJson(res, 403, { ok: false, reason: 'İşlem AML/çoklu hesap incelemesine alındı.', amlFlag: risk.flag }, {}, req);
         }
-        const result = requestLicensedPayout(store, json);
+        const result = requestLicensedPayout(store, { ...json, userId: actor.userId });
         if (result.ok) {
           appendAuditLog(store, {
             eventType: 'LICENSED_PAYOUT_QUEUED',
-            actorId: json.userId,
+            actorId: actor.userId,
             payload: result.withdrawal
           });
+          persist();
         }
-        return sendJson(res, result.ok ? 200 : 400, result);
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/shop/catalog') {
@@ -673,28 +937,55 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/shop/redeem') {
         const { json } = await readJsonBody(req);
-        const result = redeemCatalogReward(store, json);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const turn = await verifyTurnstileToken({
+          token: json.turnstileToken || '',
+          ipAddress: clientIp,
+          secret: turnstileSecret,
+          fetchImpl: turnstileFetch
+        });
+        if (!turn.ok) return sendJson(res, 403, { ok: false, reason: turn.reason }, {}, req);
+        if (strictSecurity && json.rewardId !== 'raffle_ticket' && evaluateUserTrustScore(store, actor.userId).score < 40) {
+          return sendJson(res, 403, { ok: false, reason: 'Güven skoru yetersiz (çoklu hesap / bot koruması).' }, {}, req);
+        }
+        const result = redeemCatalogReward(store, { ...json, userId: actor.userId });
         if (result.ok) {
           const auditPayload = { ...result.redemption };
           delete auditPayload.deliveredCode;
           appendAuditLog(store, {
             eventType: 'SHOP_REWARD_REDEEMED',
-            actorId: json.userId,
+            actorId: actor.userId,
             payload: auditPayload
           });
           persist();
         }
-        return sendJson(res, result.ok ? 200 : 400, result);
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/user/holds') {
-        const uid = url.searchParams.get('userId') || 'u_demo';
-        return sendJson(res, 200, getUserHoldsOverview(store, uid));
+        const actor = resolveActor(req, url.searchParams.get('userId') || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        return sendJson(res, 200, getUserHoldsOverview(store, actor.userId), {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/user/codes') {
-        const uid = url.searchParams.get('userId') || 'u_demo';
-        return sendJson(res, 200, getUserDeliveredCodes(store, uid));
+        const actor = resolveActor(req, url.searchParams.get('userId') || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        return sendJson(res, 200, getUserDeliveredCodes(store, actor.userId), {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/admin/security') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
+        return sendJson(res, 200, getAdminSecurityOverview(store), {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/admin/security/ban') {
+        if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
+        const { json } = await readJsonBody(req);
+        const result = setUserBanStatus(store, { userId: json.userId, banned: json.banned, reason: json.reason });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/admin/holds') {

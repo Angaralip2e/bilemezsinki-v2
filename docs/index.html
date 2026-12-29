@@ -1164,6 +1164,45 @@
           <div id="admHoldsList" class="space-y-1.5 text-xs"></div>
         </div>
 
+        <!-- GÜVENLİK & ANTİ-HİLE KOMUTA MERKEZİ (ADMIN) -->
+        <div class="bg-[#12172b] border border-rose-500/35 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-rose-300">Güvenlik &amp; Anti-Hile Komuta Merkezi</h2>
+              <p class="text-xs text-slate-400">Çoklu hesap, sahte davet farmı, Turnstile bot koruması, reklam SSV replay engeli ve hız sınırı (rate limit) canlı takibi.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-mono font-semibold text-emerald-400">Kalkanlar: Auth · Turnstile · SSV · 4× Fon</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
+              <div class="text-[10px] font-sans text-slate-400">Engellenen Hile/İstek</div>
+              <div id="secBlockedCount" class="text-base font-bold text-rose-400 mt-0.5">0</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
+              <div class="text-[10px] font-sans text-slate-400">Çoklu Cihaz/IP Uyarısı</div>
+              <div id="secMultiAlerts" class="text-base font-bold text-amber-300 mt-0.5">0</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
+              <div class="text-[10px] font-sans text-slate-400">Askıya Alınan Hesap</div>
+              <div id="secBannedCount" class="text-base font-bold text-slate-200 mt-0.5">0</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
+              <div class="text-[10px] font-sans text-slate-400">Cihaz İzi</div>
+              <div id="secActiveFp" class="text-[11px] font-bold text-cyan-300 mt-1 truncate">Hazır</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-slate-300">Kullanıcı Güven Skorları (0–100)</div>
+              <div id="admTrustUsersList" class="space-y-1.5 text-xs max-h-48 overflow-y-auto"></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-slate-300">Son Engellenen Hile Denemeleri</div>
+              <div id="admBlockedEventsList" class="space-y-1.5 text-[11px] font-mono max-h-48 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <h2 class="text-sm font-bold text-white">10 Yıllık Değiştirilemez Kasa &amp; APML Defteri</h2>
@@ -1362,7 +1401,7 @@
       </div>
       <div class="flex gap-2">
         <button id="btnShareWin" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold cursor-pointer">
-          Paylaş (+10 CH Bonus)
+          Paylaş (+2 CH Bonus)
         </button>
         <button id="winClose" class="px-4 py-2 rounded-xl bg-slate-800 text-xs text-slate-300 cursor-pointer">Kapat</button>
       </div>
@@ -1442,6 +1481,52 @@
         <button id="btnSendSponsorLead" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold hover:opacity-95 cursor-pointer">
           Sponsorluk Başvurusu Gönder
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5B: GERÇEK KULLANICI GİRİŞİ, KAYIT & BİLEMEZSİNKİ SSO -->
+  <div id="authModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="glass-card border border-teal-500/40 rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-white">Güvenli Hesap Girişi</h3>
+          <p class="text-[11px] text-slate-400">Bot ve hile korumalı gerçek kullanıcı oturumu (scrypt + HMAC-SHA256).</p>
+        </div>
+        <button id="authClose" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
+      </div>
+
+      <div class="flex gap-1.5 p-1 rounded-xl bg-[#0e1324] border border-slate-800 text-xs">
+        <button id="authTabLogin" type="button" class="flex-1 py-1.5 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Giriş Yap</button>
+        <button id="authTabRegister" type="button" class="flex-1 py-1.5 rounded-lg text-slate-300 hover:text-white font-medium cursor-pointer transition">Yeni Kayıt</button>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <div id="authNameWrap" class="hidden space-y-1">
+          <label class="text-[11px] text-slate-400">Kullanıcı Adı</label>
+          <input id="authUsername" type="text" maxlength="28" placeholder="örn. KeremTahmin" class="w-full px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-white focus:outline-none focus:border-teal-400" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[11px] text-slate-400">E-posta</label>
+          <input id="authEmail" type="email" placeholder="ornek@mail.com" class="w-full px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-white focus:outline-none focus:border-teal-400" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[11px] text-slate-400">Şifre (en az 8 karakter)</label>
+          <input id="authPassword" type="password" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-white focus:outline-none focus:border-teal-400" />
+        </div>
+        <button id="btnAuthSubmit" type="button" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold cursor-pointer transition">
+          Giriş Yap
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">Ana site entegrasyonu</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono">Turnstile &amp; SSV Hazır</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+          <strong class="text-cyan-300">bilemezsinki.com SSO Hazır:</strong> Veritabanı bağlandığında ana site üyeleri tek tıkla (imzalı HMAC-SHA256) buraya geçecek.
+        </div>
       </div>
     </div>
   </div>
@@ -2659,6 +2744,7 @@
       if (typeof renderDeliveredCodes === 'function') renderDeliveredCodes();
       if (typeof renderAdminVault === 'function') renderAdminVault();
       if (typeof renderAdminHolds === 'function') renderAdminHolds();
+      if (typeof renderAdminSecurity === 'function') renderAdminSecurity();
     }
 
     const API_USER_ID = 'u_demo';
@@ -2669,19 +2755,45 @@
     let lastVideoAtMs = 0;
     let lastWheelAtMs = 0;
 
+    function getDeviceFingerprintClient() {
+      try {
+        let fp = localStorage.getItem('bs_device_fp');
+        if (!fp) {
+          fp = (window.crypto && crypto.randomUUID)
+            ? `fp_${crypto.randomUUID().slice(0, 16)}`
+            : `fp_${Math.random().toString(36).slice(2, 14)}${Date.now().toString(36)}`;
+          localStorage.setItem('bs_device_fp', fp);
+        }
+        return fp;
+      } catch {
+        return 'fp_session_fallback';
+      }
+    }
+
+    let authToken = '';
+    try { authToken = localStorage.getItem('bs_auth_token') || ''; } catch {}
+    const clientDeviceFp = getDeviceFingerprintClient();
+    state.authUser = null;
+    state.serverSecurity = null;
+
+    function buildAuthHeaders(isPost = false) {
+      const headers = { 'X-Device-Fingerprint': clientDeviceFp };
+      if (isPost) headers['Content-Type'] = 'application/json';
+      if (adminApiKey) headers['X-Admin-Key'] = adminApiKey;
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+      return headers;
+    }
+
     async function apiGet(path) {
-      const headers = adminApiKey ? { 'X-Admin-Key': adminApiKey } : {};
-      const r = await fetch(path, { headers });
+      const r = await fetch(path, { headers: buildAuthHeaders(false) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     }
 
     async function apiPost(path, body) {
-      const headers = { 'Content-Type': 'application/json' };
-      if (adminApiKey) headers['X-Admin-Key'] = adminApiKey;
       const r = await fetch(path, {
         method: 'POST',
-        headers,
+        headers: buildAuthHeaders(true),
         body: JSON.stringify(body || {})
       });
       return r.json();
@@ -2775,10 +2887,11 @@
           state.logs = [...blkLogs, ...revLogs].slice(0, 12);
         }
         if (adminUnlocked) {
-          const [leadsRes, vaultRes, admHoldsRes] = await Promise.all([
+          const [leadsRes, vaultRes, admHoldsRes, secRes] = await Promise.all([
             apiGet('/api/sponsors/leads').catch(() => null),
             apiGet('/api/admin/epin-vault').catch(() => null),
-            apiGet('/api/admin/holds').catch(() => null)
+            apiGet('/api/admin/holds').catch(() => null),
+            apiGet('/api/admin/security').catch(() => null)
           ]);
           if (leadsRes && Array.isArray(leadsRes.leads)) {
             state.sponsorLeads = leadsRes.leads;
@@ -2786,6 +2899,7 @@
           }
           if (vaultRes && vaultRes.ok) state.serverVault = vaultRes;
           if (admHoldsRes && admHoldsRes.ok) state.serverAdminHolds = admHoldsRes;
+          if (secRes && secRes.ok) state.serverSecurity = secRes;
         }
         render();
       } catch {
@@ -3162,17 +3276,149 @@
     });
     document.getElementById('hmClose').addEventListener('click', () => document.getElementById('historyModal').classList.add('hidden'));
 
-    document.getElementById('btnGoogleAuth').addEventListener('click', () => {
+    let authMode = 'login';
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('btnAuthSubmit').textContent = isReg ? 'Güvenli Kayıt Ol' : 'Giriş Yap';
+      document.getElementById('authTabLogin').className = isReg
+        ? 'flex-1 py-1.5 rounded-lg text-slate-300 hover:text-white font-medium cursor-pointer transition'
+        : 'flex-1 py-1.5 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition';
+      document.getElementById('authTabRegister').className = isReg
+        ? 'flex-1 py-1.5 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition'
+        : 'flex-1 py-1.5 rounded-lg text-slate-300 hover:text-white font-medium cursor-pointer transition';
+    }
+    document.getElementById('authTabLogin').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('authTabRegister').addEventListener('click', () => setAuthMode('register'));
+    document.getElementById('authClose').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
+
+    function refreshAuthButton() {
+      const btn = document.getElementById('btnGoogleAuth');
       if (state.loggedInUser) {
-        state.loggedInUser = null;
-        document.getElementById('btnGoogleAuth').textContent = 'G Google Giriş';
-        toast('Oturum kapatıldı.');
+        btn.textContent = `✓ ${state.loggedInUser} (Çıkış)`;
+        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 font-semibold cursor-pointer transition whitespace-nowrap';
       } else {
-        state.loggedInUser = 'Kerem Y. ✓';
-        document.getElementById('btnGoogleAuth').textContent = '✓ Kerem Y.';
-        toast('Google ile 3 saniyede giriş yapıldı (OAuth hazır).');
+        btn.textContent = 'Giriş Yap';
+        btn.className = 'px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold cursor-pointer transition whitespace-nowrap';
       }
+    }
+
+    document.getElementById('btnGoogleAuth').addEventListener('click', async () => {
+      if (state.loggedInUser) {
+        if (apiConnected && authToken) {
+          await apiPost('/api/auth/logout', {}).catch(() => {});
+        }
+        authToken = '';
+        state.authUser = null;
+        state.loggedInUser = null;
+        try { localStorage.removeItem('bs_auth_token'); } catch {}
+        refreshAuthButton();
+        toast('Oturum güvenli şekilde sonlandırıldı.');
+        return;
+      }
+      setAuthMode('login');
+      document.getElementById('authModal').classList.remove('hidden');
     });
+
+    document.getElementById('btnAuthSubmit').addEventListener('click', async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const username = document.getElementById('authUsername').value.trim();
+      if (!email || !password) { toast('E-posta ve şifre zorunludur.'); return; }
+      if (authMode === 'register' && (username.length < 2 || password.length < 8)) {
+        toast('Kullanıcı adı en az 2, şifre en az 8 karakter olmalıdır.');
+        return;
+      }
+      if (apiConnected) {
+        const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const res = await apiPost(endpoint, { email, password, username, deviceFingerprint: clientDeviceFp });
+        if (!res.ok) { toast(res.reason || 'Giriş yapılamadı.'); return; }
+        authToken = res.token || '';
+        state.authUser = res.user;
+        state.loggedInUser = res.user.username;
+        try { if (authToken) localStorage.setItem('bs_auth_token', authToken); } catch {}
+        document.getElementById('authModal').classList.add('hidden');
+        document.getElementById('authPassword').value = '';
+        refreshAuthButton();
+        toast(`${authMode === 'register' ? 'Hesabın oluşturuldu' : 'Giriş yapıldı'}: ${res.user.username} ✓`);
+        await syncFromServer();
+        return;
+      }
+      const displayName = authMode === 'register' ? username : (email.split('@')[0] || 'Oyuncu');
+      state.loggedInUser = displayName;
+      me().name = displayName;
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authPassword').value = '';
+      refreshAuthButton();
+      toast(`Önizleme oturumu açıldı: ${displayName} (Canlı API’de scrypt + HMAC Bearer token aktiftir).`);
+      render();
+    });
+
+    function renderAdminSecurity() {
+      const blockedEl = document.getElementById('secBlockedCount');
+      const multiEl = document.getElementById('secMultiAlerts');
+      const banEl = document.getElementById('secBannedCount');
+      const fpEl = document.getElementById('secActiveFp');
+      const usersEl = document.getElementById('admTrustUsersList');
+      const eventsEl = document.getElementById('admBlockedEventsList');
+      if (!blockedEl || !usersEl || !eventsEl) return;
+      if (fpEl) fpEl.textContent = clientDeviceFp;
+
+      const sec = (apiConnected && state.serverSecurity)
+        ? state.serverSecurity
+        : {
+            blockedCount: 0,
+            multiDeviceAlerts: [],
+            multiIpAlerts: [],
+            bannedUsers: [],
+            recentBlockedEvents: [],
+            userTrustSummary: state.users.map(u => ({
+              userId: u.id, username: u.name, authVerified: Boolean(u.isMe && state.loggedInUser), banned: Boolean(u.banned), trustScore: u.isMe ? (state.loggedInUser ? 80 : 40) : 75, tier: u.isMe && !state.loggedInUser ? 'NORMAL' : 'TRUSTED', flags: []
+            }))
+          };
+
+      blockedEl.textContent = String(sec.blockedCount || 0);
+      multiEl.textContent = String((sec.multiDeviceAlerts?.length || 0) + (sec.multiIpAlerts?.length || 0));
+      banEl.textContent = String(sec.bannedUsers?.length || 0);
+
+      usersEl.innerHTML = (sec.userTrustSummary || []).map(u => {
+        const scoreCls = u.trustScore >= 70 ? 'text-emerald-400' : (u.trustScore >= 40 ? 'text-amber-300' : 'text-rose-400');
+        return `
+          <div class="p-2 rounded-xl bg-[#0e1324] border ${u.banned ? 'border-rose-500/50' : 'border-slate-800'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-white truncate">${escapeHtml(u.username)} ${u.banned ? '<span class="text-[10px] text-rose-400 font-mono">[ASKIDA]</span>' : ''}</div>
+              <div class="text-[10px] font-mono ${scoreCls}">Güven: ${u.trustScore}/100 · ${escapeHtml(u.tier)}${u.flags?.length ? ` · ${escapeHtml(u.flags.join(', '))}` : ''}</div>
+            </div>
+            <button type="button" data-ban-uid="${escapeHtml(u.userId)}" data-ban-next="${u.banned ? '0' : '1'}" class="ban-btn px-2 py-1 rounded-lg text-[10px] font-semibold cursor-pointer transition ${u.banned ? 'bg-emerald-600/20 border border-emerald-500/40 text-emerald-300' : 'bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25'}">
+              ${u.banned ? 'Kilidi Aç' : 'Askıya Al'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      usersEl.querySelectorAll('.ban-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.banUid;
+          const nextBanned = btn.dataset.banNext === '1';
+          if (apiConnected) {
+            const res = await apiPost('/api/admin/security/ban', { userId: targetId, banned: nextBanned, reason: 'Admin güvenlik paneli işlemi' });
+            toast(res.ok ? `Kullanıcı ${nextBanned ? 'askıya alındı' : 'yeniden açıldı'}.` : (res.reason || 'İşlem başarısız.'));
+            await syncFromServer();
+            return;
+          }
+          const u = state.users.find(x => x.id === targetId);
+          if (u) u.banned = nextBanned;
+          toast(`Önizleme: Kullanıcı ${nextBanned ? 'askıya alındı' : 'yeniden açıldı'}.`);
+          renderAdminSecurity();
+        });
+      });
+
+      const evts = sec.recentBlockedEvents || [];
+      eventsEl.innerHTML = evts.length
+        ? evts.slice(0, 8).map(e => `<div class="p-2 rounded-lg bg-[#0e1324] border border-rose-500/25 text-slate-300"><strong class="text-rose-400">${escapeHtml(e.eventType)}</strong> · ${escapeHtml(e.reason)}</div>`).join('')
+        : '<div class="p-2.5 rounded-lg bg-[#0e1324] border border-dashed border-slate-700 text-slate-400 font-sans">Henüz engellenen hile/bot denemesi yok. Tüm kalkanlar aktif bekliyor.</div>';
+    }
 
     document.getElementById('btnBuyRaffle').addEventListener('click', async () => {
       const u = me();
