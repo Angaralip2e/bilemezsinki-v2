@@ -145,12 +145,16 @@ export function createAddonServer({
         return sendJson(res, 200, { ok: true, service: 'Bilemezsinki 2.0 API' });
       }
 
-      if (req.method === 'GET' && url.pathname === '/assets/bilemezsinki-icon.jpg') {
-        const iconPath = path.resolve(__dirname, '../public/assets/bilemezsinki-icon.jpg');
-        if (fs.existsSync(iconPath)) {
-          res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
-          res.end(fs.readFileSync(iconPath));
-          return;
+      if (req.method === 'GET' && url.pathname.startsWith('/assets/')) {
+        const safeName = path.basename(url.pathname);
+        if (/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(safeName)) {
+          const assetPath = path.resolve(__dirname, '../public/assets', safeName);
+          if (fs.existsSync(assetPath)) {
+            const mime = safeName.endsWith('.png') ? 'image/png' : safeName.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+            res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=86400' });
+            res.end(fs.readFileSync(assetPath));
+            return;
+          }
         }
       }
 

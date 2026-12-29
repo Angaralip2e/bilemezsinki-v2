@@ -305,23 +305,30 @@
 
       <!-- SEKME 2: KAZAN (KULLANICIYA ÖZEL KAZANÇ MERKEZİ) -->
       <div id="tab-kazan" class="tab-panel hidden space-y-4">
-        <!-- KULLANICIYA ÖZEL KAZANÇ MERKEZİ + GÜNLÜK 4'LÜ GÖREV KUTUSU -->
-        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-white">⚡ Sana Özel Kazanç Merkezi</h2>
-              <p class="text-xs text-slate-400">Sitedeki tüm ücretsiz kazanç yolları tek ekranda — 4 günlük adımı tamamla, ekstra <strong>+50 CH</strong> kap.</p>
+        <!-- KULLANICIYA ÖZEL KAZANÇ MERKEZİ + 3D HERO BANNER -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="relative p-5 sm:p-6 overflow-hidden border-b border-slate-800" style="background: linear-gradient(90deg, #0d121a 38%, rgba(13,18,26,0.45) 100%), url('./assets/hero-earn-banner.jpg') right center / cover no-repeat;">
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+              <div class="max-w-md space-y-1">
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-[10px] font-mono text-cyan-300 font-semibold">
+                  ● %100 ÜCRETSİZ KAZANÇ MERKEZİ
+                </div>
+                <h2 class="text-base sm:text-lg font-extrabold text-white">⚡ Sana Özel Kazanç Merkezi</h2>
+                <p class="text-xs text-slate-300">Sitedeki tüm ücretsiz kazanç yolları tek ekranda — 4 günlük adımı tamamla, ekstra <strong class="text-emerald-400">+50 CH</strong> kap.</p>
+              </div>
+              <button id="btnClaimDailyBonus" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer backdrop-blur">
+                Günlük Kutu (0/4) · +50 CH
+              </button>
             </div>
-            <button id="btnClaimDailyBonus" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 text-xs font-semibold transition cursor-pointer">
-              Günlük Kutu (0/4) · +50 CH
-            </button>
           </div>
 
-          <!-- 4 GÜNLÜK GÖREV ÇİZGİSİ -->
-          <div id="dailyQuestGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs"></div>
+          <div class="p-4 space-y-4">
+            <!-- 4 GÜNLÜK GÖREV ÇİZGİSİ -->
+            <div id="dailyQuestGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs"></div>
 
-          <!-- 6 BAĞLI KAZANÇ KANALI -->
-          <div id="monetizationChannelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+            <!-- 6 BAĞLI KAZANÇ KANALI -->
+            <div id="monetizationChannelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+          </div>
         </div>
 
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
@@ -377,13 +384,16 @@
       <!-- SEKME 3: KOPYALA & SIRALAMA -->
       <div id="tab-topluluk" class="tab-panel hidden space-y-4">
         <!-- PRO TAHMİNCİ KRİTER KARTI (bilemezsinki.com gerçek kuralları) -->
-        <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold text-white">🏆 PRO Tahminci Başarı Kriterleri (Ücretsiz Rozet)</h2>
-              <p class="text-xs text-slate-400">Parayla satılmaz — son 90 günde başarıyla hak edilir ve kalıcı <strong>+%20 GP çarpanı</strong> verir.</p>
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="./assets/shop-pro-badge.jpg" alt="PRO Rozeti" class="w-14 h-14 rounded-xl object-cover border border-slate-700 shrink-0" />
+              <div>
+                <h2 class="text-sm font-bold text-white">🏆 PRO Tahminci Başarı Kriterleri (Ücretsiz Rozet)</h2>
+                <p class="text-xs text-slate-400">Parayla satılmaz — son 90 günde başarıyla hak edilir ve kalıcı <strong>+%20 GP çarpanı</strong> verir.</p>
+              </div>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 font-bold">İlerleme: %82</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-500/30 text-cyan-300 font-semibold">İlerleme: %82</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800">
@@ -1219,25 +1229,38 @@
         </div>
       `).join('');
 
-      // Mağaza (Temiz Kart Hiyerarşisi)
+      // Mağaza (3D Stüdyo Ürün Görselleriyle Zenginleştirilmiş Kartlar)
+      const SHOP_IMAGES = {
+        vp: './assets/shop-gaming-pin.jpg',
+        steam: './assets/shop-steam-card.jpg',
+        tkt: './assets/shop-raffle-ticket.jpg',
+        pro: './assets/shop-pro-badge.jpg'
+      };
       document.getElementById('btnKycToggle').textContent = state.kycVerified ? '+18 KYC Doğrulandı ✓' : '+18 KYC Doğrula';
       const sg = document.getElementById('shopGrid');
       sg.innerHTML = '';
       state.shop.forEach(item => {
+        const imgSrc = SHOP_IMAGES[item.id] || './assets/shop-pro-badge.jpg';
         const card = document.createElement('div');
-        card.className = 'p-4 rounded-2xl bg-[#12172b] border border-slate-800 hover:border-slate-600 transition flex flex-col justify-between gap-4';
+        card.className = 'group rounded-2xl bg-[#12172b] border border-slate-800 hover:border-slate-600 transition overflow-hidden flex flex-col justify-between';
         card.innerHTML = `
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] px-2 py-0.5 rounded bg-[#0e1324] border border-slate-800 text-slate-400">${item.mode === 'ch' ? 'Dijital Kod / E-Pin' : 'Sanal KP Paketi'}</span>
-              <span class="font-mono text-sm font-bold text-cyan-400">${item.price} ${item.mode.toUpperCase()}</span>
+          <div>
+            <div class="relative h-40 w-full overflow-hidden bg-[#0a0d12]">
+              <img src="${imgSrc}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#11161f] via-transparent to-black/30"></div>
+              <span class="absolute top-3 left-3 text-[10px] px-2 py-0.5 rounded-md bg-black/65 backdrop-blur border border-white/10 text-slate-200 font-medium">${item.mode === 'ch' ? 'Dijital Kod / E-Pin' : 'Sanal KP Paketi'}</span>
+              <span class="absolute top-3 right-3 font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-black/70 backdrop-blur border border-teal-500/40 text-cyan-300">${item.price} ${item.mode.toUpperCase()}</span>
             </div>
-            <div class="text-sm font-bold text-white pt-1">${item.title}</div>
-            <div class="text-xs text-slate-400">${item.tag}</div>
+            <div class="p-4 pb-3 space-y-1">
+              <div class="text-sm font-bold text-white">${item.title}</div>
+              <div class="text-xs text-slate-400">${item.tag}</div>
+            </div>
           </div>
-          <button type="button" class="rdm-btn w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
-            ${item.price} ${item.mode.toUpperCase()} ile Al
-          </button>
+          <div class="px-4 pb-4">
+            <button type="button" class="rdm-btn w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
+              ${item.price} ${item.mode.toUpperCase()} ile Al
+            </button>
+          </div>
         `;
         card.querySelector('.rdm-btn').addEventListener('click', async () => {
           if (apiConnected && item.mode === 'ch') {
