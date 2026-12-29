@@ -52,6 +52,11 @@ import {
   claimDailyQuestBonus,
   getMonetizationOverview
 } from './services/monetizationHubService.js';
+import {
+  getUserProfile,
+  recordUserCoupon,
+  updateUserProfile
+} from './services/profileService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -257,20 +262,36 @@ export function createAddonServer({
       if (req.method === 'POST' && url.pathname === '/api/coupons/play') {
         const { json } = await readJsonBody(req);
         const userId = json.userId || 'u_demo';
+        const existingUser = store.users.get(userId);
+        const eventId = json.eventId || `cpn_${Date.now()}_${Math.random()}`;
         const won = typeof json.forceWin === 'boolean' ? json.forceWin : Math.random() > 0.45;
         const result = processCouponSettledEvent(store, {
-          eventId: json.eventId || `cpn_${Date.now()}_${Math.random()}`,
+          eventId,
           userId,
-          username: 'Sen (Oyuncu)',
+          username: existingUser?.username || 'Sen (Oyuncu)',
           status: won ? 'WON' : 'LOST',
           totalOdds: Number(json.totalOdds) || 2.0,
           selectionCount: Number(json.selectionCount) || 1,
-          isProPredictor: Boolean(store.users.get(userId)?.isPro),
-          dailyStreakDays: store.users.get(userId)?.streakDays || 1,
+          isProPredictor: Boolean(existingUser?.isPro),
+          dailyStreakDays: existingUser?.streakDays || 1,
           shieldedByVideo: Boolean(json.shieldedByVideo)
         });
+        let coupon = null;
+        if (!result.duplicate) {
+          coupon = recordUserCoupon(store, {
+            eventId,
+            userId,
+            status: result.effectiveStatus,
+            totalOdds: Number(json.totalOdds) || 2.0,
+            selectionCount: Number(json.selectionCount) || 1,
+            selections: json.selections,
+            shieldedByVideo: Boolean(json.shieldedByVideo),
+            gainedPower: result.gainedPower,
+            gainedCh: result.effectiveStatus === 'WON' ? Math.round((Number(json.totalOdds) || 1) * 40) : 0
+          });
+        }
         persist();
-        return sendJson(res, 200, { ok: true, ...result, treasury: getTreasurySummary(store) });
+        return sendJson(res, 200, { ok: true, ...result, coupon, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'GET' && url.pathname === '/api/sponsors/media-kit') {
@@ -360,6 +381,18 @@ export function createAddonServer({
         const powerHistory = store.ledgers.power.filter(x => x.userId === uid).slice(-20).reverse();
         const kpHistory = store.ledgers.usdt.filter(x => x.userId === uid).slice(-20).reverse();
         return sendJson(res, 200, { ok: true, userId: uid, powerHistory, kpHistory });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/user/profile') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, getUserProfile(store, uid));
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/user/profile') {
+        const { json } = await readJsonBody(req);
+        const result = updateUserProfile(store, json);
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/comments') {

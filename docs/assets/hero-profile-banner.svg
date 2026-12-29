@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgProfile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b111c"/>
+      <stop offset="52%" stop-color="#0e1624"/>
+      <stop offset="100%" stop-color="#111a2c"/>
+    </linearGradient>
+    <radialGradient id="glowProfTeal" cx="78%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0f766e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b111c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowProfEmerald" cx="92%" cy="76%" r="28%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b111c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeProfLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b111c" stop-opacity="0.98"/>
+      <stop offset="48%" stop-color="#0b111c" stop-opacity="0.90"/>
+      <stop offset="72%" stop-color="#0b111c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#2dd4bf" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.16"/>
+    </linearGradient>
+    <pattern id="gridProf" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.24"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Surface -->
+  <rect width="1200" height="320" fill="url(#bgProfile)"/>
+  <rect x="380" width="820" height="320" fill="url(#gridProf)"/>
+  <rect width="1200" height="320" fill="url(#glowProfTeal)"/>
+  <rect width="1200" height="320" fill="url(#glowProfEmerald)"/>
+
+  <!-- Subtle Geometric Diagonal Lines -->
+  <line x1="560" y1="0" x2="1200" y2="230" stroke="#2dd4bf" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="720" y1="320" x2="1200" y2="85" stroke="#34d399" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- Performance Data Wave -->
+  <path d="M 420,255 C 510,248 565,205 645,212 C 725,219 775,165 855,172 C 935,179 995,120 1075,128 C 1135,134 1170,96 1200,90 L 1200,320 L 420,320 Z" fill="url(#waveFill)"/>
+  <path d="M 420,255 C 510,248 565,205 645,212 C 725,219 775,165 855,172 C 935,179 995,120 1075,128 C 1135,134 1170,96 1200,90" fill="none" stroke="url(#waveLine)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="855" cy="172" r="4" fill="#2dd4bf" opacity="0.65"/>
+  <circle cx="1075" cy="128" r="4.5" fill="#34d399" opacity="0.8"/>
+
+  <!-- Hexagonal Badge / Shield Emblem Motifs (echoing Bilemezsinki geometric shield) -->
+  <g transform="translate(955, 148)">
+    <polygon points="0,-102 88,-51 88,51 0,102 -88,51 -88,-51" fill="none" stroke="url(#hexStroke)" stroke-width="1.4" opacity="0.45"/>
+    <polygon points="0,-74 64,-37 64,37 0,74 -64,37 -64,-37" fill="#14b8a6" fill-opacity="0.06" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="1.2"/>
+    <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="#0f766e" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.42" stroke-width="1.2"/>
+    <path d="M 0,-22 L 19,-11 L 19,8 C 19,19 9,26 0,30 C -9,26 -19,19 -19,8 L -19,-11 Z" fill="#14b8a6" fill-opacity="0.18" stroke="#5eead4" stroke-opacity="0.65" stroke-width="1.5" stroke-linejoin="round"/>
+    <polyline points="-7,3 -2,8 8,-4" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Secondary Offset Hexagons -->
+  <g transform="translate(1095, 76)" opacity="0.55">
+    <polygon points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18" fill="#14b8a6" fill-opacity="0.05" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1"/>
+    <circle cx="0" cy="0" r="3" fill="#2dd4bf" opacity="0.7"/>
+  </g>
+  <g transform="translate(822, 232)" opacity="0.48">
+    <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="#34d399" fill-opacity="0.05" stroke="#34d399" stroke-opacity="0.34" stroke-width="1"/>
+    <circle cx="0" cy="0" r="2.5" fill="#34d399" opacity="0.75"/>
+  </g>
+
+  <!-- Orbit Dots -->
+  <circle cx="955" cy="46" r="2.5" fill="#5eead4" opacity="0.6"/>
+  <circle cx="1043" cy="199" r="2.5" fill="#34d399" opacity="0.6"/>
+  <circle cx="867" cy="97" r="2" fill="#2dd4bf" opacity="0.5"/>
+
+  <!-- Left Readability Fade -->
+  <rect width="760" height="320" fill="url(#fadeProfLeft)"/>
+</svg>

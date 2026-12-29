@@ -35,6 +35,78 @@ export function createSystemStore() {
       { id: 'cc_1', authorId: 'u_pro1', authorName: 'GoaldirMaster', title: 'Süper Lig + BTC 3\'lü Kombo', odds: 4.65, selections: 3, copies: 42 },
       { id: 'cc_2', authorId: 'u_pro2', authorName: 'BTC_Kahini', title: 'ETH + SOL Gece Kapanış Analizi', odds: 3.40, selections: 2, copies: 29 }
     ],
+    userCoupons: [
+      {
+        id: 'cpn_seed_1',
+        eventId: 'seed_cpn_1',
+        userId: 'u_demo',
+        status: 'WON',
+        totalOdds: 3.26,
+        selectionCount: 2,
+        selections: [
+          { matchId: 'm1', title: 'Galatasaray — Fenerbahçe', pick: 'KG Var', odds: 1.55 },
+          { matchId: 'm2', title: 'Real Madrid — Bayern Münih', pick: 'MS 1', odds: 2.10 }
+        ],
+        selectionKeys: ['m1:KG Var', 'm2:MS 1'],
+        shieldedByVideo: false,
+        gainedPower: 465,
+        gainedCh: 130,
+        settledAt: new Date(Date.now() - 1 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 1 * 86400000).toISOString()
+      },
+      {
+        id: 'cpn_seed_2',
+        eventId: 'seed_cpn_2',
+        userId: 'u_demo',
+        status: 'SHIELDED',
+        totalOdds: 4.16,
+        selectionCount: 2,
+        selections: [
+          { matchId: 'm3', title: 'Fenerbahçe Beko — Real Madrid', pick: 'MS 1', odds: 1.85 },
+          { matchId: 'm5', title: 'FUT Esports — Fnatic', pick: 'MS 1', odds: 2.25 }
+        ],
+        selectionKeys: ['m3:MS 1', 'm5:MS 1'],
+        shieldedByVideo: true,
+        gainedPower: 85,
+        gainedCh: 0,
+        settledAt: new Date(Date.now() - 2 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        id: 'cpn_seed_3',
+        eventId: 'seed_cpn_3',
+        userId: 'u_demo',
+        status: 'WON',
+        totalOdds: 1.72,
+        selectionCount: 1,
+        selections: [
+          { matchId: 'm4', title: 'VakıfBank — Eczacıbaşı', pick: 'MS 1', odds: 1.72 }
+        ],
+        selectionKeys: ['m4:MS 1'],
+        shieldedByVideo: false,
+        gainedPower: 224,
+        gainedCh: 69,
+        settledAt: new Date(Date.now() - 3 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 3 * 86400000).toISOString()
+      },
+      {
+        id: 'cpn_seed_4',
+        eventId: 'seed_cpn_4',
+        userId: 'u_demo',
+        status: 'LOST',
+        totalOdds: 2.30,
+        selectionCount: 1,
+        selections: [
+          { matchId: 'm6', title: 'Euro 56 TRY Üstünde Kapanır mı?', pick: 'EVET', odds: 2.30 }
+        ],
+        selectionKeys: ['m6:EVET'],
+        shieldedByVideo: false,
+        gainedPower: 15,
+        gainedCh: 0,
+        settledAt: new Date(Date.now() - 4 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 4 * 86400000).toISOString()
+      }
+    ],
     ledgers: {
       revenue: [],
       power: [],

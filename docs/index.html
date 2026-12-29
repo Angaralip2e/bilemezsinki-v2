@@ -202,6 +202,7 @@
           <button data-tab="kazan" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Kazan</button>
           <button data-tab="topluluk" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Sıralama</button>
           <button data-tab="oduller" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Ödüller</button>
+          <button data-tab="profil" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Profilim</button>
           <button id="navAdminTab" data-tab="kasa" class="tab-btn hidden px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Admin Kasa</button>
         </nav>
       </div>
@@ -556,7 +557,147 @@
         <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- SEKME 5: ADMIN KASA -->
+      <!-- SEKME 5: PROFİLİM, KUPONLARIM & BAŞARIM ROZETLERİ -->
+      <div id="tab-profil" class="tab-panel hidden space-y-4">
+        <!-- Profil Kimlik Kartı -->
+        <div class="hero-dark-surface relative overflow-hidden rounded-2xl border border-slate-800 p-5 sm:p-6" style="background: linear-gradient(120deg, rgba(11,17,28,0.92), rgba(14,22,36,0.78)), url('./assets/hero-profile-banner.svg') center/cover no-repeat;">
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="relative shrink-0">
+                <img src="./assets/bilemezsinki-icon.jpg" alt="Profil" class="w-16 h-16 rounded-2xl object-cover border-2 border-teal-400/45 shadow-lg" />
+                <span id="profRankPill" class="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full bg-slate-900/90 border border-teal-400/40 text-[10px] font-mono font-bold text-cyan-300">#4</span>
+              </div>
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="profUsername" class="text-lg sm:text-xl font-extrabold text-white truncate">Sen</h2>
+                  <span id="profProBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-300">PRO</span>
+                  <span id="profKycBadge" class="px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-600 text-[10px] font-semibold text-slate-300">+18 KYC Bekliyor</span>
+                  <span id="profActivityBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-semibold text-emerald-400">%100 Aktif</span>
+                </div>
+                <div class="text-xs text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>Davet Kodu: <strong id="profRefCode" class="font-mono text-cyan-300">BS-U_DEMO</strong></span>
+                  <span class="text-slate-500">·</span>
+                  <span>Ücretsiz Tahmin &amp; Ödül Profili</span>
+                </div>
+                <div id="profNameEditor" class="hidden pt-1 flex flex-wrap items-center gap-2">
+                  <input id="profNameInput" type="text" maxlength="28" placeholder="Yeni kullanıcı adı (2-28 kr)" class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-600 text-xs text-white w-52 focus:outline-none focus:border-teal-400" />
+                  <button id="btnSaveProfileName" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer transition">Kaydet</button>
+                  <button id="btnCancelProfileName" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer transition">İptal</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnEditProfileName" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>İsim Düzenle</span>
+              </button>
+              <button id="btnCopyRefLink" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Davet Linki Kopyala</span>
+              </button>
+              <button id="btnProfKyc" type="button" class="px-3 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                +18 KYC Doğrula
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Kişisel Performans KPI Kartı -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-1">
+            <div class="text-[11px] text-slate-400">İsabet Oranı</div>
+            <div id="profHitRate" class="text-xl font-bold font-mono text-emerald-400">%66.7</div>
+            <div id="profHitSub" class="text-[11px] text-slate-400 font-mono">2 Tuttu · 1 Tutmadı</div>
+          </div>
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-1">
+            <div class="text-[11px] text-slate-400">Küresel Güç &amp; Pay</div>
+            <div id="profPower" class="text-xl font-bold font-mono text-cyan-300">980 GP</div>
+            <div id="profShare" class="text-[11px] text-slate-400 font-mono">Küresel Pay: %0.00</div>
+          </div>
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-1">
+            <div class="text-[11px] text-slate-400">Bakiye Özeti</div>
+            <div id="profBalances" class="text-base sm:text-lg font-bold font-mono text-white">85 KP · 140 CH</div>
+            <div class="text-[11px] text-slate-400">KP şu an %100 sanaldır</div>
+          </div>
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-1">
+            <div class="text-[11px] text-slate-400">Seri &amp; Davet</div>
+            <div id="profStreakRefs" class="text-base sm:text-lg font-bold font-mono text-amber-300">5/7 Seri · 2 Davet</div>
+            <div class="text-[11px] text-slate-400">Günlük giriş &amp; arkadaşlar</div>
+          </div>
+        </div>
+
+        <!-- 90 Günlük PRO Tahminci Yolculuğu -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">90 Günlük PRO Tahminci Yolculuğu</h3>
+              <p class="text-xs text-slate-400">Son 90 günde 20 farklı kupon, %65 isabet ve 7 ayrı sonuç gününe ulaşınca +%20 kalıcı güç açılır.</p>
+            </div>
+            <span id="profProStatus" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-cyan-300">Devam Ediyor</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
+              <div class="flex justify-between font-mono">
+                <span class="text-slate-400">Geçerli Kupon</span>
+                <span id="profProCoupons" class="text-white font-semibold">3 / 20</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="profProCouponsBar" class="h-full bg-teal-500 rounded-full transition-all" style="width:15%"></div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
+              <div class="flex justify-between font-mono">
+                <span class="text-slate-400">İsabet Oranı</span>
+                <span id="profProHitRate" class="text-emerald-400 font-semibold">%66.7 / %65</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="profProHitRateBar" class="h-full bg-emerald-400 rounded-full transition-all" style="width:100%"></div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
+              <div class="flex justify-between font-mono">
+                <span class="text-slate-400">Farklı Sonuç Günü</span>
+                <span id="profProDays" class="text-white font-semibold">3 / 7</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="profProDaysBar" class="h-full bg-amber-400 rounded-full transition-all" style="width:43%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Başarım Rozetleri Grid -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Başarım Rozetleri</h3>
+              <p class="text-xs text-slate-400">Kupon, kripto tahmini, giriş serisi ve davetlerinle rozetler canlı açılır.</p>
+            </div>
+            <span id="profBadgeSummary" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-mono font-semibold text-emerald-400">0 / 6 Rozet Açıldı</span>
+          </div>
+          <div id="profBadgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Kuponlarım Geçmişi (Filtrelenebilir) -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-white">Kuponlarım</h3>
+              <span id="profCouponCount" class="px-2 py-0.5 rounded-full bg-[#0e1324] border border-slate-700 text-[11px] font-mono text-cyan-300">4 kupon</span>
+            </div>
+            <div id="profCouponFilters" class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" data-cfilter="ALL" class="cfilter-btn px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Tümü</button>
+              <button type="button" data-cfilter="WON" class="cfilter-btn px-2.5 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Kazanan</button>
+              <button type="button" data-cfilter="SHIELDED" class="cfilter-btn px-2.5 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Korumalı</button>
+              <button type="button" data-cfilter="LOST" class="cfilter-btn px-2.5 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Kayıp</button>
+            </div>
+          </div>
+          <div id="profCouponsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- SEKME 6: ADMIN KASA -->
       <div id="tab-kasa" class="tab-panel hidden space-y-4">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-[#12172b] border border-slate-800 rounded-xl p-3.5">
@@ -996,11 +1137,12 @@
   </div>
 
   <!-- MOBİL ALT GEZİNME ÇUBUĞU -->
-  <div id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#101426]/95 backdrop-blur border-t border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1 text-[11px]">
+  <div id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#101426]/95 backdrop-blur border-t border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1 text-[11px]">
     <button data-mtab="tahmin" class="m-tab py-1.5 rounded-lg text-center text-cyan-300 font-bold">Tahmin</button>
     <button data-mtab="kazan" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Kazan</button>
     <button data-mtab="topluluk" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Sırala</button>
     <button data-mtab="oduller" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Ödüller</button>
+    <button data-mtab="profil" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Profil</button>
     <button id="mobileAdminTab" data-mtab="kasa" class="m-tab hidden py-1.5 rounded-lg text-center text-amber-300">Kasa</button>
   </div>
 
@@ -1032,7 +1174,14 @@
       sun: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
       moon: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
       lock: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-      unlock: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>'
+      unlock: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+      ticket: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>',
+      users: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      award: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+      copy: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      edit: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      check: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      user: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
     };
 
     const CATEGORIES = [
@@ -1135,6 +1284,78 @@
     };
     state.quests = { video: false, wheel: false, crypto: false, coupon: false };
     state.dailyBonusClaimed = false;
+    state.couponFilter = 'ALL';
+    state.cryptoRoundsPlayed = 1;
+    state.serverProfile = null;
+    state.userCoupons = [
+      {
+        id: 'cpn_seed_1',
+        status: 'WON',
+        totalOdds: 3.26,
+        selectionCount: 2,
+        selections: [
+          { matchId: 'm1', title: 'Galatasaray — Fenerbahçe', pick: 'KG Var', odds: 1.55 },
+          { matchId: 'm2', title: 'Real Madrid — Bayern Münih', pick: 'MS 1', odds: 2.10 }
+        ],
+        shieldedByVideo: false,
+        gainedPower: 465,
+        gainedCh: 130,
+        settledAt: new Date(Date.now() - 1 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 1 * 86400000).toISOString()
+      },
+      {
+        id: 'cpn_seed_2',
+        status: 'SHIELDED',
+        totalOdds: 4.16,
+        selectionCount: 2,
+        selections: [
+          { matchId: 'm3', title: 'Fenerbahçe Beko — Real Madrid', pick: 'MS 1', odds: 1.85 },
+          { matchId: 'm5', title: 'FUT Esports — Fnatic', pick: 'MS 1', odds: 2.25 }
+        ],
+        shieldedByVideo: true,
+        gainedPower: 85,
+        gainedCh: 0,
+        settledAt: new Date(Date.now() - 2 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        id: 'cpn_seed_3',
+        status: 'WON',
+        totalOdds: 1.72,
+        selectionCount: 1,
+        selections: [
+          { matchId: 'm4', title: 'VakıfBank — Eczacıbaşı', pick: 'MS 1', odds: 1.72 }
+        ],
+        shieldedByVideo: false,
+        gainedPower: 224,
+        gainedCh: 69,
+        settledAt: new Date(Date.now() - 3 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 3 * 86400000).toISOString()
+      },
+      {
+        id: 'cpn_seed_4',
+        status: 'LOST',
+        totalOdds: 2.30,
+        selectionCount: 1,
+        selections: [
+          { matchId: 'm6', title: 'Euro 56 TRY Üstünde Kapanır mı?', pick: 'EVET', odds: 2.30 }
+        ],
+        shieldedByVideo: false,
+        gainedPower: 15,
+        gainedCh: 0,
+        settledAt: new Date(Date.now() - 4 * 86400000).toISOString(),
+        ts: new Date(Date.now() - 4 * 86400000).toISOString()
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function addRevenue(channel, gross, directUser = null) {
       const s = SPLITS[channel];
@@ -1654,6 +1875,7 @@
       document.getElementById('admLog').innerHTML = state.logs.map(l =>
         `<div class="p-2 rounded-lg bg-[#0e1324] border border-slate-800">${l}</div>`
       ).join('');
+      if (typeof renderProfileTab === 'function') renderProfileTab();
     }
 
     const API_USER_ID = 'u_demo';
@@ -1684,10 +1906,17 @@
 
     async function syncFromServer() {
       try {
-        const [st, mkt] = await Promise.all([
+        const [st, mkt, profRes] = await Promise.all([
           apiGet(`/api/state?userId=${API_USER_ID}`),
-          apiGet('/api/market/prices').catch(() => null)
+          apiGet('/api/market/prices').catch(() => null),
+          apiGet(`/api/user/profile?userId=${API_USER_ID}`).catch(() => null)
         ]);
+        if (profRes && profRes.ok && profRes.profile) {
+          state.serverProfile = profRes.profile;
+          if (Array.isArray(profRes.profile.coupons)) {
+            state.userCoupons = profRes.profile.coupons;
+          }
+        }
         apiConnected = true;
         const badge = document.getElementById('apiStatusBadge');
         badge.textContent = '● Canlı';
@@ -1825,6 +2054,12 @@
     document.getElementById('btnPlayCoupon').addEventListener('click', async () => {
       if (!state.slip.length) { toast('Önce ortadaki maçlardan en az 1 seçim yap.'); return; }
       state.quests.coupon = true;
+      const selectionsSnapshot = state.slip.map(s => ({
+        matchId: s.matchId,
+        title: s.title,
+        pick: s.k,
+        odds: s.o
+      }));
       const odds = state.slip.reduce((a, s) => a * s.o, 1);
       const selCount = state.slip.length;
       const shield = document.getElementById('chkShield').checked;
@@ -1835,6 +2070,7 @@
           userId: API_USER_ID,
           totalOdds: Number(odds.toFixed(2)),
           selectionCount: selCount,
+          selections: selectionsSnapshot,
           shieldedByVideo: shield
         });
         addXp(30);
@@ -1845,9 +2081,24 @@
       const u = me();
       if (shield) addRevenue('rewarded_video', 0.03);
       const won = Math.random() > 0.45;
+      const effectiveStatus = won ? 'WON' : (shield ? 'SHIELDED' : 'LOST');
       const gp = won ? Math.round(100 * odds) : (shield ? 85 : 15);
+      const gainedCh = won ? Math.round(odds * 20) : 0;
       u.power += gp;
-      if (won) u.ch += Math.round(odds * 20);
+      if (won) u.ch += gainedCh;
+      const nowIso = new Date().toISOString();
+      state.userCoupons.unshift({
+        id: `cpn_local_${Date.now()}`,
+        status: effectiveStatus,
+        totalOdds: Number(odds.toFixed(2)),
+        selectionCount: selCount,
+        selections: selectionsSnapshot,
+        shieldedByVideo: shield,
+        gainedPower: gp,
+        gainedCh,
+        settledAt: nowIso,
+        ts: nowIso
+      });
       addXp(30);
       toast(won ? `Kupon TUTTU! +${gp} GP kazandın!` : (shield ? `🛡️ Kupon Kalkanı korudu! +85 GP` : `Kupon tutmadı, +15 GP katılım eklendi.`));
       render();
@@ -1950,7 +2201,13 @@
           (act ? 'bg-cyan-400/15 text-cyan-300 border border-cyan-400/50'
                : 'text-slate-300 hover:text-white border border-transparent');
       });
+      document.querySelectorAll('.m-tab').forEach(b => {
+        const act = b.dataset.mtab === id;
+        const hideAdmin = b.dataset.mtab === 'kasa' && !adminUnlocked ? 'hidden ' : '';
+        b.className = `m-tab ${hideAdmin}py-1.5 rounded-lg text-center ` + (act ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-slate-400');
+      });
       panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${id}`));
+      if (id === 'profil' && typeof renderProfileTab === 'function') renderProfileTab();
     }
     tabs.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
 
@@ -2169,8 +2426,8 @@
       const lockBtn = document.getElementById('btnAdminLock');
       navBtn.classList.toggle('hidden', !unlocked);
       mobBtn.classList.toggle('hidden', !unlocked);
-      mobBar.classList.toggle('grid-cols-5', unlocked);
-      mobBar.classList.toggle('grid-cols-4', !unlocked);
+      mobBar.classList.toggle('grid-cols-6', unlocked);
+      mobBar.classList.toggle('grid-cols-5', !unlocked);
       if (unlocked) {
         lockBtn.innerHTML = `${UI_ICONS.unlock}<span>Yönetici Çıkış</span>`;
         lockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-bold cursor-pointer font-sans whitespace-nowrap';
@@ -2325,6 +2582,7 @@
       if (!c) return;
       const u = me();
       state.quests.crypto = true;
+      state.cryptoRoundsPlayed = (state.cryptoRoundsPlayed || 0) + 1;
       const turbo = document.getElementById('chkTurbo').checked;
       const pick = dir === 'YÜKSELİR' ? 'UP' : 'DOWN';
       const closePrice = +(c.price * (1 + (Math.random() - 0.48) * 0.008)).toFixed(c.price > 100 ? 2 : 3);
@@ -2825,6 +3083,337 @@
         if (activeCoin) updateAnalysisLivePrice(activeCoin.price);
       }
     }
+
+    // =========================================================================
+    // ADIM 7: PROFİLİM, KUPONLARIM, PRO YOLCULUĞU & BAŞARIM ROZETLERİ
+    // =========================================================================
+    function formatCouponDate(isoStr) {
+      const d = new Date(isoStr || Date.now());
+      if (Number.isNaN(d.getTime())) return 'Az önce';
+      return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function buildClientProfile() {
+      if (apiConnected && state.serverProfile) {
+        return state.serverProfile;
+      }
+      const ranked = getRanked();
+      const myRow = ranked.find(x => x.isMe) || { rank: ranked.length, share: 0, power: 0 };
+      const u = me();
+      const coupons = Array.isArray(state.userCoupons) ? state.userCoupons : [];
+      const won = coupons.filter(c => c.status === 'WON').length;
+      const shielded = coupons.filter(c => c.status === 'SHIELDED').length;
+      const lost = coupons.filter(c => c.status === 'LOST').length;
+      const decided = won + lost;
+      const hitRatePct = decided > 0 ? Number(((won / decided) * 100).toFixed(1)) : 0;
+
+      const cutoffMs = Date.now() - 90 * 24 * 60 * 60 * 1000;
+      const seen = new Set();
+      const valid = [];
+      const days = new Set();
+      coupons.forEach(c => {
+        if (c.status !== 'WON' && c.status !== 'LOST') return;
+        const ms = new Date(c.settledAt || c.ts).getTime();
+        if (!Number.isFinite(ms) || ms < cutoffMs) return;
+        const sig = Array.isArray(c.selections) && c.selections.length
+          ? c.selections.map(s => `${s.matchId || s.title}:${s.pick}`).sort().join('|')
+          : String(c.id);
+        if (seen.has(sig)) return;
+        seen.add(sig);
+        valid.push(c);
+        days.add(new Date(ms).toISOString().slice(0, 10));
+      });
+      const proWon = valid.filter(c => c.status === 'WON').length;
+      const proHitRate = valid.length > 0 ? Number(((proWon / valid.length) * 100).toFixed(1)) : 0;
+      const proProgress = {
+        eligible: valid.length >= 20 && proHitRate >= 65 && days.size >= 7,
+        validCount: valid.length,
+        wonCount: proWon,
+        hitRatePct: proHitRate,
+        uniqueDays: days.size,
+        requirements: { minCoupons: 20, minHitRatePct: 65, minUniqueDays: 7 }
+      };
+
+      const cryptoTotal = state.cryptoRoundsPlayed || 0;
+      const streakDays = u.streak || 1;
+      const referrals = u.refs || 0;
+
+      const badges = [
+        { id: 'first_coupon', title: 'İlk Kupon', desc: 'En az 1 ücretsiz kupon onayla', icon: 'ticket', current: Math.min(1, coupons.length), target: 1, unlocked: coupons.length >= 1, rewardText: '+20 GP' },
+        { id: 'crypto_oracle', title: 'Kripto Kâhini', desc: '3 adet 15 dk kripto tahminine katıl', icon: 'zap', current: Math.min(3, cryptoTotal), target: 3, unlocked: cryptoTotal >= 3, rewardText: '+50 GP' },
+        { id: 'streak_7', title: '7 Günlük Seri', desc: 'Giriş serisini 7/7 tamamla', icon: 'flame', current: Math.min(7, streakDays), target: 7, unlocked: streakDays >= 7, rewardText: '+%20 Güç' },
+        { id: 'shield_master', title: 'Kalkan Ustası', desc: 'Kupon Kalkanı ile en az 1 kupon koru', icon: 'shield', current: Math.min(1, shielded), target: 1, unlocked: shielded >= 1, rewardText: 'Koruma Rozeti' },
+        { id: 'community_inviter', title: 'Topluluk Davetçisi', desc: '3 aktif arkadaş davet et', icon: 'users', current: Math.min(3, referrals), target: 3, unlocked: referrals >= 3, rewardText: '%25 Gelir Payı' },
+        { id: 'pro_candidate', title: 'PRO Tahminci', desc: '90 günde 20 kupon · %65 isabet · 7 gün', icon: 'award', current: Math.min(20, proProgress.validCount), target: 20, unlocked: proProgress.eligible, rewardText: '+%20 PRO Gücü' }
+      ];
+
+      return {
+        userId: API_USER_ID,
+        username: u.name || 'Sen',
+        isPro: true,
+        rank: myRow.rank,
+        sharePct: Number((myRow.share || 0).toFixed(2)),
+        effectivePower: myRow.power || 0,
+        chPoints: u.ch || 0,
+        kpPoints: u.kp || 0,
+        streakDays,
+        referrals,
+        kycStatus: state.kycVerified ? 'VERIFIED' : 'UNVERIFIED',
+        activityMultiplier: 1.0,
+        referralCode: `BS-${API_USER_ID.toUpperCase()}`,
+        couponStats: { total: coupons.length, won, shielded, lost, hitRatePct },
+        proProgress,
+        badges,
+        unlockedBadgeCount: badges.filter(b => b.unlocked).length,
+        totalBadgeCount: badges.length,
+        coupons
+      };
+    }
+
+    function renderProfileTab() {
+      const elName = document.getElementById('profUsername');
+      if (!elName) return;
+
+      const p = buildClientProfile();
+      const kycOk = p.kycStatus === 'VERIFIED';
+
+      elName.textContent = p.username;
+      document.getElementById('profRankPill').textContent = `#${p.rank}`;
+      document.getElementById('profRefCode').textContent = p.referralCode;
+      document.getElementById('profProBadge').classList.toggle('hidden', !p.isPro);
+
+      const kycBadge = document.getElementById('profKycBadge');
+      kycBadge.textContent = kycOk ? '+18 KYC Onaylı' : '+18 KYC Bekliyor';
+      kycBadge.className = kycOk
+        ? 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-semibold text-emerald-400'
+        : 'px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-600 text-[10px] font-semibold text-slate-300';
+      document.getElementById('btnProfKyc').classList.toggle('hidden', kycOk);
+
+      const actPct = Math.round((p.activityMultiplier ?? 1) * 100);
+      const actBadge = document.getElementById('profActivityBadge');
+      actBadge.textContent = `%${actPct} Aktif`;
+      actBadge.className = actPct >= 100
+        ? 'px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-semibold text-emerald-400'
+        : 'px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-semibold text-amber-300';
+
+      // KPI kartları
+      document.getElementById('profHitRate').textContent = `%${p.couponStats.hitRatePct}`;
+      document.getElementById('profHitSub').textContent = `${p.couponStats.won} Tuttu · ${p.couponStats.lost} Tutmadı · ${p.couponStats.shielded} Korumalı`;
+      document.getElementById('profPower').textContent = `${p.effectivePower.toLocaleString('tr-TR')} GP`;
+      document.getElementById('profShare').textContent = `Küresel Pay: %${p.sharePct.toFixed(2)}`;
+      document.getElementById('profBalances').textContent = `${p.kpPoints} KP · ${p.chPoints} CH`;
+      document.getElementById('profStreakRefs').textContent = `${p.streakDays}/7 Seri · ${p.referrals} Davet`;
+
+      // PRO Tahminci yolculuğu
+      const pr = p.proProgress;
+      const req = pr.requirements || { minCoupons: 20, minHitRatePct: 65, minUniqueDays: 7 };
+      document.getElementById('profProCoupons').textContent = `${pr.validCount} / ${req.minCoupons}`;
+      document.getElementById('profProCouponsBar').style.width = `${Math.min(100, (pr.validCount / req.minCoupons) * 100)}%`;
+      document.getElementById('profProHitRate').textContent = `%${pr.hitRatePct} / %${req.minHitRatePct}`;
+      document.getElementById('profProHitRateBar').style.width = `${Math.min(100, (pr.hitRatePct / req.minHitRatePct) * 100)}%`;
+      document.getElementById('profProDays').textContent = `${pr.uniqueDays} / ${req.minUniqueDays}`;
+      document.getElementById('profProDaysBar').style.width = `${Math.min(100, (pr.uniqueDays / req.minUniqueDays) * 100)}%`;
+
+      const proStatusEl = document.getElementById('profProStatus');
+      if (pr.eligible) {
+        proStatusEl.textContent = 'Koşullar Tamamlandı';
+        proStatusEl.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-semibold text-emerald-400';
+      } else {
+        proStatusEl.textContent = 'Devam Ediyor';
+        proStatusEl.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-cyan-300';
+      }
+
+      // Başarım Rozetleri
+      document.getElementById('profBadgeSummary').textContent = `${p.unlockedBadgeCount} / ${p.totalBadgeCount} Rozet Açıldı`;
+      const bg = document.getElementById('profBadgesGrid');
+      bg.innerHTML = p.badges.map(b => {
+        const pct = Math.min(100, Math.round((b.current / Math.max(1, b.target)) * 100));
+        const iconSvg = UI_ICONS[b.icon] || UI_ICONS.award;
+        return `
+          <div class="p-3.5 rounded-xl bg-[#0e1324] border transition space-y-2.5 ${b.unlocked ? 'border-emerald-500/45 shadow-sm' : 'border-slate-800'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${b.unlocked ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-slate-800/80 border-slate-700 text-slate-400'}">
+                  ${iconSvg}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white truncate">${escapeHtml(b.title)}</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">${escapeHtml(b.desc)}</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap shrink-0 ${b.unlocked ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35' : 'bg-slate-800 text-slate-400 border border-slate-700'}">
+                ${b.unlocked ? 'Açıldı' : `${b.current}/${b.target}`}
+              </span>
+            </div>
+            <div class="space-y-1">
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full transition-all ${b.unlocked ? 'bg-emerald-400' : 'bg-teal-500/70'}" style="width:${pct}%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                <span>Ödül: <strong class="${b.unlocked ? 'text-emerald-400' : 'text-cyan-300'}">${escapeHtml(b.rewardText)}</strong></span>
+                <span>%${pct}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Filtre buton aktif stilleri
+      document.querySelectorAll('.cfilter-btn').forEach(btn => {
+        const active = btn.dataset.cfilter === state.couponFilter;
+        btn.className = active
+          ? 'cfilter-btn px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition'
+          : 'cfilter-btn px-2.5 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition';
+      });
+
+      // Kuponlarım Listesi
+      const allCoupons = Array.isArray(p.coupons) ? p.coupons : [];
+      const filtered = state.couponFilter === 'ALL'
+        ? allCoupons
+        : allCoupons.filter(c => c.status === state.couponFilter);
+      document.getElementById('profCouponCount').textContent = `${filtered.length} kupon`;
+
+      const listEl = document.getElementById('profCouponsList');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="p-4 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-center text-xs text-slate-400">Bu filtrede henüz kupon yok. Tahmin Et sekmesinden ücretsiz kupon oluşturabilirsin.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((c, idx) => {
+        const badgeMap = {
+          WON: { text: 'KAZANDI', cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35' },
+          SHIELDED: { text: 'KALKANLA KORUNDU', cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35' },
+          LOST: { text: 'TUTMADI', cls: 'bg-rose-500/15 text-rose-400 border-rose-500/30' }
+        };
+        const stMeta = badgeMap[c.status] || badgeMap.LOST;
+        const sels = Array.isArray(c.selections) && c.selections.length
+          ? c.selections
+          : [{ title: `${c.selectionCount || 1} Maçlık Kupon`, pick: `${Number(c.totalOdds || 1).toFixed(2)}x`, odds: Number(c.totalOdds || 1) }];
+        const gainedCh = Number(c.gainedCh) || 0;
+        const gainedGp = Number(c.gainedPower) || 0;
+
+        return `
+          <div class="p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold font-mono ${stMeta.cls}">${stMeta.text}</span>
+                <span class="text-xs font-mono text-slate-400">${escapeHtml(formatCouponDate(c.settledAt || c.ts))}</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-mono">
+                <span class="text-slate-400">Oran: <strong class="text-white">${Number(c.totalOdds || 1).toFixed(2)}x</strong></span>
+                <span class="text-cyan-300 font-semibold">+${gainedGp} GP${gainedCh > 0 ? ` · +${gainedCh} CH` : ''}</span>
+              </div>
+            </div>
+            <div class="space-y-1">
+              ${sels.map(s => `
+                <div class="flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-lg bg-[#12172b] border border-slate-800">
+                  <span class="text-slate-200 truncate">${escapeHtml(s.title)}</span>
+                  <span class="font-mono text-cyan-300 whitespace-nowrap shrink-0">${escapeHtml(s.pick || s.k || '-')} · ${Number(s.odds ?? s.o ?? 1).toFixed(2)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-0.5">
+              ${c.status === 'WON' ? `<button type="button" data-share-idx="${idx}" class="prof-share-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-400 text-[11px] font-semibold cursor-pointer transition">Paylaş (+10 CH)</button>` : ''}
+              <button type="button" data-replay-idx="${idx}" class="prof-replay-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold cursor-pointer transition">Tekrar Kupona Ekle</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.prof-share-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = filtered[Number(btn.dataset.shareIdx)];
+          if (!c) return;
+          openWinModal(
+            'Kazanan Kuponunu Paylaş',
+            `${Number(c.totalOdds || 1).toFixed(2)}x oranlı kuponunla +${c.gainedPower || 0} GP${c.gainedCh ? ` ve +${c.gainedCh} CH` : ''} kazandın!`
+          );
+        });
+      });
+
+      listEl.querySelectorAll('.prof-replay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = filtered[Number(btn.dataset.replayIdx)];
+          if (!c || !Array.isArray(c.selections)) return;
+          const mapped = c.selections
+            .filter(s => s && s.title && s.matchId)
+            .map(s => ({
+              matchId: s.matchId,
+              title: s.title,
+              k: s.pick || s.k || 'MS 1',
+              o: Number(s.odds ?? s.o) || 1.5
+            }));
+          if (!mapped.length) {
+            toast('Bu kuponda tekrar eklenecek tekil maç kaydı bulunamadı.');
+            return;
+          }
+          state.slip = mapped;
+          openTab('tahmin');
+          render();
+          toast(`${mapped.length} seçim tekrar kuponuna eklendi!`);
+        });
+      });
+    }
+
+    // Profil Etkileşimleri
+    document.getElementById('btnEditProfileName').addEventListener('click', () => {
+      const editor = document.getElementById('profNameEditor');
+      const inp = document.getElementById('profNameInput');
+      editor.classList.toggle('hidden');
+      if (!editor.classList.contains('hidden')) {
+        inp.value = buildClientProfile().username || '';
+        inp.focus();
+      }
+    });
+
+    document.getElementById('btnCancelProfileName').addEventListener('click', () => {
+      document.getElementById('profNameEditor').classList.add('hidden');
+    });
+
+    document.getElementById('btnSaveProfileName').addEventListener('click', async () => {
+      const val = document.getElementById('profNameInput').value.trim();
+      if (val.length < 2 || val.length > 28) {
+        toast('Kullanıcı adı 2 ile 28 karakter arasında olmalıdır.');
+        return;
+      }
+      if (apiConnected) {
+        const res = await apiPost('/api/user/profile', { userId: API_USER_ID, username: val });
+        if (!res.ok) {
+          toast(res.reason || 'Kullanıcı adı güncellenemedi.');
+          return;
+        }
+        document.getElementById('profNameEditor').classList.add('hidden');
+        toast(`Kullanıcı adın "${res.username}" olarak güncellendi!`);
+        await syncFromServer();
+        return;
+      }
+      me().name = val;
+      document.getElementById('profNameEditor').classList.add('hidden');
+      toast(`Kullanıcı adın "${val}" olarak güncellendi!`);
+      render();
+    });
+
+    document.getElementById('btnCopyRefLink').addEventListener('click', async () => {
+      const code = buildClientProfile().referralCode;
+      const link = `${window.location.origin}${window.location.pathname}?ref=${code}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(link);
+        }
+      } catch {}
+      toast(`Davet linkin kopyalandı (${code}) — aktif arkadaşlardan %25 gelir payı!`);
+    });
+
+    document.getElementById('btnProfKyc').addEventListener('click', () => {
+      document.getElementById('btnKycToggle').click();
+    });
+
+    document.querySelectorAll('.cfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.couponFilter = btn.dataset.cfilter || 'ALL';
+        renderProfileTab();
+      });
+    });
 
     addRevenue('b2b_sponsor', 40.0);
     openTab('tahmin');
