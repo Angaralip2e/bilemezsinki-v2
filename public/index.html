@@ -222,7 +222,7 @@
   </div>
 
   <!-- ANA 3 SÜTUNLU YERLEŞİM -->
-  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 pb-24 lg:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- ========================================================= -->
     <!-- SOL SÜTUN: KATEGORİLER + HIZLI KAZAN MENÜSÜ -->
@@ -311,44 +311,44 @@
               <h2 class="text-sm sm:text-base font-bold text-white">Görev, Anket &amp; Cashback Duvarı</h2>
               <p class="text-xs text-slate-400">Onaylı oyun görevleri, kısa anketler ve partner kampanyalarıyla anında <strong>KP + GP</strong> kazan.</p>
             </div>
-            <button id="btnSponsorDerbi" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:opacity-90 cursor-pointer">
+            <button id="btnSponsorDerbi" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
               Sponsorlu Derbiye Katıl (+120 GP)
             </button>
           </div>
           <div id="earnTasks" class="space-y-2.5"></div>
         </div>
 
-        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2">
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-2.5">
           <div class="flex justify-between text-xs">
             <span class="font-bold text-white">Ücretsiz Sezon Yolu (Battle Pass)</span>
-            <span id="seasonLvl" class="font-mono text-cyan-300 font-bold">Sv. 4 / 20</span>
+            <span id="seasonLvl" class="font-mono text-cyan-300 font-semibold">Sv. 4 / 20</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
-            <div id="seasonBar" class="h-full bg-gradient-to-r from-purple-500 to-cyan-400 transition-all duration-300" style="width: 45%"></div>
+          <div class="w-full h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
+            <div id="seasonBar" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 45%"></div>
           </div>
           <div class="text-xs text-slate-400">Tahmin ve görev yaptıkça ücretsiz seviye atla, her seviyede +25 CH kazan.</div>
         </div>
 
         <!-- HEDİYE MERKEZİ & HAFTALIK BÜYÜK ÇEKİLİŞ -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-[#12172b] border border-purple-500/40 rounded-2xl p-4 space-y-2.5">
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-white">🎟️ Haftalık Büyük Çekiliş</h3>
-              <span id="raffleTicketBadge" class="text-xs font-mono text-cyan-300 font-bold">Biletin: 1</span>
+              <span id="raffleTicketBadge" class="text-xs font-mono text-cyan-300 font-semibold">Biletin: 1</span>
             </div>
             <p class="text-xs text-slate-400">25 CH yakarak haftalık büyük ödül havuzuna bilet al (CH yakımı kasa yükünü düşürür).</p>
-            <button id="btnBuyRaffle" class="w-full py-2 rounded-xl bg-purple-600 text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+            <button id="btnBuyRaffle" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold transition cursor-pointer">
               25 CH ile Çekiliş Bileti Al
             </button>
           </div>
 
-          <div class="bg-[#12172b] border border-emerald-500/40 rounded-2xl p-4 space-y-2.5">
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-emerald-300">🎁 Hediye Merkezi (Marka Kutusu)</h3>
-              <span class="text-xs font-mono text-emerald-400 font-bold">B2B Sponsor</span>
+              <h3 class="text-sm font-bold text-white">🎁 Hediye Merkezi (Marka Kutusu)</h3>
+              <span class="text-[11px] font-mono text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/10">B2B Sponsor</span>
             </div>
             <p class="text-xs text-slate-400">Sponsor markaların açtığı ücretsiz sürpriz kutuyu 1 kısa video izleyip aç (+20 CH &amp; +30 GP).</p>
-            <button id="btnOpenGiftBox" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:opacity-90 cursor-pointer">
+            <button id="btnOpenGiftBox" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
               Sponsorlu Hediye Kutusunu Aç
             </button>
           </div>
@@ -415,7 +415,7 @@
             <div id="clanList" class="space-y-2 text-xs"></div>
             <div class="pt-2 border-t border-slate-800 flex gap-2">
               <input type="text" readonly value="bilemezsinki.com/?ref=sen" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-300" />
-              <button id="btnSimRef" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold cursor-pointer">+1 Davet</button>
+              <button id="btnSimRef" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">+1 Davet</button>
             </div>
           </div>
         </div>
@@ -423,14 +423,14 @@
 
       <!-- SEKME 4: ÖDÜLLER -->
       <div id="tab-oduller" class="tab-panel hidden space-y-4">
-        <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-bold text-white">Sanal KP → CH Çevrim &amp; +18 KYC</h2>
             <p class="text-xs text-slate-400">KP şu an %100 sanaldır (1 KP = 1 CH). İleride Sırbistan onayıyla kripto/token çıkışı açılabilir.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button id="btnConvert25" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold cursor-pointer">25 KP → 25 CH</button>
-            <button id="btnKycToggle" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold cursor-pointer">+18 KYC Doğrula</button>
+            <button id="btnConvert25" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">25 KP → 25 CH</button>
+            <button id="btnKycToggle" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">+18 KYC Doğrula</button>
           </div>
         </div>
         <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -512,8 +512,8 @@
           </div>
         </div>
 
-        <button id="btnPlayCoupon" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 font-extrabold text-xs hover:opacity-95 transition cursor-pointer">
-          KUPONU ONAYLA (ÜCRETSİZ)
+        <button id="btnPlayCoupon" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs transition cursor-pointer">
+          Kuponu Onayla (Ücretsiz)
         </button>
       </div>
 
@@ -521,10 +521,10 @@
       <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-white">🔥 7 Günlük Giriş Serisi</h3>
-          <span id="streakLabel" class="text-xs font-mono text-cyan-300 font-bold">5 / 7</span>
+          <span id="streakLabel" class="text-xs font-mono text-cyan-300 font-semibold">5 / 7</span>
         </div>
-        <div id="streakBoxes" class="grid grid-cols-7 gap-1 text-center text-[11px] font-mono"></div>
-        <button id="btnStreakFreeze" class="w-full py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-semibold text-slate-200 cursor-pointer">
+        <div id="streakBoxes" class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-mono"></div>
+        <button id="btnStreakFreeze" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition cursor-pointer">
           Bugünün Ödülünü Al / Seri Koru
         </button>
       </div>
@@ -534,7 +534,7 @@
 
   <!-- MODAL 1: TAHMİN DETAY + 24S TREND + YORUMLAR -->
   <div id="detailModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+    <div class="glass-card border border-slate-700 rounded-2xl max-w-lg w-full p-5 space-y-3 max-h-[88vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
           <div id="dmLeague" class="text-[11px] text-cyan-300 font-mono"></div>
@@ -546,17 +546,17 @@
       <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-2">
         <div class="flex justify-between text-xs">
           <span class="text-slate-400">Son 24s Katılım Trendi</span>
-          <span id="dmParticipants" class="font-mono text-emerald-400 font-bold">1,420 Katılımcı</span>
+          <span id="dmParticipants" class="font-mono text-emerald-400 font-semibold">1,420 Katılımcı</span>
         </div>
         <svg viewBox="0 0 240 42" class="w-full h-11">
-          <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" points="0,36 35,30 70,32 105,22 140,24 175,14 210,16 240,6" />
+          <polyline fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="0,36 35,30 70,32 105,22 140,24 175,14 210,16 240,6" />
         </svg>
         <div class="flex justify-between text-[11px] text-slate-400">
           <span id="dmSentLeft" class="text-emerald-400">%61 Ev Sahibi</span>
-          <span id="dmSentRight" class="text-purple-300">%39 Beraberlik / Deplasman</span>
+          <span id="dmSentRight" class="text-slate-400">%39 Beraberlik / Deplasman</span>
         </div>
-        <div class="w-full h-1.5 rounded-full bg-purple-500/40 overflow-hidden">
-          <div class="h-full bg-emerald-400" style="width:61%"></div>
+        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+          <div class="h-full bg-teal-500 rounded-full" style="width:61%"></div>
         </div>
       </div>
 
@@ -565,7 +565,7 @@
         <div id="dmComments" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
         <div class="flex gap-2 pt-1">
           <input id="dmCommentInput" type="text" placeholder="Tahmin yorumunu yaz..." class="flex-1 px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-700 text-xs text-white" />
-          <button id="dmCommentSend" class="px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">Gönder</button>
+          <button id="dmCommentSend" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">Gönder</button>
         </div>
       </div>
     </div>
@@ -573,7 +573,7 @@
 
   <!-- MODAL 2: CH / KP / GP HAREKET GEÇMİŞİ -->
   <div id="historyModal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="glass-card border border-slate-700 rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[85vh] overflow-y-auto">
+    <div class="glass-card border border-slate-700 rounded-2xl max-w-lg w-full p-5 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-bold text-white">📊 CH / KP / GP Hareket Geçmişin</h3>
         <button id="hmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
@@ -582,27 +582,28 @@
     </div>
   </div>
 
-  <!-- MODAL 3: GERÇEK DÖNEN SVG ŞANS ÇARKI -->
+  <!-- MODAL 3: GERÇEK DÖNEN SVG ŞANS ÇARKI (MAT PRO PALET) -->
   <div id="wheelModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="glass-card border border-cyan-400/50 rounded-2xl max-w-sm w-full p-5 space-y-4 text-center">
+    <div class="glass-card border border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 text-center">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-bold text-white">🎡 Günlük Şans Çarkı</h3>
         <button id="wmClose" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white cursor-pointer">Kapat</button>
       </div>
       <div class="relative mx-auto w-56 h-56 flex items-center justify-center">
-        <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[18px] border-l-transparent border-r-transparent border-t-amber-400 drop-shadow"></div>
-        <svg id="wheelSvg" viewBox="0 0 200 200" class="wheel-svg w-52 h-52 rounded-full border-4 border-cyan-400/70 shadow-2xl">
+        <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[9px] border-r-[9px] border-t-[16px] border-l-transparent border-r-transparent border-t-teal-400 drop-shadow"></div>
+        <svg id="wheelSvg" viewBox="0 0 200 200" class="wheel-svg w-52 h-52 rounded-full border-4 border-slate-700 shadow-2xl">
           <g transform="translate(100,100)">
-            <path d="M0,0 L0,-100 A100,100 0 0,1 86.6,-50 Z" fill="#7c3aed" />
-            <path d="M0,0 L86.6,-50 A100,100 0 0,1 86.6,50 Z" fill="#0891b2" />
-            <path d="M0,0 L86.6,50 A100,100 0 0,1 0,100 Z" fill="#059669" />
-            <path d="M0,0 L0,100 A100,100 0 0,1 -86.6,50 Z" fill="#4f46e5" />
-            <path d="M0,0 L-86.6,50 A100,100 0 0,1 -86.6,-50 Z" fill="#d97706" />
-            <path d="M0,0 L-86.6,-50 A100,100 0 0,1 0,-100 Z" fill="#be185d" />
-            <text x="34" y="-48" fill="#fff" font-size="11" font-weight="bold">+15 CH</text>
-            <text x="52" y="4" fill="#fff" font-size="11" font-weight="bold">+30 CH</text>
-            <text x="24" y="54" fill="#fff" font-size="11" font-weight="bold">+60 GP</text>
-            <text x="-58" y="54" fill="#fff" font-size="11" font-weight="bold">+25 CH</text>
+            <path d="M0,0 L0,-100 A100,100 0 0,1 86.6,-50 Z" fill="#1e293b" />
+            <path d="M0,0 L86.6,-50 A100,100 0 0,1 86.6,50 Z" fill="#0f766e" />
+            <path d="M0,0 L86.6,50 A100,100 0 0,1 0,100 Z" fill="#1e3a5f" />
+            <path d="M0,0 L0,100 A100,100 0 0,1 -86.6,50 Z" fill="#065f46" />
+            <path d="M0,0 L-86.6,50 A100,100 0 0,1 -86.6,-50 Z" fill="#334155" />
+            <path d="M0,0 L-86.6,-50 A100,100 0 0,1 0,-100 Z" fill="#854d0e" />
+            <circle cx="0" cy="0" r="16" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <text x="34" y="-48" fill="#f1f5f9" font-size="11" font-weight="600">+15 CH</text>
+            <text x="52" y="4" fill="#f1f5f9" font-size="11" font-weight="600">+30 CH</text>
+            <text x="24" y="54" fill="#f1f5f9" font-size="11" font-weight="600">+60 GP</text>
+            <text x="-58" y="54" fill="#f1f5f9" font-size="11" font-weight="600">+25 CH</text>
             <text x="-82" y="4" fill="#fff" font-size="10" font-weight="bold">+10% OC</text>
             <text x="-64" y="-48" fill="#fff" font-size="11" font-weight="bold">+50 CH</text>
             <circle cx="0" cy="0" r="18" fill="#0b0e1a" stroke="#22d3ee" stroke-width="3" />
@@ -883,8 +884,10 @@
 
     function sparklineSvg(pts, isDown) {
       const coords = pts.map((y, i) => `${i * 18},${y}`).join(' ');
-      const stroke = isDown ? '#f87171' : '#22d3ee';
-      return `<svg viewBox="0 0 108 26" class="w-full h-7"><polyline fill="none" stroke="${stroke}" stroke-width="2" points="${coords}" /></svg>`;
+      const areaCoords = `0,26 ${coords} ${(pts.length - 1) * 18},26`;
+      const stroke = isDown ? '#fb7185' : '#2dd4bf';
+      const fill = isDown ? 'rgba(251,113,133,0.12)' : 'rgba(45,212,191,0.12)';
+      return `<svg viewBox="0 0 108 26" class="w-full h-8"><polygon fill="${fill}" points="${areaCoords}" /><polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${coords}" /></svg>`;
     }
 
     function render() {
@@ -909,8 +912,8 @@
         const act = state.activeCategory === cat.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
-          act ? 'bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold' : 'text-slate-300 hover:bg-slate-800/70 border border-transparent'
+        btn.className = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
+          act ? 'bg-teal-500/15 border border-teal-500/30 text-cyan-200 font-semibold' : 'text-slate-300 hover:bg-slate-800/60 border border-transparent'
         }`;
         btn.innerHTML = `<span>${cat.icon}</span><span>${cat.label}</span>`;
         btn.addEventListener('click', () => {
@@ -923,37 +926,37 @@
 
       // 7 Günlük Seri
       document.getElementById('streakBoxes').innerHTML = [1,2,3,4,5,6,7].map(d => `
-        <div class="py-1.5 rounded-lg border ${d <= u.streak ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 font-bold' : 'bg-slate-900 border-slate-800 text-slate-500'}">
+        <div class="py-1.5 rounded-lg border transition ${d <= u.streak ? 'bg-teal-500/15 border-teal-500/40 text-cyan-300 font-semibold' : 'bg-[#0e1324] border-slate-800 text-slate-500'}">
           ${d <= u.streak ? '✓' : d}
         </div>
       `).join('');
 
-      // Kripto Kartları
+      // Kripto Kartları (Mat Fintech / Binance Pro Kalitesi)
       const cg = document.getElementById('cryptoGrid');
       cg.innerHTML = '';
       state.cryptos.forEach(c => {
         const isDown = c.chg.startsWith('-');
         const div = document.createElement('div');
-        div.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-cyan-500/50 transition space-y-2';
+        div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition space-y-2.5';
         div.innerHTML = `
-          <div class="flex justify-between items-start">
-            <div class="text-xs font-bold text-white">${c.name}</div>
-            <span class="text-[11px] font-mono ${isDown ? 'text-rose-400' : 'text-emerald-400'}">${c.chg}</span>
+          <div class="flex justify-between items-center">
+            <div class="text-xs font-semibold text-white">${c.name}</div>
+            <span class="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded ${isDown ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-emerald-400'}">${c.chg}</span>
           </div>
-          <div class="text-sm font-extrabold font-mono text-white">$${c.price.toLocaleString('en-US')}</div>
+          <div class="text-base font-bold font-mono text-white tracking-tight">$${c.price.toLocaleString('en-US')}</div>
           ${sparklineSvg(c.pts, isDown)}
           <div class="space-y-1">
-            <div class="flex justify-between text-[10px] text-slate-400">
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
               <span class="text-emerald-400">%${c.upPct} Boğa</span>
               <span class="text-rose-400">%${100 - c.upPct} Ayı</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-rose-500/40 overflow-hidden">
-              <div class="h-full bg-emerald-400" style="width:${c.upPct}%"></div>
+            <div class="w-full h-1 rounded-full bg-rose-500/30 overflow-hidden">
+              <div class="h-full bg-emerald-400/80 rounded-full" style="width:${c.upPct}%"></div>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-1.5 pt-1">
-            <button type="button" class="up py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-extrabold cursor-pointer">▲ YÜKSELİR</button>
-            <button type="button" class="dn py-1.5 rounded-lg bg-rose-500 text-white text-[11px] font-extrabold cursor-pointer">▼ DÜŞER</button>
+          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+            <button type="button" class="up py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold transition cursor-pointer">▲ Yükselir</button>
+            <button type="button" class="dn py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition cursor-pointer">▼ Düşer</button>
           </div>
         `;
         const play = async (dir) => {
@@ -1011,27 +1014,27 @@
       filteredMatches.forEach(m => {
         const isFav = state.favorites.has(m.id);
         const row = document.createElement('div');
-        row.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+        row.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap items-center justify-between gap-3';
         row.innerHTML = `
-          <div class="flex items-start gap-2">
-            <button type="button" class="fav-btn text-sm leading-none mt-0.5 cursor-pointer ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}" title="Radarıma Ekle">★</button>
+          <div class="flex items-start gap-2.5">
+            <button type="button" class="fav-btn text-sm leading-none mt-0.5 cursor-pointer transition ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}" title="Radarıma Ekle">★</button>
             <div>
-              <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+              <div class="text-[11px] text-slate-400 flex items-center gap-2">
                 <span>${m.league}</span>
-                ${m.closingSoon ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">SON 1 SAAT</span>' : ''}
+                ${m.closingSoon ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-semibold">Son 1 Saat</span>' : ''}
               </div>
-              <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-xs font-bold text-white">${m.title}</span>
-                <button type="button" class="det-btn text-[11px] text-cyan-300 hover:underline cursor-pointer">Detay &amp; Yorum</button>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <span class="text-[13px] font-semibold text-white">${m.title}</span>
+                <button type="button" class="det-btn text-[11px] text-cyan-400 hover:underline cursor-pointer">Detay</button>
               </div>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${m.options.map(op => {
               const picked = state.slip.some(s => s.matchId === m.id && s.k === op.k);
-              return `<button type="button" data-k="${op.k}" data-o="${op.o}" class="pick-btn px-2.5 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition ${
-                picked ? 'bg-cyan-400 text-slate-950 border-cyan-300 font-bold' : 'bg-[#161c33] border-slate-700 text-slate-200 hover:border-cyan-400'
-              }">${op.k} <span class="opacity-80">(${op.o.toFixed(2)})</span></button>`;
+              return `<button type="button" data-k="${op.k}" data-o="${op.o}" class="pick-btn px-3 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition ${
+                picked ? 'bg-teal-600 text-white border-teal-500 font-semibold' : 'bg-[#12172b] border-slate-700 text-slate-200 hover:border-slate-500'
+              }">${op.k} <span class="${picked ? 'text-teal-100' : 'text-slate-400'}">${op.o.toFixed(2)}</span></button>`;
             }).join('')}
           </div>
         `;
@@ -1052,16 +1055,33 @@
         ml.appendChild(row);
       });
 
-      // Kuponum
+      // Kuponum (Tek Tıkla Seçim Kaldırma + Ferah Boş Durum)
       document.getElementById('slipCount').textContent = `${state.slip.length} seçim`;
       const odds = state.slip.reduce((a, s) => a * s.o, 1);
       document.getElementById('slipOdds').textContent = `${odds.toFixed(2)}x`;
       document.getElementById('slipPotential').textContent = state.slip.length
         ? `+${Math.round(100 * odds)} GP + ${Math.round(odds * 20)} CH`
         : '0 GP + 0 CH';
-      document.getElementById('slipItems').innerHTML = state.slip.length
-        ? state.slip.map(s => `<div class="p-2 rounded-lg bg-slate-900 border border-slate-800 flex justify-between text-slate-200"><span>${s.title}</span><strong class="font-mono text-cyan-300">${s.k} (${s.o})</strong></div>`).join('')
-        : 'Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.';
+      const slipEl = document.getElementById('slipItems');
+      if (state.slip.length) {
+        slipEl.innerHTML = state.slip.map((s, idx) => `
+          <div class="p-2.5 rounded-xl bg-[#0e1324] border border-slate-800 flex items-center justify-between gap-2 text-slate-200">
+            <div class="truncate">
+              <div class="text-xs font-medium text-white truncate">${s.title}</div>
+              <div class="text-[11px] font-mono text-cyan-400">${s.k} · ${s.o.toFixed(2)}x</div>
+            </div>
+            <button type="button" data-rm="${idx}" class="rm-slip px-1.5 py-0.5 rounded text-slate-400 hover:text-rose-400 cursor-pointer">×</button>
+          </div>
+        `).join('');
+        slipEl.querySelectorAll('.rm-slip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.slip.splice(Number(btn.dataset.rm), 1);
+            render();
+          });
+        });
+      } else {
+        slipEl.innerHTML = '<div class="p-3 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-center text-xs text-slate-400">Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.</div>';
+      }
 
       // Görevler
       const et = document.getElementById('earnTasks');
@@ -1069,14 +1089,14 @@
       state.tasks.forEach(tk => {
         const directKp = Math.round(tk.gross * 0.40 * 0.60 * KP_PER_USD);
         const div = document.createElement('div');
-        div.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+        div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap items-center justify-between gap-2';
         div.innerHTML = `
           <div>
-            <div class="text-xs font-bold text-white">${tk.title}</div>
-            <div class="text-xs text-slate-400">Ödül: <strong class="text-cyan-300">+${directKp} KP</strong> + <strong class="text-purple-300">${tk.gp} GP</strong> · <span class="text-emerald-400">Anında Onay</span></div>
+            <div class="text-[13px] font-semibold text-white">${tk.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5">Ödül: <strong class="text-cyan-400">+${directKp} KP</strong> + <strong class="text-slate-200">${tk.gp} GP</strong> · <span class="text-emerald-400">Anında Onay</span></div>
           </div>
-          <button type="button" class="do-task px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${tk.done ? 'bg-slate-800 text-slate-500' : 'bg-cyan-400 text-slate-950'}" ${tk.done ? 'disabled' : ''}>
-            ${tk.done ? 'Tamamlandı' : 'Görevi Yap'}
+          <button type="button" class="do-task px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${tk.done ? 'bg-slate-800 text-slate-500' : 'bg-teal-600 hover:bg-teal-500 text-white'}" ${tk.done ? 'disabled' : ''}>
+            ${tk.done ? 'Tamamlandı ✓' : 'Görevi Yap'}
           </button>
         `;
         div.querySelector('.do-task').addEventListener('click', async () => {
@@ -1109,13 +1129,13 @@
       cl.innerHTML = '';
       state.copyCoupons.forEach(cc => {
         const div = document.createElement('div');
-        div.className = 'p-3 rounded-xl bg-[#0e1324] border border-slate-800 flex flex-wrap items-center justify-between gap-2';
+        div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap items-center justify-between gap-2';
         div.innerHTML = `
           <div>
-            <div class="text-xs font-bold text-white">${cc.title} <span class="font-mono text-cyan-300">(${cc.odds.toFixed(2)}x)</span></div>
-            <div class="text-xs text-slate-400">PRO: ${cc.author} · ${cc.copies} kopya</div>
+            <div class="text-[13px] font-semibold text-white">${cc.title} <span class="font-mono text-cyan-400 ml-1">${cc.odds.toFixed(2)}x</span></div>
+            <div class="text-xs text-slate-400 mt-0.5">PRO: ${cc.author} · ${cc.copies} kopya</div>
           </div>
-          <button type="button" class="cp-btn px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold cursor-pointer">Video ile Kopyala</button>
+          <button type="button" class="cp-btn px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold transition cursor-pointer">Video ile Kopyala</button>
         `;
         div.querySelector('.cp-btn').addEventListener('click', async () => {
           if (apiConnected) {
@@ -1138,38 +1158,43 @@
       });
 
       // Sıralama & Klanlar
+      const medals = ['🥇', '🥈', '🥉'];
       document.getElementById('rankTable').innerHTML = ranked.map(r => `
-        <tr class="border-b border-slate-800/70 ${r.isMe ? 'text-cyan-300 font-bold' : 'text-slate-300'}">
-          <td class="py-2">#${r.rank}</td>
-          <td class="py-2 font-sans">${r.name}</td>
-          <td class="py-2 text-right">${r.power} GP</td>
-          <td class="py-2 text-right">${r.share.toFixed(1)}%</td>
+        <tr class="border-b border-slate-800/70 ${r.isMe ? 'bg-teal-500/10 text-cyan-300 font-semibold' : 'text-slate-300'}">
+          <td class="py-2.5 pl-1.5">${medals[r.rank - 1] || `#${r.rank}`}</td>
+          <td class="py-2.5 font-sans">${r.name}</td>
+          <td class="py-2.5 text-right">${r.power} GP</td>
+          <td class="py-2.5 pr-1.5 text-right">${r.share.toFixed(1)}%</td>
         </tr>
       `).join('');
 
       document.getElementById('clanList').innerHTML = state.clans.map((cln, idx) => `
-        <div class="p-2.5 rounded-xl bg-[#0e1324] border ${cln.mine ? 'border-cyan-400/60' : 'border-slate-800'} flex justify-between items-center">
+        <div class="p-3 rounded-xl bg-[#0e1324] border ${cln.mine ? 'border-teal-500/40' : 'border-slate-800'} flex justify-between items-center">
           <div>
-            <div class="font-bold text-white">#${idx + 1} ${cln.name}</div>
-            <div class="text-slate-400">${cln.members} üye · ${cln.power.toLocaleString('tr-TR')} GP</div>
+            <div class="font-semibold text-white">#${idx + 1} ${cln.name}</div>
+            <div class="text-slate-400 text-[11px] mt-0.5">${cln.members} üye · ${cln.power.toLocaleString('tr-TR')} GP</div>
           </div>
-          <span class="font-mono font-bold text-emerald-400">${cln.rewardKp} KP</span>
+          <span class="font-mono font-semibold text-emerald-400">${cln.rewardKp} KP</span>
         </div>
       `).join('');
 
-      // Mağaza
+      // Mağaza (Temiz Kart Hiyerarşisi)
       document.getElementById('btnKycToggle').textContent = state.kycVerified ? '+18 KYC Doğrulandı ✓' : '+18 KYC Doğrula';
       const sg = document.getElementById('shopGrid');
       sg.innerHTML = '';
       state.shop.forEach(item => {
         const card = document.createElement('div');
-        card.className = 'p-4 rounded-2xl bg-[#12172b] border border-slate-800 flex flex-col justify-between gap-3';
+        card.className = 'p-4 rounded-2xl bg-[#12172b] border border-slate-800 hover:border-slate-600 transition flex flex-col justify-between gap-4';
         card.innerHTML = `
-          <div>
-            <div class="text-sm font-bold text-white">${item.title}</div>
-            <div class="text-xs text-slate-400 mt-1">${item.tag}</div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-[#0e1324] border border-slate-800 text-slate-400">${item.mode === 'ch' ? 'Dijital Kod / E-Pin' : 'Sanal KP Paketi'}</span>
+              <span class="font-mono text-sm font-bold text-cyan-400">${item.price} ${item.mode.toUpperCase()}</span>
+            </div>
+            <div class="text-sm font-bold text-white pt-1">${item.title}</div>
+            <div class="text-xs text-slate-400">${item.tag}</div>
           </div>
-          <button type="button" class="rdm-btn w-full py-2 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+          <button type="button" class="rdm-btn w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">
             ${item.price} ${item.mode.toUpperCase()} ile Al
           </button>
         `;
