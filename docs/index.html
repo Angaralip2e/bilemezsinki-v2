@@ -5,16 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BİLEMEZSİNKİ 2.0 — Tahmin Et, CH &amp; KP Kazan</title>
   <link rel="icon" type="image/jpeg" href="./assets/bilemezsinki-icon.jpg" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .theme-purple { --bs-accent: #7c3aed; --bs-cyan: #22d3ee; }
-    .theme-gold   { --bs-accent: #10b981; --bs-cyan: #f59e0b; }
-    .bs-glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-cyan, #22d3ee) 45%, transparent), 0 10px 28px -12px color-mix(in srgb, var(--bs-accent, #7c3aed) 55%, transparent); }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(24, 30, 56, 0.92) 0%, rgba(16, 20, 40, 0.96) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px -15px rgba(0, 0, 0, 0.65);
+    :root {
+      --bg-canvas: #0a0d12;
+      --bg-surface: #11161f;
+      --bg-elevated: #171d29;
+      --bg-header: rgba(13, 17, 24, 0.94);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #eef2f6;
+      --text-secondary: #9aa4b2;
+      --text-muted: #697586;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.12);
+      --positive: #34d399;
+      --warning: #fbbf24;
     }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-canvas) !important;
+      color: var(--text-primary) !important;
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.018em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Göz yormayan mat kart yüzeyleri — neon parlama yok */
+    .bg-\[\#12172b\], .bg-\[\#101426\]\/95, .bg-\[\#151a30\] {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .bg-\[\#0e1324\], .bg-slate-900\/80, .bg-slate-900 {
+      background-color: var(--bg-elevated) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .bg-\[\#111528\] {
+      background-color: #0d1118 !important;
+      border-color: var(--border-subtle) !important;
+    }
+
+    .bs-glow {
+      box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.75) !important;
+      border-color: var(--border-strong) !important;
+    }
+
+    .glass-card {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border-strong) !important;
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.75) !important;
+    }
+
+    /* Parlak neon renkleri profesyonel mat tona yumuşat */
+    .text-cyan-300, .text-cyan-400 { color: #5eead4 !important; }
+    .text-cyan-200 { color: #99f6e4 !important; }
+    .text-emerald-300, .text-emerald-400 { color: #6ee7b7 !important; }
+    .text-amber-300, .text-amber-400 { color: #fcd34d !important; }
+    .text-purple-200, .text-purple-300 { color: #c4b5fd !important; }
+    .text-slate-400 { color: var(--text-secondary) !important; }
+    .text-slate-500 { color: var(--text-muted) !important; }
+
+    .border-cyan-400\/50, .border-cyan-500\/40, .border-cyan-500\/50,
+    .border-emerald-500\/40, .border-emerald-400\/50, .border-emerald-500\/30,
+    .border-amber-400\/50, .border-purple-500\/40, .border-slate-800, .border-slate-700\/80 {
+      border-color: var(--border-subtle) !important;
+    }
+
+    .bg-emerald-500 { background-color: #10b981 !important; }
+    .bg-cyan-500 { background-color: #0d9488 !important; }
+    .bg-amber-400 { background-color: #e5a93c !important; }
+
+    /* Aydınlık (Light) Tema — Gerçek kalite standardı */
+    body.theme-light {
+      --bg-canvas: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+    }
+    body.theme-light .text-white,
+    body.theme-light .text-slate-100,
+    body.theme-light .text-slate-200 { color: #0f172a !important; }
+    body.theme-light .text-slate-300 { color: #334155 !important; }
+    body.theme-light .text-cyan-300,
+    body.theme-light .text-cyan-400,
+    body.theme-light .text-cyan-200 { color: #0f766e !important; }
+    body.theme-light .text-emerald-300,
+    body.theme-light .text-emerald-400 { color: #047857 !important; }
+    body.theme-light .text-amber-300,
+    body.theme-light .text-amber-400 { color: #b45309 !important; }
+    body.theme-light .text-purple-200,
+    body.theme-light .text-purple-300 { color: #6d28d9 !important; }
+    body.theme-light .bg-\[\#111528\] { background-color: #eef2f6 !important; }
+    body.theme-light .bg-slate-800,
+    body.theme-light .bg-slate-800\/80,
+    body.theme-light .bg-slate-800\/90 { background-color: #f1f5f9 !important; color: #1e293b !important; }
+    body.theme-light header { background-color: var(--bg-header) !important; }
+    body.theme-light input, body.theme-light select { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+
     .wheel-svg {
       transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
     }
@@ -25,128 +133,135 @@
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: tickerMove 28s linear infinite;
+      animation: tickerMove 36s linear infinite;
     }
     .ticker-track:hover { animation-play-state: paused; }
   </style>
 </head>
-<body id="appBody" class="theme-purple bg-[#0b0e1a] text-slate-100 antialiased m-0 p-0 min-h-screen">
+<body id="appBody" class="bg-[#0a0d12] text-slate-100 antialiased m-0 p-0 min-h-screen">
 
-  <!-- ÜST CANLI AKAN ŞERİT -->
-  <div class="bg-[#111528] border-b border-slate-800/80 overflow-hidden py-1.5 text-xs">
-    <div class="ticker-track gap-8 px-4 text-slate-300 font-mono">
-      <span>● @kerem99 BTC Tahmini kazandı (<span class="text-emerald-400">+45 CH</span>)</span>
-      <span>● @asli_f Galatasaray - Fenerbahçe KG VAR (<span class="text-cyan-400">+120 KP</span>)</span>
-      <span>● @crypto_can SOL Yükselir bildi (<span class="text-emerald-400">+280 GP</span>)</span>
-      <span>● Canlı Tek Küresel Havuz: <span class="text-cyan-400">10 Dk Blok Dağıtımı Aktif</span></span>
-      <span>● @fatih_b Günlük Çark çevirdi (<span class="text-emerald-400">+25 CH</span>)</span>
-      <span>● @kerem99 BTC Tahmini kazandı (<span class="text-emerald-400">+45 CH</span>)</span>
-      <span>● @asli_f Galatasaray - Fenerbahçe KG VAR (<span class="text-cyan-400">+120 KP</span>)</span>
-      <span>● @crypto_can SOL Yükselir bildi (<span class="text-emerald-400">+280 GP</span>)</span>
+  <!-- ÜST CANLI AKAN ŞERİT (SAKİN & MİNİMAL) -->
+  <div class="bg-[#111528] border-b border-slate-800/80 overflow-hidden py-1.5 text-[11px]">
+    <div class="ticker-track gap-10 px-4 text-slate-400 font-mono">
+      <span>@kerem99 BTC tahmini bildi · <span class="text-emerald-400">+45 CH</span></span>
+      <span>@asli_f Derbi KG VAR tutturdu · <span class="text-cyan-400">+120 KP</span></span>
+      <span>@crypto_can SOL yükseliş bildi · <span class="text-emerald-400">+280 GP</span></span>
+      <span>Tek Küresel Havuz · <span class="text-cyan-400">10 Dk Otomatik Blok Dağıtımı</span></span>
+      <span>@fatih_b Günlük Çark · <span class="text-emerald-400">+25 CH</span></span>
+      <span>@kerem99 BTC tahmini bildi · <span class="text-emerald-400">+45 CH</span></span>
+      <span>@asli_f Derbi KG VAR tutturdu · <span class="text-cyan-400">+120 KP</span></span>
+      <span>@crypto_can SOL yükseliş bildi · <span class="text-emerald-400">+280 GP</span></span>
     </div>
   </div>
 
-  <!-- ÜST NAVBAR -->
-  <header class="bg-[#101426]/95 backdrop-blur border-b border-slate-800/80 sticky top-0 z-20">
-    <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- BİLEMEZSİNKİ ÖZGÜN İKON -->
-      <div class="flex items-center gap-2.5">
-        <img src="./assets/bilemezsinki-icon.jpg" alt="Bilemezsinki" class="w-10 h-10 rounded-xl object-cover border border-cyan-400/50 shadow-lg shrink-0" />
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="text-sm sm:text-base font-extrabold tracking-tight text-white">BİLEMEZSİNKİ</span>
-            <span class="text-xs font-bold text-cyan-400">2.0</span>
+  <!-- ÜST NAVBAR (TEMİZ, DENGELİ, PROFESYONEL) -->
+  <header class="bg-[#101426]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-20">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- SOL: BİLEMEZSİNKİ ÖZGÜN İKON + SEKMELER -->
+      <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/bilemezsinki-icon.jpg" alt="Bilemezsinki" class="w-9 h-9 rounded-xl object-cover border border-slate-700 shrink-0" />
+          <div>
+            <div class="flex items-center gap-1.5 brand-font">
+              <span class="text-sm sm:text-[15px] font-extrabold tracking-tight text-white">BİLEMEZSİNKİ</span>
+              <span class="text-[11px] font-bold text-cyan-400 px-1.5 py-0.5 rounded bg-cyan-500/10">2.0</span>
+            </div>
+            <div class="text-[11px] text-slate-400 hidden sm:block">Ücretsiz tahmin · Gerçek para kullanılmaz</div>
           </div>
-          <div class="text-[11px] text-slate-400 hidden sm:block">Gerçek para kullanılmaz · Ücretsiz tahmin et</div>
         </div>
+
+        <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap" role="tablist">
+          <button data-tab="tahmin" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Tahmin Et</button>
+          <button data-tab="kazan" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Kazan</button>
+          <button data-tab="topluluk" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Sıralama</button>
+          <button data-tab="oduller" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Ödüller</button>
+          <button id="navAdminTab" data-tab="kasa" class="tab-btn hidden px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Admin Kasa</button>
+        </nav>
       </div>
 
-      <!-- 5 NET ANA SEKME -->
-      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" role="tablist">
-        <button data-tab="tahmin" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Tahmin Et</button>
-        <button data-tab="kazan" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Kazan</button>
-        <button data-tab="topluluk" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Kopyala &amp; Sıralama</button>
-        <button data-tab="oduller" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ödüller</button>
-        <button id="navAdminTab" data-tab="kasa" class="tab-btn hidden px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Admin Kasa</button>
-      </nav>
+      <!-- SAĞ: TEK BİRLEŞİK BAKİYE KAPSÜLÜ + SAKİN ARAÇLAR -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0e1324] border border-slate-800 font-mono tabular-nums text-[12px]">
+          <span id="apiStatusBadge" class="text-[10px] text-slate-400">Bağlanıyor</span>
+          <span class="text-slate-600">·</span>
+          <span id="topKp" class="text-emerald-400 font-semibold">85 KP</span>
+          <span class="text-slate-600">·</span>
+          <span id="topCh" class="text-cyan-400 font-semibold">140 CH</span>
+          <span class="text-slate-600">·</span>
+          <span id="topRank" class="text-slate-300 font-semibold">Rank #4</span>
+        </div>
 
-      <!-- BAKİYE HAPLARI, GEÇMİŞ & GOOGLE GİRİŞ -->
-      <div class="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
-        <span id="apiStatusBadge" class="px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Bağlanıyor...</span>
-        <span id="topKp" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">85 KP</span>
-        <span id="topCh" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold">140 CH</span>
-        <span id="topRank" class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold">Rank #4</span>
-        <button id="btnOpenSponsor" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-semibold hover:bg-emerald-500/25 cursor-pointer font-sans">
+        <button id="btnOpenSponsor" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 hover:border-slate-500 font-medium cursor-pointer transition">
           Sponsor Ol
         </button>
-        <button id="btnModeSwitch" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-semibold hover:bg-amber-500/25 cursor-pointer font-sans" title="Hızlı Test Modu ile Gerçek Kural Modu arasında geç">
+        <button id="btnModeSwitch" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition" title="Hızlı Test Modu ile Gerçek Kural Modu arasında geç">
           Mod: Hızlı Test
         </button>
-        <button id="btnOpenHistory" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-cyan-400 cursor-pointer font-sans">
+        <button id="btnOpenHistory" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">
           Geçmiş
         </button>
-        <button id="btnGoogleAuth" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 font-bold hover:opacity-90 cursor-pointer font-sans">
-          G Google Giriş
+        <button id="btnThemeSwitch" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition" title="Koyu / Aydınlık tema değiştir">
+          ☀️ Aydınlık
         </button>
-        <button id="btnAdminLock" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-amber-400 cursor-pointer font-sans" title="Yalnızca site sahibi / yönetici girişi">
+        <button id="btnAdminLock" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400 hover:text-amber-300 font-medium cursor-pointer transition" title="Yalnızca site sahibi / yönetici girişi">
           🔒 Yönetici
         </button>
-        <button id="btnThemeSwitch" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-cyan-400 cursor-pointer font-sans">
-          Mor/Turkuaz
+        <button id="btnGoogleAuth" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold cursor-pointer transition">
+          Giriş Yap
         </button>
       </div>
     </div>
   </header>
 
   <!-- BİLDİRİM -->
-  <div class="max-w-[1400px] mx-auto px-3 sm:px-5 pt-3">
-    <div id="toast" class="hidden bg-[#151a30] border border-cyan-400/60 rounded-xl px-4 py-2.5 text-xs flex items-center justify-between gap-2 text-slate-100">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-3">
+    <div id="toast" class="hidden bg-[#151a30] border border-slate-700 rounded-xl px-4 py-2.5 text-xs flex items-center justify-between gap-2 text-slate-100 shadow-lg">
       <span id="toastText"></span>
       <button id="toastClose" class="text-slate-400 hover:text-white cursor-pointer">Kapat</button>
     </div>
   </div>
 
   <!-- ANA 3 SÜTUNLU YERLEŞİM -->
-  <main class="max-w-[1400px] mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- ========================================================= -->
     <!-- SOL SÜTUN: KATEGORİLER + HIZLI KAZAN MENÜSÜ -->
     <!-- ========================================================= -->
     <aside class="lg:col-span-2 space-y-4">
       <!-- KATEGORİLER -->
-      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3 space-y-1.5">
-        <div class="text-xs font-bold text-slate-300 px-2 pb-1">Kategoriler</div>
+      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-1.5">
+        <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 px-2 pb-1">Kategoriler</div>
         <div id="categoryMenu" class="space-y-1"></div>
       </div>
 
       <!-- HIZLI KAZAN (HER EKRANDAN TEK TIK KAZANÇ) -->
-      <div class="bg-[#12172b] border border-cyan-500/40 rounded-2xl p-3 space-y-2 bs-glow">
-        <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-bold text-cyan-300">⚡ Hızlı Kazan</span>
+      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between px-1 pb-0.5">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-300">⚡ Hızlı Kazan</span>
           <span id="blockMiniTimer" class="text-[11px] font-mono text-slate-400">10s</span>
         </div>
 
-        <button id="quickWheel" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-cyan-400 text-xs transition cursor-pointer">
+        <button id="quickWheel" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs transition cursor-pointer">
           <span>🎡 Günlük Çark</span>
-          <span class="text-cyan-300 font-mono font-bold">+CH</span>
+          <span class="text-cyan-400 font-mono font-semibold">+CH</span>
         </button>
 
-        <button id="quickVideo" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400 text-xs transition cursor-pointer">
+        <button id="quickVideo" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs transition cursor-pointer">
           <span>▶ Video İzle</span>
-          <span class="text-emerald-400 font-mono font-bold">+15 CH</span>
+          <span class="text-emerald-400 font-mono font-semibold">+15 CH</span>
         </button>
 
-        <button id="quickOfferwall" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400 text-xs transition cursor-pointer">
+        <button id="quickOfferwall" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs transition cursor-pointer">
           <span>🎮 Oyun Görevi</span>
-          <span class="text-emerald-400 font-mono font-bold">+150 KP</span>
+          <span class="text-emerald-400 font-mono font-semibold">+150 KP</span>
         </button>
 
-        <button id="quickSurvey" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400 text-xs transition cursor-pointer">
+        <button id="quickSurvey" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs transition cursor-pointer">
           <span>📋 3 Dk Anket</span>
-          <span class="text-emerald-400 font-mono font-bold">+90 KP</span>
+          <span class="text-emerald-400 font-mono font-semibold">+90 KP</span>
         </button>
 
-        <button id="quickConvert" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/40 hover:bg-cyan-500/20 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+        <button id="quickConvert" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-teal-500/10 border border-slate-700 hover:bg-teal-500/20 text-xs font-semibold text-cyan-300 transition cursor-pointer">
           <span>⇄ KP → CH Çevir</span>
           <span class="font-mono">25</span>
         </button>
@@ -1129,8 +1244,8 @@
         ]);
         apiConnected = true;
         const badge = document.getElementById('apiStatusBadge');
-        badge.textContent = 'API: CANLI';
-        badge.className = 'px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold';
+        badge.textContent = '● Canlı';
+        badge.className = 'text-[11px] text-emerald-400 font-semibold';
 
         state.blockNum = st.blockNumber || state.blockNum;
         if (st.treasury) {
@@ -1191,8 +1306,8 @@
       } catch {
         apiConnected = false;
         const badge = document.getElementById('apiStatusBadge');
-        badge.textContent = 'Önizleme Modu';
-        badge.className = 'px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px]';
+        badge.textContent = '● Önizleme';
+        badge.className = 'text-[11px] text-slate-400 font-medium';
       }
     }
 
@@ -1255,10 +1370,8 @@
     // Diğer Etkileşimler (API Bağlı)
     document.getElementById('btnThemeSwitch').addEventListener('click', () => {
       const body = document.getElementById('appBody');
-      state.theme = state.theme === 'purple' ? 'gold' : 'purple';
-      body.classList.toggle('theme-purple', state.theme === 'purple');
-      body.classList.toggle('theme-gold', state.theme === 'gold');
-      document.getElementById('btnThemeSwitch').textContent = state.theme === 'purple' ? 'Mor/Turkuaz' : 'Yeşil/Altın';
+      const isLight = body.classList.toggle('theme-light');
+      document.getElementById('btnThemeSwitch').textContent = isLight ? '🌙 Koyu' : '☀️ Aydınlık';
     });
 
     document.getElementById('btnPlayCoupon').addEventListener('click', async () => {
