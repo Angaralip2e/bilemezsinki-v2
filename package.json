@@ -6,6 +6,9 @@
   "description": "bilemezsinki.com icin tak-calistir Kripto Kazanc Eklentisi ve 7/24 Otomatik Kripto Tahmin Motoru",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "preflight": "node scripts/preflight-check.js",
+    "backup": "node scripts/backup-snapshot.js",
+    "import:users": "node scripts/import-cli.js"
   }
 }

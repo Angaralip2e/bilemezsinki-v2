@@ -55,11 +55,17 @@ Site şu an kendi içinde eksiksiz çalışır; **gerçek dolar akışı** başl
 
 - **PostgreSQL Otomatik Senkronizasyon:** `DATABASE_URL` tanımlı ve `pg` paketi kuruluysa (`npm install pg`) sunucu açılışında şemayı otomatik uygular (`db/schema.sql`), son snapshot durumunu geri yükler ve her yazma işleminde kuyruklu olarak kaydeder.
 - **Bilemezsinki.com Göç & SSO Köprüsü:**
-  - `POST /api/admin/bridge/import-users` *(CSV veya JSON, `dryRun: true` ile önizleme, `maxChPerUser` tavan korumalı, karşılıksız USD üretmez)*
-  - `POST /api/admin/bridge/import-coupons` *(idempotent geçmiş kupon aktarımı)*
+  - `GET /sso/bilemezsinki` *(tek tıkla tarayıcı geçişi; `302` → `/#sso_token=...`, `Cache-Control: no-store`)*
+  - `POST /api/admin/bridge/import-users` *(CSV veya JSON, `dryRun: true` ile önizleme, `maxChPerUser` tavan korumalı, 5 MB limit, karşılıksız USD üretmez)*
+  - `POST /api/admin/bridge/import-coupons` *(idempotent geçmiş kupon aktarımı, 5 MB limit)*
   - `GET /api/admin/bridge/status` *(aktarılan üye/kupon sayıları ve hazır uç noktalar)*
-  - `POST /api/auth/sso/bilemezsinki` *(HMAC-SHA256 imzalı tek tıkla geçiş; `bs_<extId>` kimliğiyle aktarılan CH/GP birebir birleşir)*
+  - `POST /api/auth/sso/bilemezsinki` *(HMAC-SHA256 imzalı tek tıkla API geçişi; `bs_<extId>` kimliğiyle aktarılan CH/GP birebir birleşir)*
   - `POST /api/webhook/coupon-settled` *(ana siteden sonuçlanan kupon webhook'u)*
+  - Hazır PHP / Node.js / SQL kiti: `integrations/bilemezsinki-kit/`
+- **Operasyon CLI Araçları:**
+  - `npm run preflight` *(canlı `.env` güvenlik kontrolü; `--strict` ile eksik kritik ayarda hata kodu döner)*
+  - `npm run backup` *(snapshot + `SHA-256` özet + 10Y audit zinciri doğrulamalı yedek)*
+  - `ADMIN_API_KEY=... npm run import:users -- --file users.csv --url https://siteniz.com --dry-run` *(büyük CSV/JSON dosyalarını 500'lük parçalarla aktarır)*
 - **Offerwall Sağlayıcı S2S GET Postback URL'leri:**
   - Genel POST (HMAC-SHA256): `https://siteniz.com/api/postback/offerwall`
   - **BitLabs** GET (HMAC-SHA1): `https://siteniz.com/api/postback/bitlabs`

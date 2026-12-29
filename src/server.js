@@ -1,4 +1,5 @@
 import http from 'node:http';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,6 +100,7 @@ import {
   checkRateLimit,
   evaluateUserTrustScore,
   getAdminSecurityOverview,
+  recordBlockedEvent,
   setUserBanStatus,
   trackDeviceAndIp,
   validateReferralAntiCheat,
@@ -120,18 +122,45 @@ import { fetchLiveSportsBulletin } from './services/sportsFeedAdapter.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
 
-function readJsonBody(req) {
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+
+function readJsonBody(req, maxBytes = 262144) {
   return new Promise((resolve, reject) => {
     let raw = '';
-    req.on('data', chunk => { raw += chunk; });
+    let byteCount = 0;
+    let settled = false;
+    req.on('data', chunk => {
+      if (settled) return;
+      byteCount += Buffer.byteLength(chunk);
+      if (byteCount > maxBytes) {
+        settled = true;
+        const err = new Error('İstek gövdesi izin verilen boyut sınırını aştı.');
+        err.statusCode = 413;
+        reject(err);
+        req.resume();
+        return;
+      }
+      raw += chunk;
+    });
     req.on('end', () => {
+      if (settled) return;
+      settled = true;
       try {
         resolve({ raw, json: raw ? JSON.parse(raw) : {} });
       } catch (err) {
         reject(new Error('Geçersiz JSON gövdesi.'));
       }
     });
-    req.on('error', reject);
+    req.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    });
   });
 }
 
@@ -201,6 +230,7 @@ export function createAddonServer({
   const sendJson = (res, statusCode, payload, extraHeaders = {}, req = null) => {
     res.writeHead(statusCode, {
       'Content-Type': 'application/json; charset=utf-8',
+      ...SECURITY_HEADERS,
       ...buildCorsHeaders(req),
       ...extraHeaders
     });
@@ -208,8 +238,18 @@ export function createAddonServer({
   };
   const isAdminRequest = (req) => {
     if (!adminApiKey) return !strictSecurity;
-    const key = req.headers['x-admin-key'];
-    return typeof key === 'string' && key === adminApiKey;
+    const key = typeof req.headers['x-admin-key'] === 'string' ? req.headers['x-admin-key'] : '';
+    const a = Buffer.from(key, 'utf8');
+    const b = Buffer.from(String(adminApiKey), 'utf8');
+    const ok = a.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
+    if (!ok) {
+      recordBlockedEvent(store, {
+        eventType: 'ADMIN_AUTH_FAILED',
+        ipAddress: getClientIp(req),
+        reason: `Yetkisiz admin denemesi: ${req.url || ''}`
+      });
+    }
+    return ok;
   };
   const resolveActor = (req, fallbackUserId = 'u_demo') => {
     const token = getBearerToken(req);
@@ -289,6 +329,7 @@ export function createAddonServer({
 
     if (url.pathname.startsWith('/api/') && url.pathname !== '/api/health') {
       const sensitive = url.pathname.startsWith('/api/auth/')
+        || url.pathname.startsWith('/api/admin/')
         || url.pathname === '/api/shop/redeem'
         || url.pathname === '/api/withdraw'
         || url.pathname === '/api/growth/referral'
@@ -305,9 +346,46 @@ export function createAddonServer({
     }
 
     try {
+      if (req.method === 'GET' && url.pathname === '/sso/bilemezsinki') {
+        const externalUserId = url.searchParams.get('uid') || url.searchParams.get('externalUserId') || '';
+        const username = url.searchParams.get('user') || url.searchParams.get('username') || '';
+        const email = url.searchParams.get('email') || '';
+        const timestamp = url.searchParams.get('ts') || url.searchParams.get('timestamp') || '';
+        const signature = url.searchParams.get('sig') || url.searchParams.get('signature') || '';
+        const rawNext = url.searchParams.get('next') || '/';
+        const safeNext = (rawNext.startsWith('/') && !rawNext.startsWith('//')) ? rawNext : '/';
+        const result = loginWithBilemezsinkiSso(store, {
+          externalUserId,
+          username,
+          email,
+          timestamp,
+          signature,
+          ssoSecret,
+          jwtSecret
+        });
+        if (!result.ok) {
+          res.writeHead(result.statusCode || 401, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+            ...SECURITY_HEADERS
+          });
+          res.end(JSON.stringify({ ok: false, reason: result.reason }));
+          return;
+        }
+        trackDeviceAndIp(store, { userId: result.user.id, deviceFingerprint: deviceFpHeader, ipAddress: clientIp });
+        persist();
+        res.writeHead(302, {
+          Location: `${safeNext}#sso_token=${encodeURIComponent(result.token)}`,
+          'Cache-Control': 'no-store',
+          ...SECURITY_HEADERS
+        });
+        res.end();
+        return;
+      }
+
       if (req.method === 'GET' && url.pathname === '/') {
         if (fs.existsSync(PUBLIC_INDEX)) {
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...SECURITY_HEADERS });
           res.end(fs.readFileSync(PUBLIC_INDEX, 'utf8'));
           return;
         }
@@ -326,7 +404,7 @@ export function createAddonServer({
                 : safeName.endsWith('.webp')
                   ? 'image/webp'
                   : 'image/jpeg';
-            res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=86400' });
+            res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=86400', ...SECURITY_HEADERS });
             res.end(fs.readFileSync(assetPath));
             return;
           }
@@ -861,7 +939,7 @@ export function createAddonServer({
       }
 
       if (req.method === 'GET' && url.pathname === '/widget.js') {
-        res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+        res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', ...SECURITY_HEADERS });
         res.end(`
 (function(){
   var el = document.getElementById('bs-crypto-addon');
@@ -1121,7 +1199,7 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/admin/epin-vault/import') {
         if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' });
-        const { json } = await readJsonBody(req);
+        const { json } = await readJsonBody(req, 5 * 1024 * 1024);
         const result = importEpinCodes(store, json);
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
@@ -1136,7 +1214,7 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/admin/bridge/import-users') {
         if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
-        const { json } = await readJsonBody(req);
+        const { json } = await readJsonBody(req, 5 * 1024 * 1024);
         const result = importLegacyUsers(store, json);
         if (result.ok && !json.dryRun) persist();
         return sendJson(res, result.ok ? 200 : 400, result, {}, req);
@@ -1144,7 +1222,7 @@ export function createAddonServer({
 
       if (req.method === 'POST' && url.pathname === '/api/admin/bridge/import-coupons') {
         if (!isAdminRequest(req)) return sendJson(res, 401, { ok: false, reason: 'Admin yetkisi gereklidir.' }, {}, req);
-        const { json } = await readJsonBody(req);
+        const { json } = await readJsonBody(req, 5 * 1024 * 1024);
         const result = importLegacyCoupons(store, json);
         if (result.ok && !json.dryRun) persist();
         return sendJson(res, result.ok ? 200 : 400, result, {}, req);
@@ -1152,7 +1230,7 @@ export function createAddonServer({
 
       return sendJson(res, 404, { ok: false, reason: 'Uç nokta bulunamadı.' });
     } catch (err) {
-      return sendJson(res, 400, { ok: false, reason: err.message || 'İstek hatası.' });
+      return sendJson(res, err.statusCode || 400, { ok: false, reason: err.message || 'İstek hatası.' }, {}, req);
     }
   });
 

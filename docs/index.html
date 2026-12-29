@@ -2815,7 +2815,20 @@
     }
 
     let authToken = '';
-    try { authToken = localStorage.getItem('bs_auth_token') || ''; } catch {}
+    let ssoJustLoggedIn = false;
+    try {
+      authToken = localStorage.getItem('bs_auth_token') || '';
+      const rawHash = window.location.hash || '';
+      const m = rawHash.match(/(?:^#|&)sso_token=([^&]+)/);
+      if (m && m[1]) {
+        authToken = decodeURIComponent(m[1]);
+        localStorage.setItem('bs_auth_token', authToken);
+        ssoJustLoggedIn = true;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    } catch {}
     const clientDeviceFp = getDeviceFingerprintClient();
     let lastTurnstileToken = '';
     let turnstileWidgetId = null;
@@ -2894,8 +2907,13 @@
             state.authUser = meRes.user;
             state.loggedInUser = meRes.user.username;
             if (typeof refreshAuthButton === 'function') refreshAuthButton();
+            if (ssoJustLoggedIn) {
+              ssoJustLoggedIn = false;
+              toast('bilemezsinki.com hesabınla tek tıkla giriş yapıldı ✓');
+            }
           } else {
             authToken = '';
+            ssoJustLoggedIn = false;
             try { localStorage.removeItem('bs_auth_token'); } catch {}
           }
         }
@@ -3723,7 +3741,7 @@
         toast('🔓 Yönetici girişi doğrulandı — Admin Kasa açıldı!');
         return;
       }
-      if (key !== 'admin123' && key !== 'vonteda-admin-demo-key') {
+      if (key !== 'admin123') {
         toast('❌ Önizleme modunda demo şifresi: admin123');
         return;
       }
@@ -5485,6 +5503,7 @@
             syncedUsersCount: state.localBridgeDemo.syncedUsersCount,
             legacyCouponsCount: state.localBridgeDemo.legacyCouponsCount,
             endpoints: {
+              ssoRedirectUrl: `${baseOrigin}/sso/bilemezsinki`,
               ssoUrl: `${baseOrigin}/api/auth/sso/bilemezsinki`,
               couponWebhookUrl: `${baseOrigin}/api/webhook/coupon-settled`,
               offerwallBitlabsUrl: `${baseOrigin}/api/postback/bitlabs`,
@@ -5504,7 +5523,8 @@
         : 'px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-[10px] font-mono font-semibold text-slate-300';
 
       const labels = [
-        ['SSO Giriş', status.endpoints.ssoUrl],
+        ['Tarayıcı SSO Linki', status.endpoints.ssoRedirectUrl || `${baseOrigin}/sso/bilemezsinki`],
+        ['SSO API (POST)', status.endpoints.ssoUrl],
         ['Kupon Webhook', status.endpoints.couponWebhookUrl],
         ['BitLabs GET', status.endpoints.offerwallBitlabsUrl],
         ['CPX Research GET', status.endpoints.offerwallCpxUrl],

@@ -143,7 +143,7 @@ test('Faz 2 — Turnstile, Reklam SSV Replay engeli, Davet Farmi, Rate Limit, Tr
     turnstileFetch: mockTurnstileFetch,
     adSsvSecret,
     rateLimitGeneral: 20,
-    rateLimitSensitive: 12
+    rateLimitSensitive: 15
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -232,7 +232,7 @@ test('Faz 2 — Turnstile, Reklam SSV Replay engeli, Davet Farmi, Rate Limit, Tr
     const bannedReq = await fetch(`${base}/api/auth/me`, { headers: { Authorization: `Bearer ${regOk.token}` } });
     assert.equal(bannedReq.status, 403);
 
-    // 6. Rate Limiter: 12 hassas istek asildiginda HTTP 429 donmeli
+    // 6. Rate Limiter: 15 hassas istek asildiginda HTTP 429 donmeli
     let hit429 = false;
     for (let i = 0; i < 4; i++) {
       const rlRes = await fetch(`${base}/api/auth/login`, {

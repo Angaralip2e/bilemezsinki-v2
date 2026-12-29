@@ -33,7 +33,7 @@ export function ensureSecurityState(store) {
   return store.security;
 }
 
-function recordBlockedEvent(store, { eventType, userId = null, ipAddress = '', deviceFingerprint = '', reason = '' }) {
+export function recordBlockedEvent(store, { eventType, userId = null, ipAddress = '', deviceFingerprint = '', reason = '' }) {
   const sec = ensureSecurityState(store);
   const evt = {
     id: `sec_${Date.now()}_${sec.blockedEvents.length + 1}`,

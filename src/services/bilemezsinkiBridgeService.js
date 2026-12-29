@@ -383,6 +383,7 @@ export function getBridgeStatus(store, { baseUrl = '' } = {}) {
     legacyCouponsCount,
     recentImports: (store.legacyImportLog || []).slice(0, 10),
     endpoints: {
+      ssoRedirectUrl: `${prefix}/sso/bilemezsinki`,
       ssoUrl: `${prefix}/api/auth/sso/bilemezsinki`,
       couponWebhookUrl: `${prefix}/api/webhook/coupon-settled`,
       offerwallGenericUrl: `${prefix}/api/postback/offerwall`,
