@@ -57,6 +57,13 @@ import {
   recordUserCoupon,
   updateUserProfile
 } from './services/profileService.js';
+import {
+  claimSponsoredTournamentBonus,
+  claimTournamentInviteBoost,
+  getTournamentOverview,
+  joinTournament,
+  submitDerbyPick
+} from './services/tournamentService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -393,6 +400,39 @@ export function createAddonServer({
         const result = updateUserProfile(store, json);
         if (result.ok) persist();
         return sendJson(res, result.ok ? 200 : 400, result);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/tournaments/active') {
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, getTournamentOverview(store, uid));
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/tournaments/join') {
+        const { json } = await readJsonBody(req);
+        const result = joinTournament(store, { userId: json.userId || 'u_demo' });
+        persist();
+        return sendJson(res, 200, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/tournaments/pick') {
+        const { json } = await readJsonBody(req);
+        const result = submitDerbyPick(store, json);
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/tournaments/invite') {
+        const { json } = await readJsonBody(req);
+        const result = claimTournamentInviteBoost(store, json);
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/tournaments/sponsor-bonus') {
+        const { json } = await readJsonBody(req);
+        const result = claimSponsoredTournamentBonus(store, json);
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, { ...result, treasury: getTreasurySummary(store) });
       }
 
       if (req.method === 'GET' && url.pathname === '/api/comments') {

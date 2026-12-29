@@ -199,6 +199,7 @@
 
         <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap" role="tablist">
           <button data-tab="tahmin" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Tahmin Et</button>
+          <button data-tab="turnuva" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Turnuva</button>
           <button data-tab="kazan" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Kazan</button>
           <button data-tab="topluluk" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Sıralama</button>
           <button data-tab="oduller" class="tab-btn px-3 py-1.5 rounded-lg text-[13px] font-semibold transition cursor-pointer">Ödüller</button>
@@ -387,7 +388,149 @@
         </div>
       </div>
 
-      <!-- SEKME 2: KAZAN (KULLANICIYA ÖZEL KAZANÇ MERKEZİ) -->
+      <!-- SEKME 2: TURNUVAN & CANLI DERBİ ARENASI -->
+      <div id="tab-turnuva" class="tab-panel hidden space-y-4">
+        <!-- Turnuva Hero Banner -->
+        <div class="hero-dark-surface relative rounded-2xl border border-slate-800 overflow-hidden p-5 sm:p-6" style="background: linear-gradient(115deg, rgba(11,17,28,0.93) 44%, rgba(15,23,39,0.72) 100%), url('./assets/hero-tournament-banner.svg') right center / cover no-repeat;">
+          <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
+            <div class="max-w-xl space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono text-amber-300 font-semibold">
+                  ● Haftalık Ücretsiz Yarışma · Giriş 0 TL
+                </span>
+                <span id="tournamentCountdown" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/80 border border-slate-700 text-[11px] font-mono text-cyan-300 font-semibold">
+                  Kalan: 3g 14s 22dk
+                </span>
+              </div>
+              <h2 id="tournTitle" class="text-lg sm:text-xl font-extrabold text-white leading-tight">
+                Haftalık Büyük Derbi &amp; Kripto Turnuvası
+              </h2>
+              <p id="tournSubtitle" class="text-xs text-slate-300 leading-relaxed">
+                Ücretsiz katıl, derbi tahminleriyle turnuva puanı (TP) topla, sponsorlu havuzdan CH &amp; Sanal KP kazan.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 text-xs pt-0.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-emerald-400 font-mono font-semibold">
+                  Ödül: <span id="tournPrizeSummary">5.000 CH + 1.500 Sanal KP + Dijital Kodlar</span>
+                </span>
+                <span id="tournMySummary" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-mono">
+                  Sıran: #- · 0 TP
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+              <button id="btnJoinTournament" type="button" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                Turnuvaya Ücretsiz Katıl (+25 GP)
+              </button>
+              <button id="btnTournOpenSponsor" type="button" class="px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                Sponsorlu Turnuva Aç (B2B)
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-3 pt-2.5 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+            <span id="tournSponsorSlot" class="font-mono text-amber-300">Markalı Turnuva Slotu · $300 / 6.000 Doğrulanmış Aksiyon</span>
+            <span id="tournParticipantBadge" class="font-mono text-slate-300">4 katılımcı aktif</span>
+          </div>
+        </div>
+
+        <!-- Canlı Derbi Arenası: 3 Geri Sayımlı Özel Maç -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                Canlı Derbi Arenası (3 Özel Maç)
+              </h3>
+              <p class="text-xs text-slate-400">Her derbi tahmini sana TP, +30 GP ve +15 CH kazandırır. Tek tıkla oyunu kilitle.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0e1324] border border-slate-700 cursor-pointer text-xs select-none">
+              <input id="chkDerby2x" type="checkbox" class="accent-teal-400" />
+              <span class="font-semibold text-cyan-300">2x Puan &amp; +60 GP <span class="text-slate-400 font-normal">(Kısa Video)</span></span>
+            </label>
+          </div>
+          <div id="tournamentDerbiesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- 2 Sütunlu Üye Toplama & Sponsor Gelir Kartları -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Sol Kart: Viral Derbi Meydan Okuması -->
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-cyan-300">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Üye Toplama Motoru
+              </div>
+              <h3 class="text-sm font-bold text-white">Viral Derbi Meydan Okuması</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Arkadaşını derbi turnuvasına davet et: her aktif katılımda <strong class="text-emerald-400">+120 TP + 80 GP + 20 CH</strong> kazan, ayrıca arkadaşının görevlerinden <strong class="text-cyan-300">%25 gelir ortaklığı</strong> al.
+              </p>
+            </div>
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center justify-between text-[11px] font-mono px-3 py-1.5 rounded-lg bg-[#0e1324] border border-slate-800">
+                <span class="text-slate-400">Turnuva Davetin</span>
+                <span id="tournInviteCount" class="text-white font-semibold">0 davet</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="btnTournamentCopyInvite" type="button" class="flex-1 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                  Davet Linki Kopyala
+                </button>
+                <button id="btnTournamentSimInvite" type="button" class="flex-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+                  +1 Derbi Daveti Simüle Et
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Kart: Sponsorlu Derbi Sorusu ($0.05 CPVA) -->
+          <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-amber-300">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  Sponsorlu Derbi Sorusu
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-semibold text-emerald-400">+$0.05 CPVA · %55 Kasa</span>
+              </div>
+              <h3 id="tournSponsorPrompt" class="text-sm font-bold text-white">Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Marka sponsorlu soruyu tek tıkla yanıtla: sana <strong class="text-emerald-400">+100 TP + 25 CH + 35 GP</strong>, kasaya ise %55 net kâr yazılır.
+              </p>
+            </div>
+            <div class="space-y-2 pt-1">
+              <div id="tournSponsorOptions" class="grid grid-cols-3 gap-1.5"></div>
+              <div id="tournSponsorStatus" class="text-[11px] font-mono text-slate-400">Haftada 1 kez · Yanıtla ve anında ödülü al.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canlı Turnuva Sıralaması -->
+        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Canlı Turnuva Sıralaması</h3>
+              <p class="text-xs text-slate-400">Turnuva puanı (TP) = derbi tahminleri + 2x video bonusu + arkadaş davetleri + sponsorlu soru.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#0e1324] border border-slate-700 text-[11px] font-mono text-emerald-400 font-semibold">İlk 10 Ödüllü</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 pr-2">#</th>
+                  <th class="py-2 pr-2">Oyuncu</th>
+                  <th class="py-2 px-2 text-center">Tahmin</th>
+                  <th class="py-2 px-2 text-center">Davet</th>
+                  <th class="py-2 px-2 text-right">Toplam TP</th>
+                  <th class="py-2 pl-2 text-right">Tahmini Ödül</th>
+                </tr>
+              </thead>
+              <tbody id="tournamentLeaderboard" class="font-mono tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 3: KAZAN (KULLANICIYA ÖZEL KAZANÇ MERKEZİ) -->
       <div id="tab-kazan" class="tab-panel hidden space-y-4">
         <!-- KULLANICIYA ÖZEL KAZANÇ MERKEZİ + ÖZGÜN KAZANÇ EKOSİSTEMİ BANNER -->
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl overflow-hidden">
@@ -1137,13 +1280,14 @@
   </div>
 
   <!-- MOBİL ALT GEZİNME ÇUBUĞU -->
-  <div id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#101426]/95 backdrop-blur border-t border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1 text-[11px]">
-    <button data-mtab="tahmin" class="m-tab py-1.5 rounded-lg text-center text-cyan-300 font-bold">Tahmin</button>
-    <button data-mtab="kazan" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Kazan</button>
-    <button data-mtab="topluluk" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Sırala</button>
-    <button data-mtab="oduller" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Ödüller</button>
-    <button data-mtab="profil" class="m-tab py-1.5 rounded-lg text-center text-slate-400">Profil</button>
-    <button id="mobileAdminTab" data-mtab="kasa" class="m-tab hidden py-1.5 rounded-lg text-center text-amber-300">Kasa</button>
+  <div id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#101426]/95 backdrop-blur border-t border-slate-800 px-1.5 py-1.5 flex items-center gap-1 text-[11px]">
+    <button data-mtab="tahmin" class="m-tab flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-cyan-300 font-bold">Tahmin</button>
+    <button data-mtab="turnuva" class="m-tab flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-slate-400">Turnuva</button>
+    <button data-mtab="kazan" class="m-tab flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-slate-400">Kazan</button>
+    <button data-mtab="topluluk" class="m-tab flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-slate-400">Sırala</button>
+    <button data-mtab="oduller" class="m-tab flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-slate-400">Ödül</button>
+    <button data-mtab="profil" class="m-tab flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-slate-400">Profil</button>
+    <button id="mobileAdminTab" data-mtab="kasa" class="m-tab hidden flex-1 min-w-0 truncate py-1.5 rounded-lg text-center text-amber-300">Kasa</button>
   </div>
 
   <script>
@@ -1181,7 +1325,10 @@
       copy: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
       edit: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
       check: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-      user: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+      user: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      trophy: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      megaphone: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+      timer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>'
     };
 
     const CATEGORIES = [
@@ -1356,6 +1503,71 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+
+    state.serverTournament = null;
+    state.tournament = {
+      id: 't_weekly_derby',
+      title: 'Haftalık Büyük Derbi & Kripto Turnuvası',
+      subtitle: 'Ücretsiz katıl, derbi tahminleriyle turnuva puanı (TP) topla, sponsorlu havuzdan CH & Sanal KP kazan.',
+      entryFeeLabel: 'Ücretsiz (0 TL)',
+      prizeSummary: '5.000 CH + 1.500 Sanal KP + Dijital Kodlar',
+      sponsorSlotLabel: 'Markalı Turnuva Slotu · $300 / 6.000 Doğrulanmış Aksiyon',
+      endsAt: new Date(Date.now() + (3 * 86400 + 14 * 3600 + 22 * 60) * 1000).toISOString(),
+      derbies: [
+        {
+          id: 'derby_fb_gs',
+          league: 'Süper Lig Derbisi',
+          title: 'Galatasaray — Fenerbahçe',
+          closesAt: new Date(Date.now() + (2 * 3600 + 15 * 60) * 1000).toISOString(),
+          basePoints: 180,
+          options: [
+            { key: 'MS 1', odds: 2.05, votes: 46 },
+            { key: 'X', odds: 3.60, votes: 22 },
+            { key: 'MS 2', odds: 3.10, votes: 32 },
+            { key: 'KG Var', odds: 1.55, votes: 54 }
+          ]
+        },
+        {
+          id: 'derby_ucl',
+          league: 'Şampiyonlar Ligi Gecesi',
+          title: 'Real Madrid — Bayern Münih',
+          closesAt: new Date(Date.now() + (5 * 3600 + 40 * 60) * 1000).toISOString(),
+          basePoints: 160,
+          options: [
+            { key: 'MS 1', odds: 2.10, votes: 51 },
+            { key: '2.5 Üst', odds: 1.68, votes: 39 },
+            { key: 'MS 2', odds: 2.95, votes: 20 }
+          ]
+        },
+        {
+          id: 'derby_btc_close',
+          league: 'Kripto Özel Derbi',
+          title: 'BTC Haftalık Kapanış $95.000 Üstü mü?',
+          closesAt: new Date(Date.now() + (1 * 3600 + 5 * 60) * 1000).toISOString(),
+          basePoints: 200,
+          options: [
+            { key: 'ÜSTÜ', odds: 2.15, votes: 64 },
+            { key: 'ALTI', odds: 1.72, votes: 36 }
+          ]
+        }
+      ],
+      sponsorQuestion: {
+        id: 'sq_derby_first_goal',
+        prompt: 'Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?',
+        options: ['İlk Yarı', 'İkinci Yarı', 'Gol Olmaz'],
+        rewardTp: 100,
+        rewardCh: 25,
+        cpvaUsd: 0.05
+      },
+      participants: [
+        { userId: 'u_pro1', username: 'GoaldirMaster', points: 640, picksCount: 3, invitesCount: 2 },
+        { userId: 'u_pro2', username: 'BTC_Kahini', points: 520, picksCount: 2, invitesCount: 1 },
+        { userId: 'u_r3', username: 'AnatolianBets', points: 360, picksCount: 2, invitesCount: 0 },
+        { userId: 'u_derby4', username: 'DerbiAvcisi', points: 240, picksCount: 1, invitesCount: 1 }
+      ],
+      userPicks: {},
+      sponsorClaim: null
+    };
 
     function addRevenue(channel, gross, directUser = null) {
       const s = SPLITS[channel];
@@ -1876,6 +2088,7 @@
         `<div class="p-2 rounded-lg bg-[#0e1324] border border-slate-800">${l}</div>`
       ).join('');
       if (typeof renderProfileTab === 'function') renderProfileTab();
+      if (typeof renderTournamentTab === 'function') renderTournamentTab();
     }
 
     const API_USER_ID = 'u_demo';
@@ -1906,16 +2119,20 @@
 
     async function syncFromServer() {
       try {
-        const [st, mkt, profRes] = await Promise.all([
+        const [st, mkt, profRes, tournRes] = await Promise.all([
           apiGet(`/api/state?userId=${API_USER_ID}`),
           apiGet('/api/market/prices').catch(() => null),
-          apiGet(`/api/user/profile?userId=${API_USER_ID}`).catch(() => null)
+          apiGet(`/api/user/profile?userId=${API_USER_ID}`).catch(() => null),
+          apiGet(`/api/tournaments/active?userId=${API_USER_ID}`).catch(() => null)
         ]);
         if (profRes && profRes.ok && profRes.profile) {
           state.serverProfile = profRes.profile;
           if (Array.isArray(profRes.profile.coupons)) {
             state.userCoupons = profRes.profile.coupons;
           }
+        }
+        if (tournRes && tournRes.ok && tournRes.tournament) {
+          state.serverTournament = tournRes.tournament;
         }
         apiConnected = true;
         const badge = document.getElementById('apiStatusBadge');
@@ -2185,6 +2402,7 @@
         }
       }
       document.getElementById('blockMiniTimer').textContent = `${state.blockCountdown}s`;
+      if (typeof updateTournamentCountdowns === 'function') updateTournamentCountdowns();
     }, 1000);
 
     const tabs = document.querySelectorAll('.tab-btn');
@@ -2204,10 +2422,11 @@
       document.querySelectorAll('.m-tab').forEach(b => {
         const act = b.dataset.mtab === id;
         const hideAdmin = b.dataset.mtab === 'kasa' && !adminUnlocked ? 'hidden ' : '';
-        b.className = `m-tab ${hideAdmin}py-1.5 rounded-lg text-center ` + (act ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-slate-400');
+        b.className = `m-tab ${hideAdmin}flex-1 min-w-0 truncate py-1.5 rounded-lg text-center ` + (act ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-slate-400');
       });
       panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${id}`));
       if (id === 'profil' && typeof renderProfileTab === 'function') renderProfileTab();
+      if (id === 'turnuva' && typeof renderTournamentTab === 'function') renderTournamentTab();
     }
     tabs.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
 
@@ -2422,12 +2641,9 @@
       adminUnlocked = unlocked;
       const navBtn = document.getElementById('navAdminTab');
       const mobBtn = document.getElementById('mobileAdminTab');
-      const mobBar = document.getElementById('mobileBottomNav');
       const lockBtn = document.getElementById('btnAdminLock');
       navBtn.classList.toggle('hidden', !unlocked);
       mobBtn.classList.toggle('hidden', !unlocked);
-      mobBar.classList.toggle('grid-cols-6', unlocked);
-      mobBar.classList.toggle('grid-cols-5', !unlocked);
       if (unlocked) {
         lockBtn.innerHTML = `${UI_ICONS.unlock}<span>Yönetici Çıkış</span>`;
         lockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-bold cursor-pointer font-sans whitespace-nowrap';
@@ -2521,11 +2737,6 @@
     document.querySelectorAll('.m-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         openTab(btn.dataset.mtab);
-        document.querySelectorAll('.m-tab').forEach(b => {
-          const act = b.dataset.mtab === btn.dataset.mtab;
-          const hideAdmin = b.dataset.mtab === 'kasa' && !adminUnlocked ? 'hidden ' : '';
-          b.className = `m-tab ${hideAdmin}py-1.5 rounded-lg text-center ` + (act ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-slate-400');
-        });
       });
     });
 
@@ -3413,6 +3624,335 @@
         state.couponFilter = btn.dataset.cfilter || 'ALL';
         renderProfileTab();
       });
+    });
+
+    // =========================================================================
+    // ADIM 8: TURNUVAN & CANLI DERBİ ARENASI (PARA KAZANMA + ÜYE TOPLAMA)
+    // =========================================================================
+    function formatRemainingShort(isoStr) {
+      const diffMs = Math.max(0, new Date(isoStr || Date.now()).getTime() - Date.now());
+      const totalSec = Math.floor(diffMs / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (d > 0) return `${d}g ${String(h).padStart(2, '0')}s ${String(m).padStart(2, '0')}dk`;
+      if (h > 0) return `${String(h).padStart(2, '0')}s ${String(m).padStart(2, '0')}dk ${String(s).padStart(2, '0')}sn`;
+      return `${String(m).padStart(2, '0')}dk ${String(s).padStart(2, '0')}sn`;
+    }
+
+    function getTournamentPrizeLabel(rank) {
+      if (rank === 1) return '1.500 CH + 400 KP';
+      if (rank === 2) return '1.000 CH + 250 KP';
+      if (rank === 3) return '750 CH + 150 KP';
+      if (rank <= 10) return '250 CH + 50 KP';
+      return 'Katılım +GP';
+    }
+
+    function buildClientTournament() {
+      if (apiConnected && state.serverTournament) {
+        return state.serverTournament;
+      }
+      const t = state.tournament;
+      const u = me();
+      const participants = (t.participants || []).map(p => (
+        p.userId === API_USER_ID ? { ...p, username: u.name || p.username } : { ...p }
+      ));
+      participants.sort((a, b) => (b.points - a.points) || (b.picksCount - a.picksCount) || (b.invitesCount - a.invitesCount));
+      const leaderboard = participants.map((p, idx) => ({
+        rank: idx + 1,
+        userId: p.userId,
+        username: p.username,
+        points: p.points,
+        picksCount: p.picksCount,
+        invitesCount: p.invitesCount,
+        prizeLabel: getTournamentPrizeLabel(idx + 1),
+        isMe: p.userId === API_USER_ID
+      }));
+      const myEntry = leaderboard.find(x => x.isMe) || null;
+      const derbies = (t.derbies || []).map(d => {
+        const totalVotes = d.options.reduce((s, o) => s + (Number(o.votes) || 0), 0);
+        return {
+          ...d,
+          totalVotes,
+          userPick: t.userPicks[d.id] || null,
+          options: d.options.map(o => ({
+            ...o,
+            votePct: totalVotes > 0 ? Math.round(((Number(o.votes) || 0) / totalVotes) * 100) : 0
+          }))
+        };
+      });
+      return {
+        ...t,
+        participantCount: leaderboard.length,
+        joined: Boolean(myEntry),
+        myRank: myEntry ? myEntry.rank : null,
+        myPoints: myEntry ? myEntry.points : 0,
+        myPicksCount: myEntry ? myEntry.picksCount : 0,
+        myInvitesCount: myEntry ? myEntry.invitesCount : 0,
+        sponsorQuestionClaimed: Boolean(t.sponsorClaim),
+        derbies,
+        leaderboard
+      };
+    }
+
+    function ensureLocalParticipant() {
+      let p = state.tournament.participants.find(x => x.userId === API_USER_ID);
+      let created = false;
+      if (!p) {
+        p = { userId: API_USER_ID, username: me().name || 'Sen', points: 0, picksCount: 0, invitesCount: 0 };
+        state.tournament.participants.push(p);
+        created = true;
+      }
+      return { p, created };
+    }
+
+    function updateTournamentCountdowns() {
+      const t = buildClientTournament();
+      const mainEl = document.getElementById('tournamentCountdown');
+      if (mainEl && t.endsAt) {
+        mainEl.textContent = `Kalan: ${formatRemainingShort(t.endsAt)}`;
+      }
+      document.querySelectorAll('[data-derby-timer]').forEach(el => {
+        const closesAt = el.dataset.closesAt;
+        if (closesAt) el.textContent = formatRemainingShort(closesAt);
+      });
+    }
+
+    function renderTournamentTab() {
+      const grid = document.getElementById('tournamentDerbiesGrid');
+      if (!grid) return;
+      const t = buildClientTournament();
+      const boost2x = Boolean(document.getElementById('chkDerby2x')?.checked);
+
+      document.getElementById('tournTitle').textContent = t.title;
+      document.getElementById('tournSubtitle').textContent = t.subtitle;
+      document.getElementById('tournPrizeSummary').textContent = t.prizeSummary;
+      document.getElementById('tournSponsorSlot').textContent = t.sponsorSlotLabel;
+      document.getElementById('tournParticipantBadge').textContent = `${t.participantCount} katılımcı aktif`;
+      document.getElementById('tournMySummary').textContent = t.joined
+        ? `Sıran: #${t.myRank} · ${t.myPoints} TP`
+        : 'Henüz katılmadın · 0 TP';
+      document.getElementById('tournInviteCount').textContent = `${t.myInvitesCount || 0} davet`;
+
+      const joinBtn = document.getElementById('btnJoinTournament');
+      if (t.joined) {
+        joinBtn.textContent = `Katıldın · Sıra #${t.myRank} (${t.myPoints} TP)`;
+        joinBtn.className = 'px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 text-xs font-semibold cursor-default whitespace-nowrap';
+      } else {
+        joinBtn.textContent = 'Turnuvaya Ücretsiz Katıl (+25 GP)';
+        joinBtn.className = 'px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer transition whitespace-nowrap';
+      }
+
+      // Derbi kartları
+      grid.innerHTML = t.derbies.map(d => {
+        const picked = d.userPick;
+        const ptsPreview = boost2x ? d.basePoints * 2 : d.basePoints;
+        const topOpt = d.options.reduce((best, o) => (o.votePct > best.votePct ? o : best), d.options[0] || { key: '-', votePct: 0 });
+        return `
+          <div class="p-3.5 rounded-xl bg-[#0e1324] border ${picked ? 'border-emerald-500/45' : 'border-slate-800 hover:border-slate-600'} transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700 truncate">${escapeHtml(d.league)}</span>
+                <span data-derby-timer="${escapeHtml(d.id)}" data-closes-at="${escapeHtml(d.closesAt)}" class="text-cyan-300 whitespace-nowrap shrink-0">${formatRemainingShort(d.closesAt)}</span>
+              </div>
+              <div class="text-[13px] font-bold text-white leading-snug">${escapeHtml(d.title)}</div>
+              <div class="flex items-center justify-between text-[11px] font-mono">
+                <span class="text-emerald-400 font-semibold">${picked ? `Kilitlendi: +${picked.pointsEarned} TP` : `+${ptsPreview} TP${boost2x ? ' (2x)' : ''}`}</span>
+                <span class="text-slate-400">${d.totalVotes} oy</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden" title="En çok seçilen: ${escapeHtml(topOpt.key)} (%${topOpt.votePct})">
+                <div class="h-full rounded-full ${picked ? 'bg-emerald-400' : 'bg-teal-500'}" style="width:${topOpt.votePct}%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${d.options.map(o => {
+                const isMine = picked && picked.pick === o.key;
+                const disabledAttr = picked ? 'disabled' : '';
+                const cls = isMine
+                  ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold'
+                  : (picked ? 'bg-slate-900/60 border-slate-800 text-slate-500 cursor-not-allowed' : 'bg-[#12172b] border-slate-700 text-slate-200 hover:border-teal-400 hover:text-white cursor-pointer');
+                return `<button type="button" data-derby-id="${escapeHtml(d.id)}" data-derby-pick="${escapeHtml(o.key)}" ${disabledAttr} class="derby-pick-btn px-2 py-1.5 rounded-lg border text-[11px] font-mono transition ${cls}">
+                  ${escapeHtml(o.key)} <span class="opacity-75">%${o.votePct}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.derby-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          submitDerbyPrediction(btn.dataset.derbyId, btn.dataset.derbyPick);
+        });
+      });
+
+      // Sponsorlu Derbi Sorusu
+      const sq = t.sponsorQuestion;
+      document.getElementById('tournSponsorPrompt').textContent = sq.prompt;
+      const optBox = document.getElementById('tournSponsorOptions');
+      optBox.innerHTML = sq.options.map(ans => {
+        const chosen = t.sponsorClaim && t.sponsorClaim.answer === ans;
+        const disabledAttr = t.sponsorQuestionClaimed ? 'disabled' : '';
+        const cls = chosen
+          ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold'
+          : (t.sponsorQuestionClaimed ? 'bg-slate-900/60 border-slate-800 text-slate-500 cursor-not-allowed' : 'bg-[#0e1324] border-slate-700 text-slate-200 hover:border-amber-400 cursor-pointer');
+        return `<button type="button" data-sq-ans="${escapeHtml(ans)}" ${disabledAttr} class="sq-btn px-2 py-2 rounded-xl border text-[11px] font-semibold transition ${cls}">${escapeHtml(ans)}</button>`;
+      }).join('');
+
+      optBox.querySelectorAll('.sq-btn').forEach(btn => {
+        btn.addEventListener('click', () => submitSponsorDerbyAnswer(btn.dataset.sqAns));
+      });
+
+      const sqStatus = document.getElementById('tournSponsorStatus');
+      sqStatus.textContent = t.sponsorQuestionClaimed
+        ? `Yanıtlandı (${t.sponsorClaim?.answer || 'Onaylı'}) · +100 TP + 25 CH eklendi, kasa +$0.0275 net kâr.`
+        : 'Haftada 1 kez · Yanıtla ve anında ödülü al.';
+      sqStatus.className = t.sponsorQuestionClaimed
+        ? 'text-[11px] font-mono text-emerald-400'
+        : 'text-[11px] font-mono text-slate-400';
+
+      // Canlı Turnuva Sıralaması
+      const lb = document.getElementById('tournamentLeaderboard');
+      lb.innerHTML = t.leaderboard.map(row => {
+        const rankColor = row.rank === 1 ? 'text-amber-300' : row.rank === 2 ? 'text-slate-200' : row.rank === 3 ? 'text-orange-300' : 'text-slate-400';
+        const rowBg = row.isMe ? 'bg-teal-500/12 border-teal-500/30' : 'border-slate-800/70';
+        return `
+          <tr class="border-b ${rowBg}">
+            <td class="py-2 pr-2 font-bold ${rankColor}">${row.rank}</td>
+            <td class="py-2 pr-2 font-sans ${row.isMe ? 'text-cyan-300 font-bold' : 'text-white'}">${escapeHtml(row.username)}${row.isMe ? ' (Sen)' : ''}</td>
+            <td class="py-2 px-2 text-center text-slate-300">${row.picksCount}</td>
+            <td class="py-2 px-2 text-center text-slate-300">${row.invitesCount}</td>
+            <td class="py-2 px-2 text-right font-bold text-white">${row.points} TP</td>
+            <td class="py-2 pl-2 text-right text-emerald-400 whitespace-nowrap">${escapeHtml(row.prizeLabel)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      updateTournamentCountdowns();
+    }
+
+    async function submitDerbyPrediction(derbyId, pick) {
+      const use2x = Boolean(document.getElementById('chkDerby2x')?.checked);
+      if (apiConnected) {
+        const res = await apiPost('/api/tournaments/pick', {
+          userId: API_USER_ID,
+          derbyId,
+          pick,
+          use2xVideoBoost: use2x
+        });
+        if (!res.ok) {
+          toast(res.reason || 'Tahmin kaydedilemedi.');
+          return;
+        }
+        state.serverTournament = res.overview;
+        addXp(25);
+        toast(`Derbi tahmini (API · ${pick}): +${res.pointsEarned} TP, +${res.gainedPower} GP, +${res.gainedCh} CH!`);
+        await syncFromServer();
+        return;
+      }
+      const d = state.tournament.derbies.find(x => x.id === derbyId);
+      if (!d || state.tournament.userPicks[derbyId]) return;
+      const opt = d.options.find(o => o.key === pick);
+      if (!opt) return;
+      const { p, created } = ensureLocalParticipant();
+      if (use2x) addRevenue('rewarded_video', 0.03);
+      const pts = use2x ? d.basePoints * 2 : d.basePoints;
+      const gp = (use2x ? 60 : 30) + (created ? 25 : 0);
+      opt.votes += 1;
+      p.points += pts;
+      p.picksCount += 1;
+      me().power += gp;
+      me().ch += 15;
+      state.tournament.userPicks[derbyId] = { derbyId, pick, boosted: use2x, pointsEarned: pts };
+      addXp(25);
+      toast(`Derbi tahmini (${pick}): +${pts} TP, +${gp} GP, +15 CH${use2x ? ' · 2x Video geliri kasaya yazıldı!' : ''}`);
+      render();
+    }
+
+    async function submitSponsorDerbyAnswer(answer) {
+      if (apiConnected) {
+        const res = await apiPost('/api/tournaments/sponsor-bonus', { userId: API_USER_ID, answer });
+        if (!res.ok) {
+          toast(res.reason || 'Bonus alınamadı.');
+          return;
+        }
+        state.serverTournament = res.overview;
+        addXp(20);
+        toast(`Sponsorlu Derbi (${answer}): +${res.pointsEarned} TP, +${res.gainedCh} CH, +${res.gainedPower} GP!`);
+        await syncFromServer();
+        return;
+      }
+      if (state.tournament.sponsorClaim) {
+        toast('Bu haftaki sponsorlu derbi bonusunu zaten aldın.');
+        return;
+      }
+      addRevenue('b2b_sponsor', 0.05);
+      const { p } = ensureLocalParticipant();
+      p.points += 100;
+      me().ch += 25;
+      me().power += 35;
+      state.tournament.sponsorClaim = { answer, ts: new Date().toISOString() };
+      addXp(20);
+      toast(`Sponsorlu Derbi (${answer}): +100 TP, +25 CH, +35 GP · Kasa +$0.0275 net kâr!`);
+      render();
+    }
+
+    document.getElementById('chkDerby2x').addEventListener('change', () => renderTournamentTab());
+
+    document.getElementById('btnTournOpenSponsor').addEventListener('click', () => {
+      document.getElementById('btnOpenSponsor').click();
+    });
+
+    document.getElementById('btnJoinTournament').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/tournaments/join', { userId: API_USER_ID });
+        state.serverTournament = res.overview;
+        toast(res.alreadyJoined ? 'Turnuvada zaten yerini aldın!' : 'Turnuvaya ücretsiz katıldın: +25 GP hesabına eklendi!');
+        await syncFromServer();
+        return;
+      }
+      const { created } = ensureLocalParticipant();
+      if (!created) {
+        toast('Turnuvada zaten yerini aldın!');
+        return;
+      }
+      me().power += 25;
+      addXp(15);
+      toast('Turnuvaya ücretsiz katıldın: +25 GP hesabına eklendi!');
+      render();
+    });
+
+    document.getElementById('btnTournamentCopyInvite').addEventListener('click', async () => {
+      const code = `BS-${API_USER_ID.toUpperCase()}-DERBY`;
+      const link = `${window.location.origin}${window.location.pathname}?ref=${code}&tab=turnuva`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(link);
+        }
+      } catch {}
+      toast(`Derbi davet linki kopyalandı (${code}) — her katılımda +120 TP + 80 GP + 20 CH!`);
+    });
+
+    document.getElementById('btnTournamentSimInvite').addEventListener('click', async () => {
+      if (apiConnected) {
+        const res = await apiPost('/api/tournaments/invite', { userId: API_USER_ID });
+        if (!res.ok) { toast(res.reason || 'Davet eklenemedi.'); return; }
+        state.serverTournament = res.overview;
+        addXp(25);
+        toast(`Derbi daveti (API): +${res.pointsEarned} TP, +${res.gainedPower} GP, +${res.gainedCh} CH!`);
+        await syncFromServer();
+        return;
+      }
+      const { p } = ensureLocalParticipant();
+      p.points += 120;
+      p.invitesCount += 1;
+      me().refs += 1;
+      me().power += 80;
+      me().ch += 20;
+      addXp(25);
+      toast('Yeni derbi daveti kaydedildi: +120 TP, +80 GP, +20 CH ve %25 gelir ortaklığı!');
+      render();
     });
 
     addRevenue('b2b_sponsor', 40.0);

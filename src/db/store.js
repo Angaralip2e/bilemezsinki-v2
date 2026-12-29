@@ -107,6 +107,69 @@ export function createSystemStore() {
         ts: new Date(Date.now() - 4 * 86400000).toISOString()
       }
     ],
+    tournament: {
+      id: 't_weekly_derby',
+      title: 'Haftalık Büyük Derbi & Kripto Turnuvası',
+      subtitle: 'Ücretsiz katıl, derbi tahminleriyle turnuva puanı (TP) topla, sponsorlu havuzdan CH & Sanal KP kazan.',
+      entryFeeLabel: 'Ücretsiz (0 TL)',
+      prizeSummary: '5.000 CH + 1.500 Sanal KP + Dijital Kodlar',
+      sponsorSlotLabel: 'Markalı Turnuva Slotu · $300 / 6.000 Doğrulanmış Aksiyon',
+      endsAt: new Date(Date.now() + (3 * 86400 + 14 * 3600 + 22 * 60) * 1000).toISOString(),
+      derbies: [
+        {
+          id: 'derby_fb_gs',
+          league: 'Süper Lig Derbisi',
+          title: 'Galatasaray — Fenerbahçe',
+          closesAt: new Date(Date.now() + (2 * 3600 + 15 * 60) * 1000).toISOString(),
+          basePoints: 180,
+          options: [
+            { key: 'MS 1', odds: 2.05, votes: 46 },
+            { key: 'X', odds: 3.60, votes: 22 },
+            { key: 'MS 2', odds: 3.10, votes: 32 },
+            { key: 'KG Var', odds: 1.55, votes: 54 }
+          ]
+        },
+        {
+          id: 'derby_ucl',
+          league: 'Şampiyonlar Ligi Gecesi',
+          title: 'Real Madrid — Bayern Münih',
+          closesAt: new Date(Date.now() + (5 * 3600 + 40 * 60) * 1000).toISOString(),
+          basePoints: 160,
+          options: [
+            { key: 'MS 1', odds: 2.10, votes: 51 },
+            { key: '2.5 Üst', odds: 1.68, votes: 39 },
+            { key: 'MS 2', odds: 2.95, votes: 20 }
+          ]
+        },
+        {
+          id: 'derby_btc_close',
+          league: 'Kripto Özel Derbi',
+          title: 'BTC Haftalık Kapanış $95.000 Üstü mü?',
+          closesAt: new Date(Date.now() + (1 * 3600 + 5 * 60) * 1000).toISOString(),
+          basePoints: 200,
+          options: [
+            { key: 'ÜSTÜ', odds: 2.15, votes: 64 },
+            { key: 'ALTI', odds: 1.72, votes: 36 }
+          ]
+        }
+      ],
+      sponsorQuestion: {
+        id: 'sq_derby_first_goal',
+        prompt: 'Haftanın Derbisinde İlk Gol Hangi Yarıda Gelir?',
+        options: ['İlk Yarı', 'İkinci Yarı', 'Gol Olmaz'],
+        rewardTp: 100,
+        rewardCh: 25,
+        cpvaUsd: 0.05
+      },
+      participants: [
+        { userId: 'u_pro1', username: 'GoaldirMaster', points: 640, picksCount: 3, invitesCount: 2, joinedAt: nowIso },
+        { userId: 'u_pro2', username: 'BTC_Kahini', points: 520, picksCount: 2, invitesCount: 1, joinedAt: nowIso },
+        { userId: 'u_r3', username: 'AnatolianBets', points: 360, picksCount: 2, invitesCount: 0, joinedAt: nowIso },
+        { userId: 'u_derby4', username: 'DerbiAvcisi', points: 240, picksCount: 1, invitesCount: 1, joinedAt: nowIso }
+      ],
+      userPicks: {},
+      sponsorClaims: {}
+    },
     ledgers: {
       revenue: [],
       power: [],

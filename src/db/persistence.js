@@ -20,6 +20,7 @@ export function saveStoreSnapshot(store, filePath) {
     users: Array.from(store.users.entries()),
     copyCoupons: store.copyCoupons || [],
     userCoupons: store.userCoupons || [],
+    tournament: store.tournament || null,
     referrals: store.referrals || [],
     ledgers: store.ledgers
   };
@@ -42,6 +43,7 @@ export function loadStoreSnapshot(store, filePath) {
     if (Array.isArray(raw.users)) store.users = new Map(raw.users);
     if (Array.isArray(raw.copyCoupons)) store.copyCoupons = raw.copyCoupons;
     if (Array.isArray(raw.userCoupons)) store.userCoupons = raw.userCoupons;
+    if (raw.tournament) store.tournament = raw.tournament;
     if (Array.isArray(raw.referrals)) store.referrals = raw.referrals;
     if (raw.ledgers) store.ledgers = { ...store.ledgers, ...raw.ledgers };
     return true;
