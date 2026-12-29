@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/admin/
+Disallow: /sso/
+Disallow: /sponsor-rapor
+
+Sitemap: https://bilemezsinki.com/sitemap.xml

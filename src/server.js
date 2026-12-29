@@ -128,6 +128,11 @@ import {
   processToroxGetPostback
 } from './services/offerwallProviderAdapters.js';
 import { fetchLiveSportsBulletin } from './services/sportsFeedAdapter.js';
+import {
+  getLegalDocument,
+  listLegalDocuments,
+  renderLegalPageHtml
+} from './services/legalPagesService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_INDEX = path.resolve(__dirname, '../public/index.html');
@@ -431,6 +436,37 @@ export function createAddonServer({
         }
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS });
         res.end(renderSponsorReportHtml(found.report));
+        return;
+      }
+
+      if (req.method === 'GET' && url.pathname === '/robots.txt') {
+        const robotsPath = path.resolve(__dirname, '../public/robots.txt');
+        if (fs.existsSync(robotsPath)) {
+          res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+          res.end(fs.readFileSync(robotsPath, 'utf8'));
+          return;
+        }
+      }
+
+      if (req.method === 'GET' && url.pathname === '/sitemap.xml') {
+        const sitemapPath = path.resolve(__dirname, '../public/sitemap.xml');
+        if (fs.existsSync(sitemapPath)) {
+          res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', ...SECURITY_HEADERS });
+          res.end(fs.readFileSync(sitemapPath, 'utf8'));
+          return;
+        }
+      }
+
+      if (req.method === 'GET' && url.pathname.startsWith('/yasal/')) {
+        const slug = url.pathname.slice('/yasal/'.length).replace(/\/+$/, '');
+        const doc = getLegalDocument(slug);
+        if (!doc) {
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', ...SECURITY_HEADERS });
+          res.end('<!DOCTYPE html><html lang="tr"><body style="background:#0a0d12;color:#f1f5f9;font-family:sans-serif;padding:40px;text-align:center;"><h2>Yasal Belge Bulunamadı</h2><p>İstenen sayfa mevcut değil. <a href="/" style="color:#5eead4;">Ana sayfaya dön</a></p></body></html>');
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...SECURITY_HEADERS });
+        res.end(renderLegalPageHtml(doc));
         return;
       }
 
@@ -1294,6 +1330,17 @@ export function createAddonServer({
         const token = url.searchParams.get('token') || '';
         const found = getSponsorReportByToken(store, token);
         return sendJson(res, found.ok ? 200 : 404, found, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/legal') {
+        return sendJson(res, 200, { ok: true, documents: listLegalDocuments() }, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname.startsWith('/api/legal/')) {
+        const slug = url.pathname.slice('/api/legal/'.length).replace(/\/+$/, '');
+        const doc = getLegalDocument(slug);
+        if (!doc) return sendJson(res, 404, { ok: false, reason: 'Yasal belge bulunamadı.' }, {}, req);
+        return sendJson(res, 200, { ok: true, document: doc }, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/user/holds') {
