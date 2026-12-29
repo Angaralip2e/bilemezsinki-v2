@@ -202,6 +202,9 @@ export function getUserProfile(store, userId = 'u_demo') {
       badges,
       unlockedBadgeCount,
       totalBadgeCount: badges.length,
+      ownedCosmetics: Array.isArray(user.ownedCosmetics) ? [...user.ownedCosmetics] : [],
+      equippedCosmetics: user.equippedCosmetics || { frame: null, nameColor: null, title: null },
+      signalUnlockedUntil: user.signalUnlockedUntil || 0,
       coupons: userCoupons.slice(0, 30)
     }
   };

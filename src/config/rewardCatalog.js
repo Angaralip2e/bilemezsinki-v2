@@ -73,6 +73,64 @@ export const BILEMEZSINKI_REWARD_CATALOG = [
     supplierCostUsd: 3.50,
     minGrossRevenueBackedUsd: 14.00,
     delivery: 'ANINDA_KOD'
+  },
+  {
+    id: 'daily_mini_raffle',
+    category: 'giveaway',
+    title: 'Günlük Mini E-Pin Çekilişi Bileti',
+    costCh: 25,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'CEKILIS_BILETI'
+  },
+  {
+    id: 'cos_frame_teal',
+    category: 'cosmetic',
+    cosmeticSlot: 'frame',
+    cosmeticValue: 'teal',
+    title: 'Zümrüt Neon Profil Çerçevesi',
+    costCh: 250,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'ANINDA_KOZMETIK'
+  },
+  {
+    id: 'cos_frame_gold',
+    category: 'cosmetic',
+    cosmeticSlot: 'frame',
+    cosmeticValue: 'gold',
+    title: 'Altın Arena Profil Çerçevesi',
+    costCh: 350,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'ANINDA_KOZMETIK'
+  },
+  {
+    id: 'cos_name_gold',
+    category: 'cosmetic',
+    cosmeticSlot: 'nameColor',
+    cosmeticValue: 'gold',
+    title: 'Altın Oyuncu İsmi Rengi',
+    costCh: 300,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'ANINDA_KOZMETIK'
+  },
+  {
+    id: 'cos_title_kahin',
+    category: 'cosmetic',
+    cosmeticSlot: 'title',
+    cosmeticValue: 'Derbi Kahini',
+    title: 'Özel Unvan: Derbi Kahini',
+    costCh: 450,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'ANINDA_KOZMETIK'
   }
 ];
 

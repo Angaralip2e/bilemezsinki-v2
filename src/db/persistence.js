@@ -34,6 +34,10 @@ export function serializeStoreState(store) {
     },
     referrals: store.referrals || [],
     legacyImportLog: Array.isArray(store.legacyImportLog) ? store.legacyImportLog.slice(0, 50) : [],
+    cpaClicks: Array.isArray(store.cpaClicks) ? store.cpaClicks.slice(0, 500) : [],
+    sponsorCampaigns: store.sponsorCampaigns instanceof Map
+      ? Array.from(store.sponsorCampaigns.entries()).map(([k, c]) => [k, { ...c, uniqueUsers: Array.from(c.uniqueUsers || []) }])
+      : [],
     ledgers: store.ledgers
   };
 }
@@ -77,6 +81,15 @@ export function hydrateStoreState(store, raw) {
   }
   if (Array.isArray(raw.referrals)) store.referrals = raw.referrals;
   if (Array.isArray(raw.legacyImportLog)) store.legacyImportLog = raw.legacyImportLog;
+  if (Array.isArray(raw.cpaClicks)) store.cpaClicks = raw.cpaClicks;
+  if (Array.isArray(raw.sponsorCampaigns)) {
+    store.sponsorCampaigns = new Map(
+      raw.sponsorCampaigns.map(([k, c]) => [
+        k,
+        { ...c, uniqueUsers: new Set(Array.isArray(c?.uniqueUsers) ? c.uniqueUsers : []) }
+      ])
+    );
+  }
   if (raw.ledgers) store.ledgers = { ...store.ledgers, ...raw.ledgers };
   return true;
 }

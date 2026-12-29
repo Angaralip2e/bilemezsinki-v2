@@ -20,8 +20,8 @@ import {
   playAndSettleCryptoRound,
   processCouponSettledEvent
 } from './services/engagementService.js';
-import { BILEMEZSINKI_REWARD_CATALOG } from './config/rewardCatalog.js';
-import { redeemCatalogReward } from './services/shopRedeemService.js';
+import { BILEMEZSINKI_REWARD_CATALOG, getRewardById } from './config/rewardCatalog.js';
+import { equipUserCosmetic, redeemCatalogReward } from './services/shopRedeemService.js';
 import { fetchCryptoKlines, fetchLiveCryptoPrices } from './services/marketFeedService.js';
 import {
   appendAuditLog,
@@ -32,17 +32,27 @@ import {
 import { processOfferwallPostback } from './services/offerwallPostbackService.js';
 import {
   activateStreakFreeze,
+  claimVideoRaffleTicket,
   convertVirtualKpToCh,
   getClanWarStandings,
   registerPartnerReferral,
-  spinDailyWheel
+  spinDailyWheel,
+  unlockCryptoSignalByVideo
 } from './services/growthService.js';
 import {
   createSponsorCampaign,
   getPublicMediaKit,
   getSponsorReport,
+  getSponsorReportByToken,
+  renderSponsorReportHtml,
   trackSponsorInteraction
 } from './services/brandSponsorService.js';
+import {
+  createCpaOutboundClick,
+  getGeoSortedCpaOffers,
+  processCpaConversionPostback,
+  resolveGeoProfile
+} from './services/cpaAffiliateService.js';
 import {
   consumeDailyQuota,
   getUserQuotaStatus,
@@ -202,6 +212,7 @@ export function createAddonServer({
   bitlabsSecret = process.env.BITLABS_SECRET || '',
   cpxSecret = process.env.CPX_SECRET || '',
   toroxSecret = process.env.TOROX_SECRET || '',
+  cpaSecret = process.env.CPA_SECRET || offerwallSecret,
   sportsApiKey = process.env.SPORTS_API_KEY || '',
   sportsFeedUrl = process.env.SPORTS_FEED_URL || '',
   sportsFetch = globalThis.fetch,
@@ -224,7 +235,7 @@ export function createAddonServer({
     return {
       'Access-Control-Allow-Origin': allowOrigin,
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Device-Fingerprint, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-Admin-Key'
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Device-Fingerprint, X-Bilemezsinki-Signature, X-Offerwall-Signature, X-CPA-Signature, X-Admin-Key'
     };
   };
   const sendJson = (res, statusCode, payload, extraHeaders = {}, req = null) => {
@@ -390,6 +401,37 @@ export function createAddonServer({
           return;
         }
         return sendJson(res, 200, { ok: true, service: 'Bilemezsinki 2.0 API' });
+      }
+
+      if (req.method === 'GET' && url.pathname === '/manifest.json') {
+        const mfPath = path.resolve(__dirname, '../public/manifest.json');
+        if (fs.existsSync(mfPath)) {
+          res.writeHead(200, { 'Content-Type': 'application/manifest+json; charset=utf-8', ...SECURITY_HEADERS });
+          res.end(fs.readFileSync(mfPath, 'utf8'));
+          return;
+        }
+      }
+
+      if (req.method === 'GET' && url.pathname === '/sw.js') {
+        const swPath = path.resolve(__dirname, '../public/sw.js');
+        if (fs.existsSync(swPath)) {
+          res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache', ...SECURITY_HEADERS });
+          res.end(fs.readFileSync(swPath, 'utf8'));
+          return;
+        }
+      }
+
+      if (req.method === 'GET' && url.pathname === '/sponsor-rapor') {
+        const token = url.searchParams.get('token') || '';
+        const found = getSponsorReportByToken(store, token);
+        if (!found.ok) {
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS });
+          res.end('<!DOCTYPE html><html lang="tr"><body style="background:#0a0d12;color:#f1f5f9;font-family:sans-serif;padding:40px;text-align:center;"><h2>Sponsor Raporu Bulunamadı</h2><p>Rapor bağlantısı geçersiz veya süresi dolmuş.</p></body></html>');
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS });
+        res.end(renderSponsorReportHtml(found.report));
+        return;
       }
 
       if (req.method === 'GET' && url.pathname.startsWith('/assets/')) {
@@ -1134,7 +1176,9 @@ export function createAddonServer({
           fetchImpl: turnstileFetch
         });
         if (!turn.ok) return sendJson(res, 403, { ok: false, reason: turn.reason }, {}, req);
-        if (strictSecurity && json.rewardId !== 'raffle_ticket' && evaluateUserTrustScore(store, actor.userId).score < 40) {
+        const rewardMeta = getRewardById(json.rewardId);
+        const isZeroCostBurn = rewardMeta && (rewardMeta.category === 'giveaway' || rewardMeta.category === 'cosmetic');
+        if (strictSecurity && !isZeroCostBurn && evaluateUserTrustScore(store, actor.userId).score < 40) {
           return sendJson(res, 403, { ok: false, reason: 'Güven skoru yetersiz (çoklu hesap / bot koruması).' }, {}, req);
         }
         const result = redeemCatalogReward(store, { ...json, userId: actor.userId });
@@ -1149,6 +1193,107 @@ export function createAddonServer({
           persist();
         }
         return sendJson(res, result.ok ? 200 : 400, result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/user/cosmetics/equip') {
+        const { json } = await readJsonBody(req);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const result = equipUserCosmetic(store, { userId: actor.userId, rewardId: json.rewardId });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : 400, result, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/geo/profile') {
+        const country = url.searchParams.get('country') || req.headers['cf-ipcountry'] || 'TR';
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, {
+          ok: true,
+          profile: resolveGeoProfile(country),
+          ...getGeoSortedCpaOffers(store, { country, userId: uid })
+        }, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/cpa/offers') {
+        const country = url.searchParams.get('country') || req.headers['cf-ipcountry'] || 'TR';
+        const uid = url.searchParams.get('userId') || 'u_demo';
+        return sendJson(res, 200, getGeoSortedCpaOffers(store, { country, userId: uid }), {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/cpa/click') {
+        const { json } = await readJsonBody(req);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        const country = json.country || req.headers['cf-ipcountry'] || 'TR';
+        const result = createCpaOutboundClick(store, { userId: actor.userId, offerId: json.offerId, country });
+        if (result.ok) persist();
+        return sendJson(res, result.ok ? 200 : (result.statusCode || 400), result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/postback/cpa') {
+        const { raw, json } = await readJsonBody(req);
+        const sig = req.headers['x-cpa-signature'];
+        const result = processCpaConversionPostback(store, {
+          rawBody: raw,
+          signature: sig,
+          secret: cpaSecret,
+          payload: json
+        });
+        if (result.ok) persist();
+        return sendJson(res, result.statusCode || 200, result, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/unlock-signal') {
+        const { json } = await readJsonBody(req);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        if (adSsvSecret) {
+          const adCheck = verifyRewardedAdProof(store, {
+            proofToken: json.adProofToken || json.adProof || json.proofToken || '',
+            userId: actor.userId,
+            action: 'unlock_signal',
+            secret: adSsvSecret
+          });
+          if (!adCheck.ok) return sendJson(res, 403, adCheck, {}, req);
+        }
+        const q = consumeDailyQuota(store, { userId: actor.userId, action: 'video' });
+        if (!q.ok) return sendJson(res, 429, q, {}, req);
+        const result = unlockCryptoSignalByVideo(store, {
+          eventId: json.eventId,
+          userId: actor.userId,
+          symbol: json.symbol || 'BTC'
+        });
+        persist();
+        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) }, {}, req);
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/growth/video-raffle') {
+        const { json } = await readJsonBody(req);
+        const actor = requireUserActor(req, json.userId || 'u_demo');
+        if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
+        if (adSsvSecret) {
+          const adCheck = verifyRewardedAdProof(store, {
+            proofToken: json.adProofToken || json.adProof || json.proofToken || '',
+            userId: actor.userId,
+            action: 'video_raffle',
+            secret: adSsvSecret
+          });
+          if (!adCheck.ok) return sendJson(res, 403, adCheck, {}, req);
+        }
+        const q = consumeDailyQuota(store, { userId: actor.userId, action: 'video' });
+        if (!q.ok) return sendJson(res, 429, q, {}, req);
+        const result = claimVideoRaffleTicket(store, {
+          eventId: json.eventId,
+          userId: actor.userId
+        });
+        persist();
+        return sendJson(res, 200, { ...result, quota: q, treasury: getTreasurySummary(store) }, {}, req);
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/sponsors/public-report') {
+        const token = url.searchParams.get('token') || '';
+        const found = getSponsorReportByToken(store, token);
+        return sendJson(res, found.ok ? 200 : 404, found, {}, req);
       }
 
       if (req.method === 'GET' && url.pathname === '/api/user/holds') {

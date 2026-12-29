@@ -196,6 +196,8 @@ export function createSystemStore() {
       u_demo: { pendingCh: 18, totalClaimedCh: 45, activeInvitedActions: 14, lastUpdatedAt: nowIso }
     },
     legacyImportLog: [],
+    cpaClicks: [],
+    sponsorCampaigns: new Map(),
     ledgers: {
       revenue: [],
       power: [],
@@ -213,7 +215,15 @@ export function createSystemStore() {
   ];
 
   for (const u of seedUsers) {
-    store.users.set(u.id, { ...u, shields: 1, turboCharges: 1, referrals: 2 });
+    store.users.set(u.id, {
+      ...u,
+      shields: 1,
+      turboCharges: 1,
+      referrals: 2,
+      ownedCosmetics: [],
+      equippedCosmetics: { frame: null, nameColor: null, title: null },
+      signalUnlockedUntil: 0
+    });
   }
 
   return store;
@@ -235,7 +245,10 @@ export function ensureUser(store, userId, username = 'Oyuncu') {
       lastActiveAt: new Date().toISOString(),
       shields: 0,
       turboCharges: 0,
-      referrals: 0
+      referrals: 0,
+      ownedCosmetics: [],
+      equippedCosmetics: { frame: null, nameColor: null, title: null },
+      signalUnlockedUntil: 0
     });
   }
   return store.users.get(userId);

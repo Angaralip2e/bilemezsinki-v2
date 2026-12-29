@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BİLEMEZSİNKİ 2.0 — Tahmin Et, CH &amp; KP Kazan</title>
   <link rel="icon" type="image/jpeg" href="./assets/bilemezsinki-icon.jpg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0d9488" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -184,6 +186,14 @@
     </div>
   </div>
 
+  <!-- ADBLOCK NAZİK KALKANI (REKLAM GELİRİ KORUMASI) -->
+  <div id="adBlockBanner" class="hidden bg-amber-500/15 border-b border-amber-400/35 px-4 py-2 text-xs text-amber-200">
+    <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><strong>Reklam Engelleyici Algılandı:</strong> Ücretsiz ödüller reklam gelirinden ödenir. Video/Çark ödülleri için engelleyiciyi kapat veya <strong>Yüksek CPA Partner Görevlerini</strong> kullan.</span>
+      <button id="btnRecheckAdBlock" type="button" class="px-3 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 font-semibold cursor-pointer transition">Tekrar Kontrol Et</button>
+    </div>
+  </div>
+
   <!-- ÜST NAVBAR (TEMİZ, DENGELİ, PROFESYONEL) -->
   <header class="bg-[#101426]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-20">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -225,6 +235,15 @@
 
         <button id="btnOpenSponsor" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 hover:border-slate-500 font-medium cursor-pointer transition">
           Sponsor Ol
+        </button>
+        <button id="btnLangSwitch" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-cyan-300 hover:border-cyan-400 font-mono font-semibold cursor-pointer transition" title="TR / EN Dil Değiştir">
+          TR / EN
+        </button>
+        <button id="btnPwaInstall" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-emerald-300 hover:border-emerald-400 font-medium cursor-pointer transition whitespace-nowrap" title="Uygulama olarak telefona kur">
+          Uygulama Kur
+        </button>
+        <button id="btnEnablePush" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition whitespace-nowrap" title="Derbi ve blok hatırlatmaları">
+          Bildirim
         </button>
         <button id="btnModeSwitch" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition" title="Hızlı Test Modu ile Gerçek Kural Modu arasında geç">
           Mod: Hızlı Test
@@ -653,6 +672,27 @@
           </div>
         </div>
 
+        <!-- YÜKSEK CPA PARTNER DUVARI & BÖLGE (GEO) GELİR YÖNLENDİRİCİ -->
+        <div class="bg-[#12172b] border border-emerald-500/35 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-emerald-300">Özel Yüksek CPA Partner Görevleri ($6.50 – $32 Brüt)</h2>
+              <p class="text-xs text-slate-400">Onaylı partner aksiyonları (<strong>clickId</strong> takipli, 14–30g Hold, <strong>%60 net kasa kârı</strong>). Üçüncü parti marka logosu içermez.</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span id="geoTierBadge" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 font-mono text-cyan-300">TR · 1.0× eCPM</span>
+              <select id="geoRegionSelect" class="px-2 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-xs text-slate-200 font-mono cursor-pointer">
+                <option value="TR" selected>TR (Bölgesel)</option>
+                <option value="DE">DE / EU (Tier-1)</option>
+                <option value="RS">RS (Sırbistan)</option>
+                <option value="US">US / UK (Tier-1)</option>
+              </select>
+            </div>
+          </div>
+          <div id="geoProviderOrder" class="text-[11px] font-mono text-slate-400">Önerilen Offerwall Sıralaması: CPXResearch → Torox → BitLabs</div>
+          <div id="cpaOffersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
+        </div>
+
         <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -695,12 +735,20 @@
               <div class="absolute inset-0 bg-gradient-to-t from-[#11161f]/90 via-transparent to-black/25"></div>
               <span id="raffleTicketBadge" class="absolute top-3 right-3 text-xs font-mono px-2.5 py-0.5 rounded-md bg-black/70 backdrop-blur border border-teal-500/40 text-cyan-300 font-semibold">Biletin: 1</span>
             </div>
-            <div class="p-4 space-y-3">
-              <h3 class="text-sm font-bold text-white">🎟️ Haftalık Büyük Çekiliş</h3>
-              <p class="text-xs text-slate-400">50 CH yakarak haftalık büyük ödül havuzuna bilet al (CH yakımı kasa yükünü düşürür).</p>
-              <button id="btnBuyRaffle" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold transition cursor-pointer">
-                50 CH ile Çekiliş Bileti Al
+            <div class="p-4 space-y-2">
+              <h3 class="text-sm font-bold text-white">🎟️ Çekiliş Merkezi (Haftalık &amp; Günlük Mini)</h3>
+              <p class="text-xs text-slate-400">CH yakarak veya kısa video izleyerek bilet kazan ($0 kasa ek maliyeti).</p>
+              <button id="btnBuyRaffle" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold transition cursor-pointer">
+                50 CH ile Haftalık Bilet Al
               </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnBuyMiniRaffle" type="button" class="py-2 px-2 rounded-xl bg-[#0e1324] hover:bg-slate-800 border border-cyan-500/35 text-cyan-300 text-[11px] font-semibold transition cursor-pointer">
+                  25 CH Mini Bilet
+                </button>
+                <button id="btnVideoRaffle" type="button" class="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-semibold transition cursor-pointer">
+                  Video → +1 Bilet
+                </button>
+              </div>
             </div>
           </div>
 
@@ -869,12 +917,13 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
             <div id="shopFilterBar" class="flex flex-wrap gap-1.5 text-[11px]">
-              <button type="button" data-sfilter="ALL" class="sfilter-btn px-3 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Tümü (6)</button>
+              <button type="button" data-sfilter="ALL" class="sfilter-btn px-3 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Tümü (11)</button>
               <button type="button" data-sfilter="epin" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Oyun E-Pin</button>
               <button type="button" data-sfilter="gift" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Hediye &amp; Yayın</button>
+              <button type="button" data-sfilter="cosmetic" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-cyan-300 hover:border-cyan-400 font-medium cursor-pointer transition">Kozmetik ($0)</button>
               <button type="button" data-sfilter="special" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Çekiliş &amp; PRO</button>
             </div>
-            <span id="shopVisibleCount" class="text-[11px] font-mono text-slate-400">6 ürün</span>
+            <span id="shopVisibleCount" class="text-[11px] font-mono text-slate-400">11 ürün</span>
           </div>
         </div>
         <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
@@ -897,12 +946,13 @@
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4 min-w-0">
               <div class="relative shrink-0">
-                <img src="./assets/bilemezsinki-icon.jpg" alt="Profil" class="w-16 h-16 rounded-2xl object-cover border-2 border-teal-400/45 shadow-lg" />
+                <img id="profAvatarImg" src="./assets/bilemezsinki-icon.jpg" alt="Profil" class="w-16 h-16 rounded-2xl object-cover border-2 border-teal-400/45 shadow-lg" />
                 <span id="profRankPill" class="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full bg-slate-900/90 border border-teal-400/40 text-[10px] font-mono font-bold text-cyan-300">#4</span>
               </div>
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h2 id="profUsername" class="text-lg sm:text-xl font-extrabold text-white truncate">Sen</h2>
+                  <span id="profCosmeticTitle" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-bold text-amber-300"></span>
                   <span id="profProBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-300">PRO</span>
                   <span id="profKycBadge" class="px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-600 text-[10px] font-semibold text-slate-300">+18 KYC Bekliyor</span>
                   <span id="profActivityBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-semibold text-emerald-400">%100 Aktif</span>
@@ -1524,6 +1574,10 @@
         <button id="btnSendSponsorLead" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold hover:opacity-95 cursor-pointer">
           Sponsorluk Başvurusu Gönder
         </button>
+        <button id="btnCreateDemoSponsorReport" type="button" class="w-full py-2 rounded-xl bg-[#0e1324] hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-semibold cursor-pointer transition">
+          Canlı Sponsor Rapor Örneğini Oluştur &amp; Aç
+        </button>
+        <div id="demoSponsorReportOut" class="hidden p-2.5 rounded-xl bg-[#0e1324] border border-teal-500/35 text-[11px] font-mono text-slate-200"></div>
       </div>
     </div>
   </div>
@@ -1683,13 +1737,17 @@
           <div class="text-[10px] text-slate-500 font-mono pt-0.5">Seçili zaman dilimi</div>
         </div>
 
-        <div class="p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
+        <div class="relative overflow-hidden p-3 rounded-xl bg-[#0e1324] border border-slate-800 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] text-slate-400">Teknik Özet</span>
             <span id="caSignalScore" class="text-[10px] font-mono text-slate-400">50/100</span>
           </div>
           <div id="caSignalBadge" class="inline-flex px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono bg-slate-800 text-slate-200">NÖTR</div>
           <div id="caSentimentText" class="text-[10px] text-slate-400">Boğa / Ayı dengesi</div>
+          <div id="caSignalLockOverlay" class="absolute inset-0 bg-[#0b0f1a]/92 backdrop-blur-sm flex flex-col items-center justify-center p-2 text-center gap-1.5">
+            <span class="text-[10px] font-semibold text-amber-300">Kilitli Teknik Sinyal</span>
+            <button id="btnUnlockSignal" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[10px] font-semibold cursor-pointer transition">Video → 15 Dk Aç</button>
+          </div>
         </div>
       </div>
 
@@ -1849,6 +1907,11 @@
         { id: 'steam', cat: 'gift', title: 'Steam $5 Kodu', mode: 'ch', price: 6250, supplierCostUsd: 5.00, tag: 'Anında Dijital Kod · 4× Kasa Korumalı' },
         { id: 'media', cat: 'gift', title: 'Dijital Yayın & Müzik 1 Ay', mode: 'ch', price: 4400, supplierCostUsd: 3.50, tag: 'Anında Hediye Kodu · 4× Kasa Korumalı' },
         { id: 'tkt', cat: 'special', title: 'Haftalık Çekiliş Bileti', mode: 'ch', price: 50, supplierCostUsd: 0, tag: 'CH Yakımı ($0 Maliyet)' },
+        { id: 'mini_tkt', cat: 'special', title: 'Günlük Mini E-Pin Çekilişi', mode: 'ch', price: 25, supplierCostUsd: 0, tag: 'Hızlı CH Yakımı ($0 Maliyet)' },
+        { id: 'cos_frame_teal', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'teal', title: 'Zümrüt Neon Çerçeve', mode: 'ch', price: 250, supplierCostUsd: 0, tag: 'Profil & Sıralama Kozmetiği ($0 Maliyet)' },
+        { id: 'cos_frame_gold', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'gold', title: 'Altın Arena Çerçevesi', mode: 'ch', price: 350, supplierCostUsd: 0, tag: 'Profil & Sıralama Kozmetiği ($0 Maliyet)' },
+        { id: 'cos_name_gold', cat: 'cosmetic', cosmeticSlot: 'nameColor', cosmeticValue: 'gold', title: 'Altın İsim Rengi', mode: 'ch', price: 300, supplierCostUsd: 0, tag: 'Sıralamada Öne Çık ($0 Maliyet)' },
+        { id: 'cos_title_kahin', cat: 'cosmetic', cosmeticSlot: 'title', cosmeticValue: 'Derbi Kahini', title: 'Unvan: Derbi Kahini', mode: 'ch', price: 450, supplierCostUsd: 0, tag: 'Özel Profil Unvanı ($0 Maliyet)' },
         { id: 'kp_pack', cat: 'special', title: 'Özel PRO Rozet & 500 CH', mode: 'kp', price: 100, supplierCostUsd: 0, tag: 'Sanal KP Mağaza Paketi' }
       ]
     };
@@ -2564,14 +2627,19 @@
 
       // Sıralama & Klanlar
       const medals = ['🥇', '🥈', '🥉'];
-      document.getElementById('rankTable').innerHTML = ranked.map(r => `
+      document.getElementById('rankTable').innerHTML = ranked.map(r => {
+        const eq = (r.isMe ? state.equippedCosmetics : r.equippedCosmetics) || {};
+        const nameCls = eq.nameColor === 'gold' ? 'text-amber-300 font-bold' : '';
+        const titleBadge = eq.title ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-[9px] font-mono text-amber-300">${escapeHtml(eq.title)}</span>` : '';
+        return `
         <tr class="border-b border-slate-800/70 ${r.isMe ? 'bg-teal-500/10 text-cyan-300 font-semibold' : 'text-slate-300'}">
           <td class="py-2.5 pl-1.5">${medals[r.rank - 1] || `#${r.rank}`}</td>
-          <td class="py-2.5 font-sans">${r.name}</td>
+          <td class="py-2.5 font-sans"><span class="${nameCls}">${escapeHtml(r.name)}</span>${titleBadge}</td>
           <td class="py-2.5 text-right">${r.power} GP</td>
           <td class="py-2.5 pr-1.5 text-right">${r.share.toFixed(1)}%</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       document.getElementById('clanList').innerHTML = state.clans.map((cln, idx) => `
         <div class="p-3 rounded-xl bg-[#0e1324] border ${cln.mine ? 'border-teal-500/40' : 'border-slate-800'} flex justify-between items-center">
@@ -2583,19 +2651,25 @@
         </div>
       `).join('');
 
-      // Mağaza (Projeye Özel Tasarlanmış 6 Ürünlü Filtrelenebilir Dijital Katalog)
+      // Mağaza (11 Ürünlü Filtrelenebilir Dijital + Kozmetik CH Yakım Kataloğu)
       const SHOP_IMAGES = {
         vp: './assets/shop-gaming-pin.svg',
         uc: './assets/shop-mobile-uc.svg',
         steam: './assets/shop-steam-card.svg',
         media: './assets/shop-digital-gift.svg',
         tkt: './assets/shop-raffle-ticket.svg',
+        mini_tkt: './assets/shop-raffle-ticket.svg',
+        cos_frame_teal: './assets/shop-pro-badge.svg',
+        cos_frame_gold: './assets/shop-pro-badge.svg',
+        cos_name_gold: './assets/shop-pro-badge.svg',
+        cos_title_kahin: './assets/shop-pro-badge.svg',
         kp_pack: './assets/shop-pro-badge.svg',
         pro: './assets/shop-pro-badge.svg'
       };
       const SHOP_CAT_LABELS = {
         epin: 'Oyun E-Pin',
         gift: 'Hediye & Yayın',
+        cosmetic: 'Kozmetik ($0)',
         special: 'Çekiliş & PRO'
       };
       document.querySelectorAll('.sfilter-btn').forEach(btn => {
@@ -2618,11 +2692,17 @@
         const catLabel = SHOP_CAT_LABELS[item.cat] || (item.mode === 'ch' ? 'Dijital Kod' : 'Sanal KP Paketi');
         const rewardId = SHOP_TO_REWARD_ID[item.id] || null;
         const isEpin = item.supplierCostUsd > 0 && rewardId;
+        const isCosmetic = item.cat === 'cosmetic';
+        const ownedCos = isCosmetic && (state.ownedCosmetics || []).includes(item.id);
+        const equippedCos = isCosmetic && (state.equippedCosmetics || {})[item.cosmeticSlot] === item.cosmeticValue;
         const stockCount = isEpin ? getClientStockCount(rewardId) : null;
         const outOfStock = isEpin && stockCount < 1;
         const stockBadge = isEpin
           ? `<span class="absolute bottom-2.5 left-3 text-[10px] font-mono px-2 py-0.5 rounded-md bg-black/75 backdrop-blur border ${outOfStock ? 'border-rose-500/50 text-rose-400' : 'border-emerald-500/40 text-emerald-400'} font-semibold">${outOfStock ? 'Stok Tükendi' : `Stok: ${stockCount} kod`}</span>`
-          : '';
+          : (ownedCos ? `<span class="absolute bottom-2.5 left-3 text-[10px] font-mono px-2 py-0.5 rounded-md bg-black/75 backdrop-blur border ${equippedCos ? 'border-amber-400/50 text-amber-300' : 'border-slate-600 text-slate-300'} font-semibold">${equippedCos ? 'Takılı ✓' : 'Sahipsin'}</span>` : '');
+        const btnLabel = outOfStock
+          ? 'Stok Tükendi'
+          : (ownedCos ? (equippedCos ? 'Çıkar' : 'Profilde Tak') : `${item.price} ${item.mode.toUpperCase()} ile Al`);
         const card = document.createElement('div');
         card.className = 'group rounded-2xl bg-[#12172b] border border-slate-800 hover:border-teal-500/45 transition overflow-hidden flex flex-col justify-between';
         card.innerHTML = `
@@ -2640,17 +2720,38 @@
             </div>
           </div>
           <div class="px-4 pb-4">
-            <button type="button" ${outOfStock ? 'disabled' : ''} class="rdm-btn w-full py-2.5 rounded-xl ${outOfStock ? 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed' : 'bg-teal-600 hover:bg-teal-500 text-white cursor-pointer'} text-xs font-semibold transition">
-              ${outOfStock ? 'Stok Tükendi' : `${item.price} ${item.mode.toUpperCase()} ile Al`}
+            <button type="button" ${outOfStock ? 'disabled' : ''} class="rdm-btn w-full py-2.5 rounded-xl ${outOfStock ? 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed' : (ownedCos ? 'bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-300 cursor-pointer' : 'bg-teal-600 hover:bg-teal-500 text-white cursor-pointer')} text-xs font-semibold transition">
+              ${btnLabel}
             </button>
           </div>
         `;
         card.querySelector('.rdm-btn').addEventListener('click', async () => {
           if (outOfStock) return;
+          if (ownedCos) {
+            if (apiConnected) {
+              const eqRes = await apiPost('/api/user/cosmetics/equip', { userId: activeUserId(), rewardId: item.id });
+              if (eqRes.ok) {
+                state.ownedCosmetics = eqRes.ownedCosmetics;
+                state.equippedCosmetics = eqRes.equippedCosmetics;
+                toast(eqRes.equipped ? `${item.title} takıldı!` : `${item.title} çıkarıldı.`);
+              } else { toast(eqRes.reason || 'İşlem başarısız.'); }
+              await syncFromServer();
+              return;
+            }
+            const cur = state.equippedCosmetics[item.cosmeticSlot];
+            state.equippedCosmetics[item.cosmeticSlot] = cur === item.cosmeticValue ? null : item.cosmeticValue;
+            toast(state.equippedCosmetics[item.cosmeticSlot] ? `${item.title} takıldı!` : `${item.title} çıkarıldı.`);
+            render();
+            return;
+          }
           if (apiConnected && item.mode === 'ch') {
-            const rewardMap = { vp: 'vp_375', uc: 'uc_60', steam: 'steam_5', media: 'gift_media_1m', tkt: 'raffle_ticket' };
+            const rewardMap = { vp: 'vp_375', uc: 'uc_60', steam: 'steam_5', media: 'gift_media_1m', tkt: 'raffle_ticket', mini_tkt: 'daily_mini_raffle' };
             const res = await apiPost('/api/shop/redeem', { userId: activeUserId(), rewardId: rewardMap[item.id] || item.id, paymentMode: 'ch', turnstileToken: lastTurnstileToken });
-            if (res.ok && res.redemption && res.redemption.deliveredCode) {
+            if (res.ok && isCosmetic) {
+              state.ownedCosmetics = res.ownedCosmetics || [...(state.ownedCosmetics || []), item.id];
+              state.equippedCosmetics = res.equippedCosmetics || state.equippedCosmetics;
+              toast(`${item.title} açıldı ve profiline takıldı ($0 kasa maliyeti)!`);
+            } else if (res.ok && res.redemption && res.redemption.deliveredCode) {
               toast(`${item.title} kodu teslim edildi! "Teslim Alınan E-Pin Kodlarım" kutusundan kopyalayabilirsin.`);
             } else {
               toast(res.ok ? `${item.title} (API) onaylandı ve teslim edildi!` : res.reason);
@@ -2681,9 +2782,13 @@
               state.treasury.chFundUsd = +((state.treasury.chFundUsd || 0) - item.supplierCostUsd).toFixed(4);
             }
             u.ch -= item.price;
+            if (isCosmetic) {
+              if (!state.ownedCosmetics.includes(item.id)) state.ownedCosmetics.push(item.id);
+              state.equippedCosmetics[item.cosmeticSlot] = item.cosmeticValue;
+            }
             state.logs.unshift(`[SHOP] ${item.title} (${item.price} CH) teslim edildi${assignedCode ? ` · ${maskCodeClient(assignedCode)}` : ''}.`);
             if (typeof pushTickerEvent === 'function') pushTickerEvent(u.name || 'Sen', `${item.title} aldı`, `${item.price} CH`, 'text-cyan-400');
-            toast(assignedCode ? `${item.title} teslim edildi! Kodun aşağıda "Teslim Alınan E-Pin Kodlarım" kutusunda.` : `${item.title} teslim edildi!`);
+            toast(isCosmetic ? `${item.title} açıldı ve profil/sıralamada aktif edildi ($0 maliyet)!` : (assignedCode ? `${item.title} teslim edildi! Kodun aşağıda "Teslim Alınan E-Pin Kodlarım" kutusunda.` : `${item.title} teslim edildi!`));
           } else {
             if (u.kp < item.price) { toast(`Yetersiz KP (${item.price} KP gerekli).`); return; }
             u.kp -= item.price;
@@ -2792,6 +2897,7 @@
       if (typeof renderAdminHolds === 'function') renderAdminHolds();
       if (typeof renderAdminSecurity === 'function') renderAdminSecurity();
       if (typeof renderAdminBridge === 'function') renderAdminBridge();
+      if (typeof renderCpaOffers === 'function') renderCpaOffers();
     }
 
     const API_USER_ID = 'u_demo';
@@ -2842,6 +2948,14 @@
     state.serverBridgeStatus = null;
     state.serverHealth = null;
     state.localBridgeDemo = { syncedUsersCount: 0, legacyCouponsCount: 0 };
+    state.ownedCosmetics = [];
+    state.equippedCosmetics = { frame: null, nameColor: null, title: null };
+    state.signalUnlockedUntil = 0;
+    state.geoCountry = 'TR';
+    state.serverGeoOffers = null;
+    state.lang = 'tr';
+    state.adBlockDetected = false;
+    try { state.lang = localStorage.getItem('bs_lang') || 'tr'; } catch {}
 
     function activeUserId() {
       return (state.authUser && state.authUser.id) ? state.authUser.id : API_USER_ID;
@@ -2945,6 +3059,9 @@
           if (Array.isArray(profRes.profile.coupons)) {
             state.userCoupons = profRes.profile.coupons;
           }
+          if (Array.isArray(profRes.profile.ownedCosmetics)) state.ownedCosmetics = profRes.profile.ownedCosmetics;
+          if (profRes.profile.equippedCosmetics) state.equippedCosmetics = profRes.profile.equippedCosmetics;
+          if (typeof profRes.profile.signalUnlockedUntil === 'number') state.signalUnlockedUntil = profRes.profile.signalUnlockedUntil;
         }
         if (tournRes && tournRes.ok && tournRes.tournament) {
           state.serverTournament = tournRes.tournament;
@@ -3041,6 +3158,7 @@
 
     // Hızlı Kazan Sol Menü Butonları (API Bağlı — 15 Video/gün + 2 dk bekleme koruması)
     document.getElementById('quickVideo').addEventListener('click', async () => {
+      if (typeof guardRewardedVideoAction === 'function' && !guardRewardedVideoAction()) return;
       if (realRuleMode) {
         if (dailyVideos >= DAILY_LIMITS.video) {
           toast(`Günlük ${DAILY_LIMITS.video} video hakkın doldu (Gerçek Kural Modu). Gece 00:00'da yenilenir!`);
@@ -3602,6 +3720,7 @@
     });
 
     document.getElementById('btnDoSpin').addEventListener('click', () => {
+      if (typeof guardRewardedVideoAction === 'function' && !guardRewardedVideoAction()) return;
       if (wheelSpinning) return;
       if (realRuleMode) {
         if (dailySpins >= DAILY_LIMITS.wheel) {
@@ -4054,6 +4173,11 @@
         : 'bg-slate-800 text-slate-200 border border-slate-700'
       }`;
       document.getElementById('caSentimentText').textContent = `Boğa %${coin.upPct} · Ayı %${100 - coin.upPct}`;
+      const sigLockEl = document.getElementById('caSignalLockOverlay');
+      if (sigLockEl) {
+        const isUnlocked = (state.signalUnlockedUntil || 0) > Date.now();
+        sigLockEl.classList.toggle('hidden', isUnlocked);
+      }
 
       updateOhlcBar(caState.hoverIdx);
       renderAnalysisChartSvg();
@@ -4449,6 +4573,23 @@
       const kycOk = p.kycStatus === 'VERIFIED';
 
       elName.textContent = p.username;
+      const eqCos = state.equippedCosmetics || {};
+      elName.className = eqCos.nameColor === 'gold'
+        ? 'text-lg sm:text-xl font-extrabold text-amber-300 truncate'
+        : 'text-lg sm:text-xl font-extrabold text-white truncate';
+      const titleEl = document.getElementById('profCosmeticTitle');
+      if (titleEl) {
+        if (eqCos.title) { titleEl.textContent = eqCos.title; titleEl.classList.remove('hidden'); }
+        else { titleEl.classList.add('hidden'); }
+      }
+      const avEl = document.getElementById('profAvatarImg');
+      if (avEl) {
+        avEl.className = eqCos.frame === 'gold'
+          ? 'w-16 h-16 rounded-2xl object-cover border-[3px] border-amber-400 shadow-lg shadow-amber-500/20'
+          : (eqCos.frame === 'teal'
+            ? 'w-16 h-16 rounded-2xl object-cover border-[3px] border-cyan-400 shadow-lg shadow-cyan-500/25'
+            : 'w-16 h-16 rounded-2xl object-cover border-2 border-teal-400/45 shadow-lg');
+      }
       document.getElementById('profRankPill').textContent = `#${p.rank}`;
       document.getElementById('profRefCode').textContent = p.referralCode;
       document.getElementById('profProBadge').classList.toggle('hidden', !p.isPro);
@@ -5599,6 +5740,301 @@
     document.getElementById('btnBridgeDryRun').addEventListener('click', () => runBridgeImport(true));
     document.getElementById('btnBridgeCommit').addEventListener('click', () => runBridgeImport(false));
 
+    // =========================================================================
+    // FAZ 6: 7 YENİ KAZANÇ MOTORU (CPA+GEO, MİNİ/VİDEO ÇEKİLİŞ, SİNYAL KİLİDİ,
+    // CANLI SPONSOR RAPORU, TR/EN DİL, PWA & ADBLOCK KALKANI)
+    // =========================================================================
+    const CLIENT_CPA_OFFERS = [
+      { id: 'cpa_vpn_pro', title: 'Gizlilik & VPN 30 Gün Deneme', category: 'VPN / Güvenlik', grossUsd: 12.00, tier1GrossUsd: 18.00, holdDays: 30, regions: ['US', 'GB', 'DE', 'EU', 'TR', 'RS'], actionLabel: 'Ücretsiz deneme başlat' },
+      { id: 'cpa_fintech_app', title: 'Dijital Banka / Fintech Hesap Açılışı', category: 'Fintech', grossUsd: 16.00, tier1GrossUsd: 24.00, holdDays: 30, regions: ['US', 'GB', 'DE', 'EU', 'RS'], actionLabel: 'Hesap oluştur & KYC onayla' },
+      { id: 'cpa_game_store', title: 'Dijital Oyun Mağazası İlk Görev', category: 'Oyun', grossUsd: 6.50, tier1GrossUsd: 10.00, holdDays: 14, regions: ['TR', 'RS', 'EU', 'US', 'GB', 'DE'], actionLabel: 'İlk ücretsiz oyun görevini tamamla' },
+      { id: 'cpa_cloud_host', title: 'Bulut Sunucu / Domain Denemesi', category: 'Teknoloji', grossUsd: 20.00, tier1GrossUsd: 32.00, holdDays: 30, regions: ['US', 'GB', 'DE', 'EU', 'TR', 'RS'], actionLabel: 'Test sunucusu oluştur' }
+    ];
+
+    function resolveClientGeo(country) {
+      const c = String(country || 'TR').toUpperCase();
+      if (['US', 'GB', 'DE', 'CA', 'AU', 'NL'].includes(c)) {
+        return { country: c, tier: 'TIER_1', multiplierLabel: '3.7× eCPM', providerOrder: ['BitLabs', 'Torox', 'CPXResearch'] };
+      }
+      if (['RS', 'EU', 'FR', 'ES', 'IT'].includes(c)) {
+        return { country: c, tier: 'TIER_2', multiplierLabel: '2.0× eCPM', providerOrder: ['CPXResearch', 'BitLabs', 'Torox'] };
+      }
+      return { country: c, tier: 'TIER_TR', multiplierLabel: '1.0× eCPM', providerOrder: ['CPXResearch', 'Torox', 'BitLabs'] };
+    }
+
+    function renderCpaOffers() {
+      const gridEl = document.getElementById('cpaOffersGrid');
+      const badgeEl = document.getElementById('geoTierBadge');
+      const orderEl = document.getElementById('geoProviderOrder');
+      if (!gridEl || !badgeEl || !orderEl) return;
+
+      const geo = (state.serverGeoOffers && state.serverGeoOffers.geo)
+        ? state.serverGeoOffers.geo
+        : resolveClientGeo(state.geoCountry);
+
+      badgeEl.textContent = `${geo.country} · ${geo.multiplierLabel}`;
+      orderEl.textContent = `Önerilen Offerwall Sıralaması: ${(geo.providerOrder || []).join(' → ')}`;
+
+      const offers = (state.serverGeoOffers && Array.isArray(state.serverGeoOffers.offers))
+        ? state.serverGeoOffers.offers
+        : CLIENT_CPA_OFFERS.map(o => {
+          const eff = geo.tier === 'TIER_1' ? o.tier1GrossUsd : o.grossUsd;
+          const eligible = o.regions.includes(geo.country) || (geo.tier === 'TIER_1' && o.regions.includes('US'));
+          return {
+            ...o,
+            eligible,
+            effectiveGrossUsd: eff,
+            estUserKp: Math.round(eff * 0.225 * 0.60 * 100),
+            estHouseProfitUsd: Number((eff * 0.60).toFixed(2))
+          };
+        }).sort((a, b) => (a.eligible === b.eligible ? b.effectiveGrossUsd - a.effectiveGrossUsd : (a.eligible ? -1 : 1)));
+
+      gridEl.innerHTML = offers.map(o => `
+        <div class="p-3 rounded-xl bg-[#0e1324] border ${o.eligible ? 'border-slate-800 hover:border-emerald-500/45' : 'border-slate-800/60 opacity-65'} flex flex-col justify-between gap-2.5 transition">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-cyan-300">${escapeHtml(o.category)}</span>
+              <span class="text-[10px] font-mono text-amber-300">${o.holdDays}g Hold</span>
+            </div>
+            <div class="font-bold text-white">${escapeHtml(o.title)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(o.actionLabel)} · ${o.eligible ? 'Bölgen için aktif' : 'Global/EU özel'}</div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+            <div class="text-[11px] font-mono">
+              <span class="text-emerald-400 font-bold">+${o.estUserKp} KP</span>
+              <span class="text-slate-500 ml-1">($${Number(o.effectiveGrossUsd).toFixed(2)} brüt)</span>
+            </div>
+            <button type="button" data-cpa-id="${escapeHtml(o.id)}" class="cpa-start-btn px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-semibold cursor-pointer transition whitespace-nowrap">
+              Görevi Başlat
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      gridEl.querySelectorAll('.cpa-start-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const offerId = btn.dataset.cpaId;
+          if (apiConnected) {
+            const res = await apiPost('/api/cpa/click', { userId: activeUserId(), offerId, country: state.geoCountry });
+            if (res.ok && res.click) {
+              toast(`CPA takip bağlantısı oluşturuldu: ${res.click.clickId} (${res.click.holdDays}g Hold · S2S hazır).`);
+            } else {
+              toast(res.reason || 'CPA bağlantısı oluşturulamadı.');
+            }
+            return;
+          }
+          const fakeCid = `cpa_${Math.random().toString(16).slice(2, 10)}`;
+          toast(`Önizleme CPA Tıklaması: ${fakeCid} — canlıda partner S2S dönüşümü %60 net kasa kârı yazar.`);
+        });
+      });
+    }
+
+    const geoSel = document.getElementById('geoRegionSelect');
+    if (geoSel) {
+      geoSel.addEventListener('change', async () => {
+        state.geoCountry = geoSel.value;
+        if (apiConnected) {
+          const gRes = await apiGet(`/api/geo/profile?country=${encodeURIComponent(state.geoCountry)}&userId=${encodeURIComponent(activeUserId())}`).catch(() => null);
+          if (gRes && gRes.ok) state.serverGeoOffers = gRes;
+        }
+        renderCpaOffers();
+      });
+    }
+
+    // Günlük Mini Çekiliş (25 CH) & Video Çekiliş Bileti ($0 Maliyet)
+    const btnMini = document.getElementById('btnBuyMiniRaffle');
+    if (btnMini) {
+      btnMini.addEventListener('click', async () => {
+        const u = me();
+        if (apiConnected) {
+          const res = await apiPost('/api/shop/redeem', { userId: activeUserId(), rewardId: 'daily_mini_raffle', paymentMode: 'ch', turnstileToken: lastTurnstileToken });
+          if (!res.ok) { toast(res.reason); return; }
+          state.raffleTickets += 1;
+          document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
+          toast('Günlük Mini Çekiliş bileti alındı (25 CH yakıldı · $0 kasa maliyeti)!');
+          await syncFromServer();
+          return;
+        }
+        if (u.ch < 25) { toast('Yetersiz CH (25 CH gerekli).'); return; }
+        u.ch -= 25;
+        state.raffleTickets += 1;
+        document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
+        toast('Günlük Mini Çekiliş bileti alındı (25 CH yakıldı · $0 maliyet)!');
+        render();
+      });
+    }
+
+    const btnVidRaf = document.getElementById('btnVideoRaffle');
+    if (btnVidRaf) {
+      btnVidRaf.addEventListener('click', async () => {
+        if (!guardRewardedVideoAction()) return;
+        if (apiConnected) {
+          const res = await apiPost('/api/growth/video-raffle', { eventId: `vraf_${Date.now()}`, userId: activeUserId() });
+          if (!res.ok) { toast(res.reason || 'Video limiti aktif.'); return; }
+          state.raffleTickets += 1;
+          document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
+          toast('Video izlendi → +1 Ücretsiz Çekiliş Bileti ($0 maliyet · %65 kasa kârı)!');
+          await syncFromServer();
+          return;
+        }
+        addRevenue('rewarded_video', 0.015);
+        state.raffleTickets += 1;
+        document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
+        toast('Video izlendi → +1 Ücretsiz Çekiliş Bileti ($0 ek maliyet · %65 net kasa kârı)!');
+        render();
+      });
+    }
+
+    // Kripto Teknik Sinyal Video Kilidi (15 dk)
+    const btnUnlockSig = document.getElementById('btnUnlockSignal');
+    if (btnUnlockSig) {
+      btnUnlockSig.addEventListener('click', async () => {
+        if (!guardRewardedVideoAction()) return;
+        if (apiConnected) {
+          const res = await apiPost('/api/growth/unlock-signal', { eventId: `vsig_${Date.now()}`, userId: activeUserId(), symbol: caState.symbol || 'BTC' });
+          if (!res.ok) { toast(res.reason || 'Video limiti aktif.'); return; }
+          state.signalUnlockedUntil = res.signalUnlockedUntil || (Date.now() + 15 * 60 * 1000);
+          toast('Teknik sinyal 15 dk açıldı (%65 video geliri kasaya eklendi)!');
+          await syncFromServer();
+        } else {
+          addRevenue('rewarded_video', 0.015);
+          state.signalUnlockedUntil = Date.now() + 15 * 60 * 1000;
+          toast('Teknik sinyal 15 dk açıldı ($0 CH maliyeti · %65 net video kârı)!');
+          render();
+        }
+        const ov = document.getElementById('caSignalLockOverlay');
+        if (ov) ov.classList.add('hidden');
+      });
+    }
+
+    // Canlı Sponsor Rapor Örneği Oluştur & Linki Göster
+    const btnDemoRep = document.getElementById('btnCreateDemoSponsorReport');
+    if (btnDemoRep) {
+      btnDemoRep.addEventListener('click', async () => {
+        const outEl = document.getElementById('demoSponsorReportOut');
+        if (apiConnected) {
+          const created = await apiPost('/api/sponsors/campaigns', {
+            brandName: 'DemoMarka',
+            title: 'Canlı Performans Örneği',
+            budgetUsd: 100,
+            targetActions: 2000
+          });
+          if (created && created.ok && created.campaign && created.campaign.sharePath) {
+            const fullUrl = `${window.location.origin}${created.campaign.sharePath}`;
+            if (outEl) {
+              outEl.classList.remove('hidden');
+              outEl.innerHTML = `Canlı Rapor Hazır: <a href="${escapeHtml(created.campaign.sharePath)}" target="_blank" class="text-cyan-300 underline">${escapeHtml(fullUrl)}</a>`;
+            }
+            try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(fullUrl); } catch {}
+            toast('Canlı sponsor rapor linki oluşturuldu ve kopyalandı!');
+            return;
+          }
+          if (outEl) {
+            outEl.classList.remove('hidden');
+            outEl.textContent = (created && created.reason) || 'Canlı kampanya oluşturmak için Admin yetkisi gerekir.';
+          }
+          return;
+        }
+        if (outEl) {
+          outEl.classList.remove('hidden');
+          outEl.textContent = 'Önizleme Raporu: DemoMarka · 1.240 gösterim · 86 tıklama (%6.9 CTR) · 42 bot-temiz tekil kullanıcı · Canlıda /sponsor-rapor?token=... olarak açılır.';
+        }
+        toast('Canlı sponsor rapor önizlemesi hazır!');
+      });
+    }
+
+    // AdBlock Nazik Kalkanı
+    function detectAdBlockClient() {
+      try {
+        const bait = document.createElement('div');
+        bait.className = 'adsbox ad-banner pub_300x250';
+        bait.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
+        document.body.appendChild(bait);
+        const blocked = bait.offsetHeight === 0 || window.getComputedStyle(bait).display === 'none';
+        document.body.removeChild(bait);
+        state.adBlockDetected = blocked;
+      } catch {
+        state.adBlockDetected = false;
+      }
+      const bn = document.getElementById('adBlockBanner');
+      if (bn) bn.classList.toggle('hidden', !state.adBlockDetected);
+      return state.adBlockDetected;
+    }
+
+    function guardRewardedVideoAction() {
+      if (detectAdBlockClient()) {
+        toast('Reklam engelleyici açık görünüyor. Ödüllü video/çark için kapatıp tekrar dene.');
+        return false;
+      }
+      return true;
+    }
+    const btnRecheck = document.getElementById('btnRecheckAdBlock');
+    if (btnRecheck) btnRecheck.addEventListener('click', () => {
+      const blocked = detectAdBlockClient();
+      toast(blocked ? 'Reklam engelleyici hâlâ aktif görünüyor.' : 'Teşekkürler! Tüm ödüllü video noktaları aktif.');
+    });
+
+    // TR / EN Çoklu Dil Geçişi
+    const I18N_MAP = {
+      tr: {
+        tahmin: 'Tahmin Et', turnuva: 'Turnuva', kazan: 'Kazan', topluluk: 'Sıralama', oduller: 'Ödüller', profil: 'Profilim',
+        sponsor: 'Sponsor Ol', install: 'Uygulama Kur', push: 'Bildirim', auth: 'Giriş Yap'
+      },
+      en: {
+        tahmin: 'Predict', turnuva: 'Tournaments', kazan: 'Earn', topluluk: 'Ranking', oduller: 'Rewards', profil: 'Profile',
+        sponsor: 'Advertise', install: 'Install App', push: 'Alerts', auth: 'Sign In'
+      }
+    };
+    function applyLanguage(lang) {
+      const l = lang === 'en' ? 'en' : 'tr';
+      state.lang = l;
+      try { localStorage.setItem('bs_lang', l); } catch {}
+      document.documentElement.lang = l;
+      const dict = I18N_MAP[l];
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const k = btn.dataset.tab;
+        if (dict[k]) btn.textContent = dict[k];
+      });
+      const sp = document.getElementById('btnOpenSponsor'); if (sp) sp.textContent = dict.sponsor;
+      const pwa = document.getElementById('btnPwaInstall'); if (pwa) pwa.textContent = dict.install;
+      const ps = document.getElementById('btnEnablePush'); if (ps) ps.textContent = dict.push;
+      const au = document.getElementById('btnGoogleAuth'); if (au && !state.loggedInUser) au.textContent = dict.auth;
+      const langBtn = document.getElementById('btnLangSwitch'); if (langBtn) langBtn.textContent = l === 'tr' ? 'TR / EN' : 'EN / TR';
+    }
+    const btnLang = document.getElementById('btnLangSwitch');
+    if (btnLang) btnLang.addEventListener('click', () => {
+      applyLanguage(state.lang === 'tr' ? 'en' : 'tr');
+      toast(state.lang === 'en' ? 'Language switched to English (Global Tier-1 ready).' : 'Dil Türkçe olarak ayarlandı.');
+    });
+
+    // PWA Service Worker, Ana Ekrana Kurulum & Bildirimler
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+    const btnPwa = document.getElementById('btnPwaInstall');
+    if (btnPwa) btnPwa.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice.catch(() => {});
+        deferredInstallPrompt = null;
+        return;
+      }
+      toast('Tarayıcı menüsünden "Ana Ekrana Ekle" seçerek Bilemezsinki 2.0 uygulamasını kurabilirsin.');
+    });
+    const btnPush = document.getElementById('btnEnablePush');
+    if (btnPush) btnPush.addEventListener('click', async () => {
+      if (!('Notification' in window)) { toast('Tarayıcın bildirim özelliğini desteklemiyor.'); return; }
+      const perm = await Notification.requestPermission().catch(() => 'denied');
+      toast(perm === 'granted' ? 'Derbi & 10 dk blok hatırlatmaları açıldı!' : 'Bildirim izni verilmedi.');
+    });
+    if ('serviceWorker' in navigator && /^https?:/.test(window.location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    applyLanguage(state.lang);
+    detectAdBlockClient();
     addRevenue('b2b_sponsor', 40.0);
     renderLiveTicker();
     openTab('tahmin');

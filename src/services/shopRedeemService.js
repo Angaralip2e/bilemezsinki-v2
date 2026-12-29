@@ -39,6 +39,45 @@ export function redeemCatalogReward(store, {
     return { ok: true, redemption: ticket, remainingCh: user.chPoints };
   }
 
+  // 1B. Sifir maliyetli kozmetik & statu urunleri (CH yakimi — $0 kasa maliyeti)
+  if (reward.category === 'cosmetic') {
+    if (!Array.isArray(user.ownedCosmetics)) user.ownedCosmetics = [];
+    if (!user.equippedCosmetics || typeof user.equippedCosmetics !== 'object') {
+      user.equippedCosmetics = { frame: null, nameColor: null, title: null };
+    }
+    if (user.ownedCosmetics.includes(reward.id)) {
+      return { ok: false, reason: 'Bu kozmetik ürüne zaten sahipsin.' };
+    }
+    if (user.chPoints < reward.costCh) {
+      return { ok: false, reason: `Yetersiz CH puanı (${reward.costCh} CH gerekli).` };
+    }
+    user.chPoints -= reward.costCh;
+    user.ownedCosmetics.push(reward.id);
+    if (reward.cosmeticSlot) {
+      user.equippedCosmetics[reward.cosmeticSlot] = reward.cosmeticValue;
+    }
+    const item = {
+      id: `cos_${store.ledgers.withdrawals.length + 1}`,
+      ts: new Date().toISOString(),
+      userId,
+      rewardId: reward.id,
+      title: reward.title,
+      burnedCh: reward.costCh,
+      supplierCostUsd: 0,
+      cosmeticSlot: reward.cosmeticSlot,
+      cosmeticValue: reward.cosmeticValue,
+      status: 'ISSUED_COSMETIC'
+    };
+    store.ledgers.withdrawals.unshift(item);
+    return {
+      ok: true,
+      redemption: item,
+      remainingCh: user.chPoints,
+      ownedCosmetics: [...user.ownedCosmetics],
+      equippedCosmetics: { ...user.equippedCosmetics }
+    };
+  }
+
   // 2. Nakit maliyetli oduller (E-Pin VP/Steam/UC veya Lisansli USDT)
   if (reward.category === 'crypto' && (!destination || destination.trim().length < 6)) {
     return { ok: false, reason: 'Lisanslı USDT ödülü için geçerli alıcı adresi gerekir.' };
@@ -130,5 +169,28 @@ export function redeemCatalogReward(store, {
     remainingCh: user.chPoints,
     remainingUsdt: user.usdtAvailable,
     stockRemaining: reward.delivery === 'ANINDA_KOD' ? getAvailableEpinCount(store, reward.id) : null
+  };
+}
+
+export function equipUserCosmetic(store, { userId, rewardId }) {
+  const user = ensureUser(store, userId);
+  const reward = getRewardById(rewardId);
+  if (!reward || reward.category !== 'cosmetic') {
+    return { ok: false, reason: 'Geçersiz kozmetik ürün.' };
+  }
+  if (!Array.isArray(user.ownedCosmetics) || !user.ownedCosmetics.includes(rewardId)) {
+    return { ok: false, reason: 'Bu kozmetik ürün henüz satın alınmamış.' };
+  }
+  if (!user.equippedCosmetics || typeof user.equippedCosmetics !== 'object') {
+    user.equippedCosmetics = { frame: null, nameColor: null, title: null };
+  }
+  const slot = reward.cosmeticSlot;
+  const currentlyEquipped = user.equippedCosmetics[slot] === reward.cosmeticValue;
+  user.equippedCosmetics[slot] = currentlyEquipped ? null : reward.cosmeticValue;
+  return {
+    ok: true,
+    equipped: !currentlyEquipped,
+    ownedCosmetics: [...user.ownedCosmetics],
+    equippedCosmetics: { ...user.equippedCosmetics }
   };
 }

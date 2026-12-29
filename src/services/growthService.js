@@ -150,3 +150,84 @@ export function getClanWarStandings(store) {
   scored.sort((a, b) => b.fairTeamScore - a.fairTeamScore);
   return scored.map((c, idx) => ({ ...c, rank: idx + 1 }));
 }
+
+/**
+ * Dogal Odullu Video Noktasi #1: Kripto Teknik Sinyal Kilidini 15 dk ac ($0 CH maliyeti, %65 net kasa kari).
+ */
+export function unlockCryptoSignalByVideo(store, {
+  eventId,
+  userId,
+  symbol = 'BTC',
+  adRevenueUsd = 0.015
+}) {
+  const user = ensureUser(store, userId);
+  const evKey = eventId || `vid_sig_${userId}_${Date.now()}`;
+  const rev = recordExternalRevenue(store, {
+    eventId: evKey,
+    channel: 'rewarded_video',
+    grossUsd: adRevenueUsd,
+    note: `signal_unlock:${symbol}`
+  });
+  if (rev.duplicate) return { ok: true, duplicate: true, signalUnlockedUntil: user.signalUnlockedUntil || 0 };
+
+  const unlockedUntil = Date.now() + 15 * 60 * 1000;
+  user.signalUnlockedUntil = unlockedUntil;
+  user.lastActiveAt = new Date().toISOString();
+
+  appendAuditLog(store, {
+    eventType: 'VIDEO_SIGNAL_UNLOCKED',
+    actorId: userId,
+    payload: { symbol, unlockedUntil, houseProfitUsd: rev.record.houseProfitPart }
+  });
+
+  return {
+    ok: true,
+    symbol,
+    signalUnlockedUntil: unlockedUntil,
+    revenueSplit: rev.record
+  };
+}
+
+/**
+ * Dogal Odullu Video Noktasi #2: +1 Ucretsiz Cekilis Bileti ($0 ek odul maliyeti, %65 net kasa kari).
+ */
+export function claimVideoRaffleTicket(store, {
+  eventId,
+  userId,
+  adRevenueUsd = 0.015
+}) {
+  const user = ensureUser(store, userId);
+  const evKey = eventId || `vid_raf_${userId}_${Date.now()}`;
+  const rev = recordExternalRevenue(store, {
+    eventId: evKey,
+    channel: 'rewarded_video',
+    grossUsd: adRevenueUsd,
+    note: 'video_raffle_ticket'
+  });
+  if (rev.duplicate) return { ok: true, duplicate: true };
+
+  user.lastActiveAt = new Date().toISOString();
+  const ticket = {
+    id: `vtkt_${store.ledgers.withdrawals.length + 1}`,
+    ts: new Date().toISOString(),
+    userId,
+    rewardId: 'raffle_ticket_video',
+    title: 'Ücretsiz Video Çekiliş Bileti',
+    burnedCh: 0,
+    supplierCostUsd: 0,
+    status: 'ISSUED_VIDEO_RAFFLE_TICKET'
+  };
+  store.ledgers.withdrawals.unshift(ticket);
+
+  appendAuditLog(store, {
+    eventType: 'VIDEO_RAFFLE_TICKET_ISSUED',
+    actorId: userId,
+    payload: { ticketId: ticket.id, houseProfitUsd: rev.record.houseProfitPart }
+  });
+
+  return {
+    ok: true,
+    ticket,
+    revenueSplit: rev.record
+  };
+}

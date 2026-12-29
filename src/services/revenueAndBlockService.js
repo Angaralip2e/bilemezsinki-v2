@@ -93,7 +93,8 @@ export function getGlobalRanking(store) {
     overclockPct: u.overclockPct,
     effectivePower: getUserEffectivePower(u),
     usdtAvailable: u.usdtAvailable,
-    chPoints: u.chPoints
+    chPoints: u.chPoints,
+    equippedCosmetics: u.equippedCosmetics || { frame: null, nameColor: null, title: null }
   }));
 
   list.sort((a, b) => b.effectivePower - a.effectivePower);
