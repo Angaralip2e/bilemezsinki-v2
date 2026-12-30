@@ -328,63 +328,73 @@
         <div id="categoryMenu" class="space-y-1"></div>
       </div>
 
-      <!-- HIZLI KAZAN (HER EKRANDAN TEK TIK KAZANÇ) -->
-      <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-2">
+      <!-- BENİM ALANIM (KİŞİSEL ARAÇLAR & PROFİLİM KISAYOLLARI) -->
+      <div id="mySpaceCard" class="bg-[#12172b] border border-slate-800 rounded-2xl p-3.5 space-y-2">
         <div class="flex items-center justify-between px-1 pb-0.5">
           <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-semibold text-slate-300">
-            <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            Hızlı Kazan
+            <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" fill="currentColor" fill-opacity="0.22"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+            <span data-i18n="mySpaceTitle">Benim Alanım</span>
           </span>
           <span id="blockMiniTimer" class="text-[11px] font-mono text-slate-400 whitespace-nowrap shrink-0">10:00</span>
         </div>
 
-        <button id="quickWheel" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs text-left transition cursor-pointer">
-          <span class="w-7 h-7 rounded-lg bg-teal-500/15 border border-teal-500/30 text-cyan-300 flex items-center justify-center shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.64 5.64l4.8 4.8M13.56 13.56l4.8 4.8"/></svg>
+        <button id="quickMyCoupons" type="button" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-emerald-400/45 text-xs text-left transition cursor-pointer">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z" fill="currentColor" fill-opacity="0.2"/><path d="M14 6v12" stroke-dasharray="2.2 2.2"/><path d="M8 10h3M8 14h4"/></svg>
           </span>
           <span class="flex flex-col leading-tight min-w-0">
-            <span class="text-slate-200 font-semibold">Günlük Çark</span>
-            <span class="text-amber-300 font-mono font-semibold text-[10.5px]">50 CH Büyük Ödül</span>
+            <span data-i18n="qaCoupons" class="text-slate-200 font-semibold">Kuponlarım</span>
+            <span id="quickCouponsSub" class="text-emerald-400 font-mono font-semibold text-[10.5px]">4 kupon · %67 isabet</span>
           </span>
         </button>
 
-        <button id="quickVideo" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs text-left transition cursor-pointer">
-          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center justify-center shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        <button id="quickMyBadges" type="button" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-amber-400/45 text-xs text-left transition cursor-pointer">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5" fill="currentColor" fill-opacity="0.22"/><path d="M12 6.4l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.5l2-.3z" fill="currentColor" stroke="none"/><path d="M8.8 14.1L7.5 21l4.5-2.3 4.5 2.3-1.3-6.9"/></svg>
           </span>
           <span class="flex flex-col leading-tight min-w-0">
-            <span class="text-slate-200 font-semibold">Video İzle</span>
-            <span class="text-emerald-400 font-mono font-semibold text-[10.5px]">+3 CH · +15 GP</span>
+            <span data-i18n="qaBadges" class="text-slate-200 font-semibold">Rozetler &amp; PRO</span>
+            <span id="quickBadgesSub" class="text-amber-300 font-mono font-semibold text-[10.5px]">0/6 rozet · 3/20 PRO</span>
           </span>
         </button>
 
-        <button id="quickOfferwall" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs text-left transition cursor-pointer">
-          <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 flex items-center justify-center shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="4"/><path d="M6 12h4M8 10v4M15.5 11h.01M17.5 13h.01"/></svg>
+        <button id="quickCosmetics" type="button" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-indigo-400/45 text-xs text-left transition cursor-pointer">
+          <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2a3.8 3.8 0 0 0 3.8-3.8C21 6.5 16.9 3 12 3z" fill="currentColor" fill-opacity="0.2"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
           </span>
           <span class="flex flex-col leading-tight min-w-0">
-            <span class="text-slate-200 font-semibold">Oyun Görevi</span>
-            <span class="text-emerald-400 font-mono font-semibold text-[10.5px]">+41 KP</span>
+            <span data-i18n="qaCosmetics" class="text-slate-200 font-semibold">Profil Görünümü</span>
+            <span id="quickCosmeticsSub" class="text-indigo-300 font-mono font-semibold text-[10.5px]">Çerçeve &amp; Unvan</span>
           </span>
         </button>
 
-        <button id="quickSurvey" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 text-xs text-left transition cursor-pointer">
-          <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center justify-center shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg>
+        <button id="quickCopyRef" type="button" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-teal-400/45 text-xs text-left transition cursor-pointer">
+          <span class="w-7 h-7 rounded-lg bg-teal-500/15 border border-teal-400/35 text-cyan-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5" fill="currentColor" fill-opacity="0.22"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M18.5 8v6M15.5 11h6"/></svg>
           </span>
           <span class="flex flex-col leading-tight min-w-0">
-            <span class="text-slate-200 font-semibold">3 Dk Anket</span>
-            <span class="text-emerald-400 font-mono font-semibold text-[10.5px]">+20 KP</span>
+            <span data-i18n="qaRef" class="text-slate-200 font-semibold">Davet Kodum</span>
+            <span id="quickRefSub" class="text-cyan-300 font-mono font-semibold text-[10.5px]">2 davet · Kopyala</span>
           </span>
         </button>
 
-        <button id="quickConvert" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-teal-500/10 border border-teal-500/30 hover:bg-teal-500/20 text-xs font-semibold text-cyan-300 text-left transition cursor-pointer">
-          <span class="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-500/35 text-cyan-200 flex items-center justify-center shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+        <button id="quickWheel" type="button" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-amber-400/45 text-xs text-left transition cursor-pointer">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.64 5.64l4.8 4.8M13.56 13.56l4.8 4.8"/></svg>
           </span>
           <span class="flex flex-col leading-tight min-w-0">
-            <span class="font-semibold">KP → CH Çevir</span>
-            <span class="text-cyan-300 font-mono font-semibold text-[10.5px]">25 KP → 250 CH</span>
+            <span data-i18n="qaWheel" class="text-slate-200 font-semibold">Günlük Çark</span>
+            <span id="quickWheelSub" class="text-amber-300 font-mono font-semibold text-[10.5px]">5/5 hak hazır</span>
+          </span>
+        </button>
+
+        <button id="quickConvert" type="button" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-teal-500/10 border border-teal-500/30 hover:bg-teal-500/20 text-xs font-semibold text-cyan-300 text-left transition cursor-pointer">
+          <span class="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-400/40 text-cyan-200 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><path d="m14.5 7 3 3-3 3"/><path d="M17.5 10h-9"/><path d="m9.5 17-3-3 3-3"/><path d="M6.5 14h9"/></svg>
+          </span>
+          <span class="flex flex-col leading-tight min-w-0">
+            <span data-i18n="qaConvert" class="font-semibold">KP → CH Çevir</span>
+            <span id="quickConvertSub" class="text-cyan-300 font-mono font-semibold text-[10.5px]">85 KP mevcut</span>
           </span>
         </button>
       </div>
@@ -1144,7 +1154,7 @@
         </div>
 
         <!-- 90 Günlük PRO Tahminci Yolculuğu -->
-        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div id="profProSection" class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-white">90 Günlük PRO Tahminci Yolculuğu</h3>
@@ -1184,7 +1194,7 @@
         </div>
 
         <!-- 6 Başarım Rozetleri Grid -->
-        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div id="profBadgesSection" class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-white">Başarım Rozetleri</h3>
@@ -1196,7 +1206,7 @@
         </div>
 
         <!-- Kuponlarım Geçmişi (Filtrelenebilir) -->
-        <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div id="profCouponsSection" class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <h3 class="text-sm font-bold text-white">Kuponlarım</h3>
@@ -2168,16 +2178,92 @@
       sliders: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>'
     };
 
+    const MAIN_CAT_ICONS = {
+      Spor: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="currentColor" fill-opacity="0.24"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>',
+      Finans: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="4" height="7" rx="1" fill="currentColor" fill-opacity="0.28"/><rect x="10" y="9" width="4" height="11" rx="1" fill="currentColor" fill-opacity="0.28"/><rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor" fill-opacity="0.28"/></svg>'
+    };
+
     const CATEGORIES = [
-      { id: 'Tümü', label: 'Tümü', icon: UI_ICONS.grid, tone: 'text-cyan-400' },
-      { id: 'Son1Saat', label: 'Son 1 Saat', icon: UI_ICONS.clock, tone: 'text-rose-400' },
-      { id: 'Radarim', label: 'Radarım', icon: UI_ICONS.star, tone: 'text-amber-400' },
-      { id: 'Kripto', label: 'Kripto 15dk', icon: UI_ICONS.zap, tone: 'text-cyan-300' },
-      { id: 'Futbol', label: 'Futbol', icon: UI_ICONS.football, tone: 'text-emerald-400' },
-      { id: 'Basketbol', label: 'Basketbol', icon: UI_ICONS.basketball, tone: 'text-orange-400' },
-      { id: 'Voleybol', label: 'Voleybol', icon: UI_ICONS.volleyball, tone: 'text-sky-400' },
-      { id: 'E-Spor', label: 'E-Spor', icon: UI_ICONS.gamepad, tone: 'text-indigo-400' },
-      { id: 'Döviz', label: 'Döviz', icon: UI_ICONS.trending, tone: 'text-teal-300' }
+      {
+        id: 'Tümü',
+        label: 'Tümü',
+        labelEn: 'All',
+        badgeCls: 'bg-teal-500/15 border-teal-400/35 text-cyan-300',
+        tone: 'text-cyan-300',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8" fill="currentColor" fill-opacity="0.25"/><rect x="14" y="3" width="7" height="7" rx="1.8" fill="currentColor" fill-opacity="0.25"/><rect x="3" y="14" width="7" height="7" rx="1.8" fill="currentColor" fill-opacity="0.25"/><rect x="14" y="14" width="7" height="7" rx="1.8" fill="currentColor" fill-opacity="0.25"/></svg>'
+      },
+      {
+        id: 'Son1Saat',
+        label: 'Son 1 Saat',
+        labelEn: 'Last Hour',
+        badgeCls: 'bg-rose-500/15 border-rose-400/35 text-rose-400',
+        tone: 'text-rose-400',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M12 2v3"/><circle cx="12" cy="13" r="8" fill="currentColor" fill-opacity="0.22"/><path d="M12 13V9.2M12 13l2.6 2.1"/></svg>'
+      },
+      {
+        id: 'Radarim',
+        label: 'Radarım',
+        labelEn: 'My Radar',
+        badgeCls: 'bg-amber-500/15 border-amber-400/35 text-amber-300',
+        tone: 'text-amber-300',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.4 15.05 8.6 21.8 9.6 16.9 14.35 18.05 21.1 12 17.9 5.95 21.1 7.1 14.35 2.2 9.6 8.95 8.6 12 2.4" fill="currentColor" fill-opacity="0.28"/></svg>'
+      },
+      {
+        id: 'Alarmlarim',
+        label: 'Alarmlarım',
+        labelEn: 'My Alarms',
+        badgeCls: 'bg-orange-500/15 border-orange-400/35 text-orange-400',
+        tone: 'text-orange-400',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9a5.5 5.5 0 0 1 11 0c0 6.2 2.7 8 2.7 8H3.8s2.7-1.8 2.7-8Z" fill="currentColor" fill-opacity="0.24"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/><path d="M4.2 3.2A9 9 0 0 0 2 8.5M19.8 3.2A9 9 0 0 1 22 8.5"/></svg>'
+      },
+      {
+        id: 'Kripto',
+        label: 'Kripto Para',
+        labelEn: 'Crypto',
+        badgeCls: 'bg-amber-500/15 border-amber-400/35 text-amber-300',
+        tone: 'text-amber-300',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.2 20 7 20 17 12 21.8 4 17 4 7 12 2.2" fill="currentColor" fill-opacity="0.22"/><path d="M13 6.8 8.8 12.6H12l-1 4.6 4.2-5.8H12l1-4.6Z" fill="currentColor" stroke="none"/></svg>'
+      },
+      {
+        id: 'Futbol',
+        label: 'Futbol',
+        labelEn: 'Football',
+        badgeCls: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-400',
+        tone: 'text-emerald-400',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2"/><polygon points="12 7.2 15.8 10 14.3 14.6 9.7 14.6 8.2 10 12 7.2" fill="currentColor" fill-opacity="0.72"/><path d="M12 3v4.2M19.8 9.2 15.8 10M17.2 18.6 14.3 14.6M6.8 18.6 9.7 14.6M4.2 9.2 8.2 10"/></svg>'
+      },
+      {
+        id: 'Basketbol',
+        label: 'Basketbol',
+        labelEn: 'Basketball',
+        badgeCls: 'bg-orange-500/15 border-orange-400/35 text-orange-400',
+        tone: 'text-orange-400',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.22"/><path d="M3 12h18M12 3v18"/><path d="M5.6 5.6c3.4 3.4 3.4 9.4 0 12.8M18.4 5.6c-3.4 3.4-3.4 9.4 0 12.8"/></svg>'
+      },
+      {
+        id: 'Voleybol',
+        label: 'Voleybol',
+        labelEn: 'Volleyball',
+        badgeCls: 'bg-sky-500/15 border-sky-400/35 text-sky-400',
+        tone: 'text-sky-400',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2"/><path d="M12 12a9 9 0 0 0 8.6-3.1M12 12a9 9 0 0 0-7-6.1M12 12a9 9 0 0 0-1.6 8.9"/><path d="M12 12c2.8 1.5 5 4.2 5.9 7.2M12 12C9 10.6 5.9 10.6 3.1 11.9M12 12c-.1-3.3 1.4-6.4 3.9-8.5"/></svg>'
+      },
+      {
+        id: 'E-Spor',
+        label: 'E-Spor',
+        labelEn: 'Esports',
+        badgeCls: 'bg-indigo-500/15 border-indigo-400/35 text-indigo-300',
+        tone: 'text-indigo-300',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6.8" width="20" height="10.4" rx="4.6" fill="currentColor" fill-opacity="0.22"/><path d="M6.2 12h3.8M8.1 10.1v3.8"/><circle cx="15.3" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.8" cy="13.2" r="1.1" fill="currentColor" stroke="none"/></svg>'
+      },
+      {
+        id: 'Döviz',
+        label: 'Döviz',
+        labelEn: 'FX',
+        badgeCls: 'bg-teal-500/15 border-teal-400/35 text-teal-300',
+        tone: 'text-teal-300',
+        icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="13.5" width="3.2" height="5.5" rx="0.8" fill="currentColor" fill-opacity="0.3"/><rect x="10.4" y="10" width="3.2" height="9" rx="0.8" fill="currentColor" fill-opacity="0.3"/><rect x="17.3" y="11.5" width="3.2" height="7.5" rx="0.8" fill="currentColor" fill-opacity="0.3"/><path d="M3.5 9.8 9.2 5.4l4.1 2.8 6.8-4.5"/><path d="M16.9 3.7h3.2v3.2"/></svg>'
+      }
     ];
 
     const state = {
@@ -2668,6 +2754,7 @@
       if (catId === 'Tümü') return state.matches.length;
       if (catId === 'Son1Saat') return state.matches.filter(m => m.closingSoon).length;
       if (catId === 'Radarim') return state.matches.filter(m => state.favorites.has(m.id)).length;
+      if (catId === 'Alarmlarim') return state.matches.filter(m => state.alarms.has(m.id)).length;
       if (catId === 'Kripto') return state.cryptos.length;
       if (catId === 'Spor') return state.matches.filter(m => ['Futbol', 'Basketbol', 'Voleybol', 'E-Spor'].includes(m.cat)).length;
       if (catId === 'Finans') return state.matches.filter(m => m.cat === 'Döviz').length + state.cryptos.length;
@@ -2737,6 +2824,8 @@
         filteredMatches = filteredMatches.filter(m => m.closingSoon);
       } else if (state.activeCategory === 'Radarim') {
         filteredMatches = filteredMatches.filter(m => state.favorites.has(m.id));
+      } else if (state.activeCategory === 'Alarmlarim') {
+        filteredMatches = filteredMatches.filter(m => state.alarms.has(m.id));
       } else if (state.activeCategory === 'Spor') {
         filteredMatches = filteredMatches.filter(m => ['Futbol', 'Basketbol', 'Voleybol', 'E-Spor'].includes(m.cat));
       } else if (state.activeCategory === 'Finans') {
@@ -2861,29 +2950,36 @@
       document.getElementById('seasonBar').style.width = `${state.seasonXp}%`;
       document.getElementById('poolBadge').textContent = `Havuz: ${Math.round(t.poolUsd * KP_PER_USD)} KP`;
       document.getElementById('streakLabel').textContent = `${u.streak} / 7`;
-      document.getElementById('activeCatPill').textContent = state.activeCategory;
+      const isEnUi = state.lang === 'en';
+      const catMetaActive = CATEGORIES.find(c => c.id === state.activeCategory);
+      const pillText = catMetaActive
+        ? (isEnUi ? (catMetaActive.labelEn || catMetaActive.label) : catMetaActive.label)
+        : (state.activeCategory === 'Spor' ? (isEnUi ? 'Sports' : 'Spor') : state.activeCategory === 'Finans' ? (isEnUi ? 'Finance' : 'Finans') : state.activeCategory);
+      document.getElementById('activeCatPill').textContent = pillText;
 
-      // Sol Kategoriler (bilemezsinki.com Ana + Alt Kategori Hiyerarşisi)
+      // Sol Kategoriler (bilemezsinki.com Ana + Alt Kategori Hiyerarşisi · 2 Tonlu İkon Rozetli)
       const cm = document.getElementById('categoryMenu');
       cm.innerHTML = '';
       const appendCatRow = (cat, displayLabel) => {
         const act = state.activeCategory === cat.id;
         const cnt = getCategoryCount(cat.id);
+        const lbl = displayLabel || (isEnUi ? (cat.labelEn || cat.label) : cat.label);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
-          act ? 'bg-teal-500/15 border border-teal-500/30 text-cyan-200 font-semibold' : 'text-slate-300 hover:bg-slate-800/60 border border-transparent'
+        btn.dataset.catId = cat.id;
+        btn.className = `w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+          act ? 'bg-teal-500/15 border border-teal-500/35 text-cyan-200 font-semibold' : 'text-slate-300 hover:bg-slate-800/60 border border-transparent'
         }`;
         btn.innerHTML = `
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="${act ? 'text-cyan-300' : cat.tone}">${cat.icon}</span>
-            <span class="truncate">${displayLabel || cat.label}</span>
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition ${act ? 'bg-teal-500/25 border-teal-400/50 text-cyan-200' : (cat.badgeCls || `bg-[#0e1324] border-slate-800 ${cat.tone}`)}">${cat.icon}</span>
+            <span class="truncate">${lbl}</span>
           </span>
           <span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] shrink-0 ${act ? 'bg-teal-500/20 text-cyan-200' : 'bg-[#0e1324] text-slate-400'}">${cnt}</span>
         `;
         btn.addEventListener('click', () => {
           state.activeCategory = cat.id;
-          if (['Tümü', 'Son1Saat', 'Radarim'].includes(cat.id)) {
+          if (['Tümü', 'Son1Saat', 'Radarim', 'Alarmlarim'].includes(cat.id)) {
             state.activeMainCategory = 'Tümü';
           } else if (['Futbol', 'Basketbol', 'Voleybol', 'E-Spor'].includes(cat.id)) {
             state.activeMainCategory = 'Spor';
@@ -2898,22 +2994,22 @@
 
       const quickHdr = document.createElement('div');
       quickHdr.className = 'text-[10px] uppercase tracking-wider font-semibold text-slate-500 px-2 pt-0.5 pb-1';
-      quickHdr.textContent = 'Hızlı Gezinme';
+      quickHdr.textContent = isEnUi ? 'Quick Nav' : 'Hızlı Gezinme';
       cm.appendChild(quickHdr);
-      ['Tümü', 'Son1Saat', 'Radarim'].forEach(id => {
+      ['Tümü', 'Son1Saat', 'Radarim', 'Alarmlarim'].forEach(id => {
         const meta = CATEGORIES.find(c => c.id === id);
         if (meta) appendCatRow(meta);
       });
 
       const mainHdr = document.createElement('div');
       mainHdr.className = 'text-[10px] uppercase tracking-wider font-semibold text-slate-500 px-2 pt-3 pb-1';
-      mainHdr.textContent = 'Ana Kategoriler';
+      mainHdr.textContent = isEnUi ? 'Main Categories' : 'Ana Kategoriler';
       cm.appendChild(mainHdr);
       const mainRow = document.createElement('div');
       mainRow.className = 'grid grid-cols-2 gap-1.5';
       [
-        { id: 'Spor', label: 'Spor', count: getCategoryCount('Spor') },
-        { id: 'Finans', label: 'Finans', count: getCategoryCount('Finans') }
+        { id: 'Spor', label: isEnUi ? 'Sports' : 'Spor', count: getCategoryCount('Spor'), tone: 'text-emerald-400' },
+        { id: 'Finans', label: isEnUi ? 'Finance' : 'Finans', count: getCategoryCount('Finans'), tone: 'text-amber-300' }
       ].forEach(mc => {
         const act = state.activeMainCategory === mc.id;
         const b = document.createElement('button');
@@ -2922,7 +3018,8 @@
         b.className = `px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer flex items-center justify-between gap-1 ${
           act ? 'bg-teal-500/20 border-teal-500/40 text-cyan-200' : 'bg-[#0e1324] border-slate-800 text-slate-300 hover:border-slate-600'
         }`;
-        b.innerHTML = `<span class="truncate">${mc.label}</span><span class="font-mono text-[10px] opacity-80">${mc.count}</span>`;
+        const mIcon = MAIN_CAT_ICONS[mc.id] || '';
+        b.innerHTML = `<span class="flex items-center gap-1 min-w-0"><span class="${act ? 'text-cyan-200' : mc.tone}">${mIcon}</span><span class="truncate">${mc.label}</span></span><span class="font-mono text-[10px] opacity-80 shrink-0">${mc.count}</span>`;
         b.addEventListener('click', () => {
           if (state.activeMainCategory === mc.id && state.activeCategory === mc.id) {
             state.activeMainCategory = 'Tümü';
@@ -2940,7 +3037,7 @@
 
       const subHdr = document.createElement('div');
       subHdr.className = 'text-[10px] uppercase tracking-wider font-semibold text-slate-500 px-2 pt-3 pb-1';
-      subHdr.textContent = 'Alt Kategoriler';
+      subHdr.textContent = isEnUi ? 'Subcategories' : 'Alt Kategoriler';
       cm.appendChild(subHdr);
       const subIds = state.activeMainCategory === 'Spor'
         ? ['Futbol', 'Basketbol', 'Voleybol', 'E-Spor']
@@ -2949,8 +3046,23 @@
           : ['Futbol', 'Basketbol', 'Voleybol', 'E-Spor', 'Kripto', 'Döviz'];
       subIds.forEach(id => {
         const meta = CATEGORIES.find(c => c.id === id);
-        if (meta) appendCatRow(meta, id === 'Kripto' ? 'Kripto Para' : meta.label);
+        if (meta) appendCatRow(meta);
       });
+
+      // Sol Benim Alanım canlı alt başlıkları
+      if (typeof buildClientProfile === 'function') {
+        const prof = buildClientProfile();
+        const cCount = Array.isArray(prof.coupons) ? prof.coupons.length : 0;
+        const hr = Math.round(prof.couponStats?.hitRatePct || 0);
+        const setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setEl('quickCouponsSub', isEnUi ? `${cCount} slips · ${hr}% hit` : `${cCount} kupon · %${hr} isabet`);
+        setEl('quickBadgesSub', isEnUi ? `${prof.unlockedBadgeCount}/${prof.totalBadgeCount} badges · ${prof.proProgress?.validCount || 0}/20 PRO` : `${prof.unlockedBadgeCount}/${prof.totalBadgeCount} rozet · ${prof.proProgress?.validCount || 0}/20 PRO`);
+        setEl('quickCosmeticsSub', isEnUi ? 'Frame & Title' : 'Çerçeve & Unvan');
+        setEl('quickRefSub', isEnUi ? `${prof.referrals || 0} invites · Copy` : `${prof.referrals || 0} davet · Kopyala`);
+        const wLeft = Math.max(0, DAILY_LIMITS.wheel - dailySpins);
+        setEl('quickWheelSub', isEnUi ? `${wLeft}/${DAILY_LIMITS.wheel} spins left` : `${wLeft}/${DAILY_LIMITS.wheel} hak hazır`);
+        setEl('quickConvertSub', isEnUi ? `${u.kp} KP available` : `${u.kp} KP mevcut`);
+      }
 
       // 7 Günlük Seri
       document.getElementById('streakBoxes').innerHTML = [1,2,3,4,5,6,7].map(d => `
@@ -3363,7 +3475,7 @@
       const mcEl = document.getElementById('monetizationChannelsGrid');
       if (mcEl) {
         const channels = [
-          { id: 'mc_video', icon: UI_ICONS.play, tone: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300', title: 'Ödüllü Video', reward: '+3 CH · +15 GP', meta: `${dailyVideos}/${DAILY_LIMITS.video} bugün`, action: () => document.getElementById('quickVideo').click() },
+          { id: 'mc_video', icon: UI_ICONS.play, tone: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300', title: 'Ödüllü Video', reward: '+3 CH · +15 GP', meta: `${dailyVideos}/${DAILY_LIMITS.video} bugün`, action: () => triggerRewardedVideo() },
           { id: 'mc_wheel', icon: UI_ICONS.wheel, tone: 'bg-teal-500/15 border-teal-500/30 text-cyan-300', title: 'Şans Çarkı (Video)', reward: '+50 CH / +250 GP', meta: `${dailySpins}/${DAILY_LIMITS.wheel} bugün`, action: () => document.getElementById('quickWheel').click() },
           { id: 'mc_offer', icon: UI_ICONS.gamepad, tone: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-300', title: 'Oyun & Uygulama Görevi', reward: '+40..81 KP', meta: 'Anında onay', action: () => document.getElementById('earnTasks').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
           { id: 'mc_survey', icon: UI_ICONS.clipboard, tone: 'bg-amber-500/15 border-amber-500/30 text-amber-300', title: '3 Dakikalık Anketler', reward: '+20..60 KP', meta: 'Her gün yeni', action: () => document.getElementById('earnTasks').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
@@ -3718,8 +3830,8 @@
       }
     }
 
-    // Hızlı Kazan Sol Menü Butonları (API Bağlı — 15 Video/gün + 2 dk bekleme koruması)
-    document.getElementById('quickVideo').addEventListener('click', async () => {
+    // Ödüllü Video işlevi (15 Video/gün + 2 dk bekleme koruması)
+    async function triggerRewardedVideo() {
       if (typeof guardRewardedVideoAction === 'function' && !guardRewardedVideoAction()) return;
       if (realRuleMode) {
         if (dailyVideos >= DAILY_LIMITS.video) {
@@ -3751,10 +3863,42 @@
       me().power += 15;
       toast(`▶ Hızlı Video tamamlandı (${dailyVideos}/${DAILY_LIMITS.video}): +3 CH ve +15 GP hesabına eklendi!`);
       render();
-    });
+    }
+    const quickVideoEl = document.getElementById('quickVideo');
+    if (quickVideoEl) quickVideoEl.addEventListener('click', triggerRewardedVideo);
 
-    document.getElementById('quickOfferwall').addEventListener('click', () => { openTab('kazan'); toast('Oyun görevleri açıldı — tamamla ve +41 KP kazan!'); });
-    document.getElementById('quickSurvey').addEventListener('click', () => { openTab('kazan'); toast('3 Dk Anket duvarı açıldı!'); });
+    // Benim Alanım — Kişisel & Profilim Kısayolları
+    const quickMyCouponsEl = document.getElementById('quickMyCoupons');
+    if (quickMyCouponsEl) quickMyCouponsEl.addEventListener('click', () => {
+      openTab('profil');
+      setTimeout(() => {
+        const sec = document.getElementById('profCouponsSection');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+    const quickMyBadgesEl = document.getElementById('quickMyBadges');
+    if (quickMyBadgesEl) quickMyBadgesEl.addEventListener('click', () => {
+      openTab('profil');
+      setTimeout(() => {
+        const sec = document.getElementById('profProSection');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+    const quickCosmeticsEl = document.getElementById('quickCosmetics');
+    if (quickCosmeticsEl) quickCosmeticsEl.addEventListener('click', () => {
+      state.shopFilter = 'cosmetic';
+      openTab('oduller');
+      render();
+      setTimeout(() => {
+        const bar = document.getElementById('shopFilterBar');
+        if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    });
+    const quickCopyRefEl = document.getElementById('quickCopyRef');
+    if (quickCopyRefEl) quickCopyRefEl.addEventListener('click', () => {
+      const btn = document.getElementById('btnCopyRefLink');
+      if (btn) btn.click();
+    });
 
     async function convertKp(amt) {
       if (apiConnected) {
@@ -4059,10 +4203,11 @@
       renderMatchesList();
     });
     document.getElementById('activeAlarmBadge').addEventListener('click', () => {
-      state.activeCategory = 'Radarim';
+      state.activeCategory = 'Alarmlarim';
+      state.activeMainCategory = 'Tümü';
       openTab('tahmin');
       render();
-      toast(`Benim Radarım açıldı — ${state.alarms.size} etkinlikte kapanış alarmı aktif.`);
+      toast(`Alarmlarım açıldı — ${state.alarms.size} etkinlikte kapanış alarmı aktif.`);
     });
 
     document.getElementById('dmClose').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
@@ -4381,6 +4526,8 @@
       const left = Math.max(0, DAILY_LIMITS.wheel - dailySpins);
       const pill = document.getElementById('wheelQuotaPill');
       if (pill) pill.textContent = `${left}/${DAILY_LIMITS.wheel} Hak`;
+      const sideSub = document.getElementById('quickWheelSub');
+      if (sideSub) sideSub.textContent = state.lang === 'en' ? `${left}/${DAILY_LIMITS.wheel} spins left` : `${left}/${DAILY_LIMITS.wheel} hak hazır`;
       const dotsWrap = document.getElementById('wheelQuotaDots');
       if (dotsWrap) {
         dotsWrap.innerHTML = Array.from({ length: DAILY_LIMITS.wheel }, (_, i) => {
@@ -6770,7 +6917,8 @@
         history: 'Geçmiş', admin: 'Yönetici', modeReal: 'Mod: Gerçek Kural', modeFast: 'Mod: Hızlı Test',
         themeLight: 'Aydınlık', themeDark: 'Koyu', apiLive: '● Canlı', apiPreview: '● Önizleme',
         blkColNo: 'Blok #', blkColTime: 'Saat', blkColPool: 'Dağıtılan Havuz', blkColUsers: 'Katılımcı', blkColMine: 'Senin Payın',
-        fIconTournaments: 'Turnuvalar', fIconCommunity: 'Topluluk & Sıralama', fIconSponsor: 'Sponsorluk & Destek', fIconAlerts: 'Bildirimler'
+        fIconTournaments: 'Turnuvalar', fIconCommunity: 'Topluluk & Sıralama', fIconSponsor: 'Sponsorluk & Destek', fIconAlerts: 'Bildirimler',
+        mySpaceTitle: 'Benim Alanım', qaCoupons: 'Kuponlarım', qaBadges: 'Rozetler & PRO', qaCosmetics: 'Profil Görünümü', qaRef: 'Davet Kodum', qaWheel: 'Günlük Çark', qaConvert: 'KP → CH Çevir'
       },
       en: {
         tahmin: 'Predict', turnuva: 'Tournaments', kazan: 'Earn', topluluk: 'Ranking', oduller: 'Rewards', profil: 'Profile',
@@ -6800,7 +6948,8 @@
         history: 'History', admin: 'Admin', modeReal: 'Mode: Real Rules', modeFast: 'Mode: Fast Test',
         themeLight: 'Light', themeDark: 'Dark', apiLive: '● Live', apiPreview: '● Preview',
         blkColNo: 'Block #', blkColTime: 'Time', blkColPool: 'Distributed Pool', blkColUsers: 'Players', blkColMine: 'Your Share',
-        fIconTournaments: 'Tournaments', fIconCommunity: 'Community & Ranking', fIconSponsor: 'Sponsorship & Support', fIconAlerts: 'Alerts'
+        fIconTournaments: 'Tournaments', fIconCommunity: 'Community & Ranking', fIconSponsor: 'Sponsorship & Support', fIconAlerts: 'Alerts',
+        mySpaceTitle: 'My Space', qaCoupons: 'My Slips', qaBadges: 'Badges & PRO', qaCosmetics: 'Appearance', qaRef: 'Invite Code', qaWheel: 'Daily Wheel', qaConvert: 'Convert KP → CH'
       }
     };
     function applyLanguage(lang) {
@@ -6868,6 +7017,8 @@
         if (slug === 'uyum') btn.textContent = dict.legalComplianceTab;
       });
       if (typeof updateBlockRewardPanels === 'function') updateBlockRewardPanels();
+      const catMenuEl = document.getElementById('categoryMenu');
+      if (typeof render === 'function' && catMenuEl && catMenuEl.children.length) render();
     }
     const btnLang = document.getElementById('btnLangSwitch');
     if (btnLang) btnLang.addEventListener('click', () => {
