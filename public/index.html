@@ -2851,7 +2851,12 @@
         filteredMatches.sort((a, b) => (b.participants || 0) - (a.participants || 0));
       }
 
-      document.getElementById('activeCatPill').textContent = `${state.activeCategory} · ${filteredMatches.length}`;
+      const _isEnPill = state.lang === 'en';
+      const _pillMeta = CATEGORIES.find(c => c.id === state.activeCategory);
+      const _pillLabel = _pillMeta
+        ? (_isEnPill ? (_pillMeta.labelEn || _pillMeta.label) : _pillMeta.label)
+        : (state.activeCategory === 'Spor' ? (_isEnPill ? 'Sports' : 'Spor') : state.activeCategory === 'Finans' ? (_isEnPill ? 'Finance' : 'Finans') : state.activeCategory);
+      document.getElementById('activeCatPill').textContent = `${_pillLabel} · ${filteredMatches.length}`;
       ml.innerHTML = '';
 
       if (!filteredMatches.length) {
@@ -3006,20 +3011,20 @@
       mainHdr.textContent = isEnUi ? 'Main Categories' : 'Ana Kategoriler';
       cm.appendChild(mainHdr);
       const mainRow = document.createElement('div');
-      mainRow.className = 'grid grid-cols-2 gap-1.5';
+      mainRow.className = 'space-y-1';
       [
-        { id: 'Spor', label: isEnUi ? 'Sports' : 'Spor', count: getCategoryCount('Spor'), tone: 'text-emerald-400' },
-        { id: 'Finans', label: isEnUi ? 'Finance' : 'Finans', count: getCategoryCount('Finans'), tone: 'text-amber-300' }
+        { id: 'Spor', label: isEnUi ? 'Sports' : 'Spor', count: getCategoryCount('Spor'), badgeCls: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-400' },
+        { id: 'Finans', label: isEnUi ? 'Finance' : 'Finans', count: getCategoryCount('Finans'), badgeCls: 'bg-amber-500/15 border-amber-400/35 text-amber-300' }
       ].forEach(mc => {
         const act = state.activeMainCategory === mc.id;
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.mainCat = mc.id;
-        b.className = `px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer flex items-center justify-between gap-1 ${
-          act ? 'bg-teal-500/20 border-teal-500/40 text-cyan-200' : 'bg-[#0e1324] border-slate-800 text-slate-300 hover:border-slate-600'
+        b.className = `w-full px-2 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-between gap-2 ${
+          act ? 'bg-teal-500/20 border-teal-500/40 text-cyan-200' : 'bg-[#0e1324] border-slate-800 text-slate-200 hover:border-slate-600'
         }`;
         const mIcon = MAIN_CAT_ICONS[mc.id] || '';
-        b.innerHTML = `<span class="flex items-center gap-1 min-w-0"><span class="${act ? 'text-cyan-200' : mc.tone}">${mIcon}</span><span class="truncate">${mc.label}</span></span><span class="font-mono text-[10px] opacity-80 shrink-0">${mc.count}</span>`;
+        b.innerHTML = `<span class="flex items-center gap-2 min-w-0"><span class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${act ? 'bg-teal-500/25 border-teal-400/50 text-cyan-200' : mc.badgeCls}">${mIcon}</span><span>${mc.label}</span></span><span class="px-1.5 py-0.5 rounded-md font-mono text-[10px] shrink-0 ${act ? 'bg-teal-500/20 text-cyan-200' : 'bg-[#12172b] text-slate-400'}">${mc.count}</span>`;
         b.addEventListener('click', () => {
           if (state.activeMainCategory === mc.id && state.activeCategory === mc.id) {
             state.activeMainCategory = 'Tümü';
