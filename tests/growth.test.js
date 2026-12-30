@@ -68,3 +68,31 @@ test('Sanal KP->CH çevrimi, Günlük Çark, Seri Kurtarma, %25 Partner Referans
     await new Promise(resolve => server.close(resolve));
   }
 });
+import { DAILY_WHEEL_PRIZES, spinDailyWheel } from '../src/services/growthService.js';
+
+test('8 dilimli Gunluk Sans Carki agirliklari, <=1.5 CH beklenen maliyet ve %65 net kasa kari korunur', () => {
+  assert.equal(DAILY_WHEEL_PRIZES.length, 8);
+  const totalWeight = DAILY_WHEEL_PRIZES.reduce((s, p) => s + p.weight, 0);
+  assert.equal(Number(totalWeight.toFixed(2)), 100);
+
+  assert.ok(DAILY_WHEEL_PRIZES.some(p => p.type === 'CH' && p.amount === 50 && p.tier === 'jackpot'));
+  assert.ok(DAILY_WHEEL_PRIZES.some(p => p.type === 'GP' && p.amount === 250));
+  assert.ok(DAILY_WHEEL_PRIZES.some(p => p.type === 'TICKET' && p.amount === 1));
+  assert.ok(DAILY_WHEEL_PRIZES.some(p => p.type === 'OC' && p.amount === 10));
+
+  const expectedCh = DAILY_WHEEL_PRIZES
+    .filter(p => p.type === 'CH')
+    .reduce((s, p) => s + (p.amount * p.weight) / 100, 0);
+  assert.ok(expectedCh <= 1.5, `Expected CH too high: ${expectedCh}`);
+
+  const store = createSystemStore();
+  for (let i = 0; i < 12; i++) {
+    const res = spinDailyWheel(store, { eventId: `w_ev_${i}`, userId: 'u_wheel_test' });
+    assert.equal(res.ok, true);
+    assert.equal(typeof res.sliceIndex, 'number');
+    assert.ok(res.sliceIndex >= 0 && res.sliceIndex < 8);
+    assert.equal(res.prize.sliceIndex, res.sliceIndex);
+  }
+  const marginPct = (store.treasury.houseNetProfitUsd / store.treasury.grossRevenueUsd) * 100;
+  assert.equal(Number(marginPct.toFixed(1)), 65.0);
+});

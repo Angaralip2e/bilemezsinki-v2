@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { addPowerLedger, addUsdtLedger, ensureUser } from '../db/store.js';
 import { recordExternalRevenue } from './revenueAndBlockService.js';
 import { appendAuditLog } from './auditAndComplianceService.js';
@@ -47,8 +48,29 @@ export function convertVirtualKpToCh(store, { userId, kpAmount }) {
   };
 }
 
+export const DAILY_WHEEL_PRIZES = [
+  { sliceIndex: 0, type: 'CH', amount: 50, label: '+50 CH', subLabel: 'BÜYÜK ÖDÜL', tier: 'jackpot', weight: 0.5 },
+  { sliceIndex: 1, type: 'GP', amount: 75, label: '+75 GP', subLabel: 'GÜÇ ARTIŞI', tier: 'common', weight: 22.0 },
+  { sliceIndex: 2, type: 'TICKET', amount: 1, label: '+1 BİLET', subLabel: 'ÇEKİLİŞ (25 CH)', tier: 'bonus', weight: 20.0 },
+  { sliceIndex: 3, type: 'GP', amount: 150, label: '+150 GP', subLabel: 'MEGA GÜÇ', tier: 'rare', weight: 18.0 },
+  { sliceIndex: 4, type: 'CH', amount: 5, label: '+5 CH', subLabel: 'CEP HARÇLIĞI', tier: 'common', weight: 8.0 },
+  { sliceIndex: 5, type: 'OC', amount: 10, label: '+%10 OC', subLabel: 'GÜÇ ÇARPANI', tier: 'rare', weight: 16.0 },
+  { sliceIndex: 6, type: 'GP', amount: 250, label: '+250 GP', subLabel: 'SÜPER GÜÇ', tier: 'epic', weight: 11.5 },
+  { sliceIndex: 7, type: 'CH', amount: 15, label: '+15 CH', subLabel: 'SÜPER CH', tier: 'epic', weight: 4.0 }
+];
+
+function pickWeightedWheelPrize() {
+  const roll = crypto.randomInt(0, 1000);
+  let acc = 0;
+  for (const prize of DAILY_WHEEL_PRIZES) {
+    acc += Math.round(prize.weight * 10);
+    if (roll < acc) return prize;
+  }
+  return DAILY_WHEEL_PRIZES[1];
+}
+
 /**
- * Gunluk Cark (Odullu video ile doner -> kasaya nakit gelir, oyuncuya CH / Overclock, nakit maliyet $0)
+ * Gunluk Cark (8 dilimli agirlikli luks cark; beklenen CH = 1.25 CH <= $0.0010, %65 net kasa kari korunur)
  */
 export function spinDailyWheel(store, { eventId, userId }) {
   if (eventId && store.processedEvents.has(eventId)) {
@@ -67,19 +89,14 @@ export function spinDailyWheel(store, { eventId, userId }) {
 
   if (eventId) store.processedEvents.add(eventId);
 
-  const prizes = [
-    { type: 'CH', amount: 2, label: '+2 CH' },
-    { type: 'CH', amount: 4, label: '+4 CH' },
-    { type: 'OC', amount: 5, label: '+%5 Overclock' },
-    { type: 'GP', amount: 40, label: '+40 GP' }
-  ];
-  const prize = prizes[store.ledgers.revenue.length % prizes.length];
+  const prize = pickWeightedWheelPrize();
 
   if (prize.type === 'CH') user.chPoints += prize.amount;
   if (prize.type === 'OC') user.overclockPct = Math.min(50, (user.overclockPct || 0) + prize.amount);
   if (prize.type === 'GP') addPowerLedger(store, { userId, delta: prize.amount, reason: 'daily_wheel', refId: eventId });
+  if (prize.type === 'TICKET') user.raffleTickets = (user.raffleTickets || 0) + prize.amount;
 
-  return { ok: true, prize, revenue: rev };
+  return { ok: true, prize, sliceIndex: prize.sliceIndex, revenue: rev };
 }
 
 /**

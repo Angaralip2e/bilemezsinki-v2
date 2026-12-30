@@ -49,7 +49,7 @@ export function getMonetizationOverview(store, userId, { isAdmin = false, nowMs 
     {
       id: 'daily_wheel',
       title: 'Günlük Şans Çarkı (Video)',
-      reward: '+2..6 CH / GP',
+      reward: '+50 CH / +250 GP',
       progress: `${quota.wheel.used} / ${quota.wheel.limit}`,
       channel: 'rewarded_video',
       houseMarginPct: 65,
