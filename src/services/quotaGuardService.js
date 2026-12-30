@@ -11,6 +11,8 @@ export const ACTION_COOLDOWN_MS = {
 };
 
 export const CRYPTO_ROUND_MS = 15 * 60 * 1000; // 15 dakika
+export const CRYPTO_FAST_ROUND_MS = 5 * 60 * 1000; // 5 dakika Hizli Tur (yalnizca BTC)
+export const FAST_ROUND_DAILY_LIMIT = 12; // Gunde en fazla 12 Hizli Tur
 
 function getTurkeyDateKey(nowMs = Date.now()) {
   return new Date(nowMs + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -31,7 +33,8 @@ function ensureQuotaBucket(store, userId, nowMs = Date.now()) {
       video: 0,
       streak: 0,
       lastActionAt: {},
-      cryptoLocks: {}
+      cryptoLocks: {},
+      fastRounds: 0
     };
     store.quotas.set(userId, fresh);
     return fresh;
@@ -79,11 +82,41 @@ export function consumeDailyQuota(store, { userId, action, nowMs = Date.now(), s
 /**
  * 15 dakikalik kripto turunda ayni coine yalnizca 1 tahmin kilidi
  */
-export function lockCryptoRoundSlot(store, { userId, symbol, nowMs = Date.now() }) {
+export function lockCryptoRoundSlot(store, { userId, symbol, fast = false, nowMs = Date.now() }) {
   const bucket = ensureQuotaBucket(store, userId, nowMs);
-  const windowId = getCryptoWindowId(nowMs);
-  const key = String(symbol || 'BTC').toUpperCase();
+  const sym = String(symbol || 'BTC').toUpperCase();
 
+  if (fast) {
+    if (sym !== 'BTC') {
+      return { ok: false, statusCode: 400, reason: '5 dakikalık Hızlı Tur yalnızca BTC için açıktır.' };
+    }
+    if (!bucket.cryptoLocks) bucket.cryptoLocks = {};
+    if ((bucket.fastRounds || 0) >= FAST_ROUND_DAILY_LIMIT) {
+      return {
+        ok: false,
+        statusCode: 429,
+        reason: `Hızlı Tur günlük limitin (${FAST_ROUND_DAILY_LIMIT}/${FAST_ROUND_DAILY_LIMIT}) doldu. Yarın 00:00’da yenilenir.`
+      };
+    }
+    const fastWindowId = Math.floor(nowMs / CRYPTO_FAST_ROUND_MS);
+    const fastKey = 'BTC_5M';
+    if (bucket.cryptoLocks[fastKey] === fastWindowId) {
+      const nextMs = (fastWindowId + 1) * CRYPTO_FAST_ROUND_MS;
+      const remainSec = Math.max(1, Math.ceil((nextMs - nowMs) / 1000));
+      return {
+        ok: false,
+        statusCode: 429,
+        reason: `Bu 5 dakikalık BTC turunda zaten tahmin yaptın. Yeni tur için ${Math.floor(remainSec / 60)} dk ${remainSec % 60} sn bekle.`,
+        retryAfterSec: remainSec
+      };
+    }
+    bucket.cryptoLocks[fastKey] = fastWindowId;
+    bucket.fastRounds = (bucket.fastRounds || 0) + 1;
+    return { ok: true, symbol: 'BTC', fast: true, windowId: fastWindowId, fastUsed: bucket.fastRounds, fastLimit: FAST_ROUND_DAILY_LIMIT };
+  }
+
+  const windowId = getCryptoWindowId(nowMs);
+  const key = sym;
   if (bucket.cryptoLocks[key] === windowId) {
     const nextWindowMs = (windowId + 1) * CRYPTO_ROUND_MS;
     const remainSec = Math.max(1, Math.ceil((nextWindowMs - nowMs) / 1000));

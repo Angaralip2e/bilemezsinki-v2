@@ -2088,6 +2088,11 @@
             ▼ Düşer (15 Dk Tahmin)
           </button>
         </div>
+        <div id="caFastRow" class="hidden w-full flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/70">
+          <span class="text-[11px] text-slate-400"><strong class="text-cyan-300">⚡ Hızlı Tur (BTC · 5 dk):</strong> yarım ödül, günde 12 tur</span>
+          <button id="caFastUp" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold transition cursor-pointer">▲ Yükselir (5 Dk)</button>
+          <button id="caFastDown" type="button" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition cursor-pointer">▼ Düşer (5 Dk)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2354,6 +2359,8 @@
         { id: 'cos_frame_teal', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'teal', title: 'Zümrüt Neon Çerçeve', mode: 'ch', price: 250, supplierCostUsd: 0, tag: 'Profil & Sıralama Çerçevesi' },
         { id: 'cos_frame_gold', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'gold', title: 'Altın Arena Çerçevesi', mode: 'ch', price: 350, supplierCostUsd: 0, tag: 'Profil & Sıralama Çerçevesi' },
         { id: 'cos_name_gold', cat: 'cosmetic', cosmeticSlot: 'nameColor', cosmeticValue: 'gold', title: 'Altın İsim Rengi', mode: 'ch', price: 300, supplierCostUsd: 0, tag: 'Sıralamada Özel İsim Rengi' },
+        { id: 'cos_title_cirak', cat: 'cosmetic', cosmeticSlot: 'title', cosmeticValue: 'Çaylak Kâhin', title: 'Başlangıç Unvanı: Çaylak Kâhin', mode: 'ch', price: 100, supplierCostUsd: 0, tag: 'İlk Ödülün · Özel Profil Unvanı' },
+        { id: 'cos_title_btc', cat: 'cosmetic', cosmeticSlot: 'title', cosmeticValue: 'BTC Avcısı', title: 'Özel Unvan: BTC Avcısı', mode: 'ch', price: 150, supplierCostUsd: 0, tag: 'Özel Profil Unvanı' },
         { id: 'cos_title_kahin', cat: 'cosmetic', cosmeticSlot: 'title', cosmeticValue: 'Derbi Kahini', title: 'Unvan: Derbi Kahini', mode: 'ch', price: 450, supplierCostUsd: 0, tag: 'Özel Profil Unvanı' },
         { id: 'kp_pack', cat: 'special', title: 'Özel PRO Rozet & 500 CH', mode: 'kp', price: 100, supplierCostUsd: 0, tag: 'Sanal KP Mağaza Paketi' }
       ],
@@ -3398,6 +3405,8 @@
         cos_frame_teal: './assets/shop-pro-badge.svg',
         cos_frame_gold: './assets/shop-pro-badge.svg',
         cos_name_gold: './assets/shop-pro-badge.svg',
+        cos_title_cirak: './assets/shop-pro-badge.svg',
+        cos_title_btc: './assets/shop-pro-badge.svg',
         cos_title_kahin: './assets/shop-pro-badge.svg',
         kp_pack: './assets/shop-pro-badge.svg',
         pro: './assets/shop-pro-badge.svg'
@@ -5127,9 +5136,10 @@
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
-    async function playCryptoRound(symbol, dir) {
+    async function playCryptoRound(symbol, dir, fast = false) {
       const c = state.cryptos.find(x => x.symbol === symbol);
       if (!c) return;
+      if (fast && symbol !== 'BTC') { toast('Hızlı Tur yalnızca BTC için açıktır.'); return; }
       const u = me();
       state.quests.crypto = true;
       state.cryptoRoundsPlayed = (state.cryptoRoundsPlayed || 0) + 1;
@@ -5145,10 +5155,11 @@
           startPrice: c.price,
           closePrice,
           use2xTurbo: turbo,
-          turboSource: 'rewarded_video'
+          turboSource: 'rewarded_video',
+          fast
         });
         if (res && res.ok === false) {
-          toast(res.reason || 'Bu kripto turu şu an kilitli (15 dk bekleme).');
+          toast(res.reason || (fast ? 'Bu Hızlı Tur şu an kilitli (5 dk bekleme).' : 'Bu kripto turu şu an kilitli (15 dk bekleme).'));
           return;
         }
         addXp(25);
@@ -5159,9 +5170,10 @@
       }
       if (turbo) addRevenue('rewarded_video', 0.015);
       const won = Math.random() > 0.42;
-      const gain = won ? (turbo ? 280 : 140) : 15;
+      const baseGain = won ? (turbo ? 280 : 140) : 15;
+      const gain = fast ? Math.round(baseGain * 0.5) : baseGain;
       u.power += gain;
-      if (won) u.ch += 3;
+      if (won) u.ch += fast ? 1 : 3;
       addXp(25);
       c.price = closePrice;
       c.pts = [...c.pts.slice(1), Math.max(6, Math.min(24, Math.round(14 + (Math.random() - 0.5) * 14)))];
@@ -5276,6 +5288,8 @@
     }
 
     function renderAnalysisModal() {
+      const fastRowEl = document.getElementById('caFastRow');
+      if (fastRowEl) fastRowEl.classList.toggle('hidden', caState.symbol !== 'BTC');
       const coin = state.cryptos.find(x => x.symbol === caState.symbol) || state.cryptos[0];
       const badge = (window.__COIN_BADGES && window.__COIN_BADGES[caState.symbol]) || { cls: 'bg-slate-800 border-slate-700', svg: UI_ICONS.zap };
       const badgeEl = document.getElementById('caCoinBadge');
@@ -5565,6 +5579,8 @@
     });
     document.getElementById('caPlayUp').addEventListener('click', () => playCryptoRound(caState.symbol, 'YÜKSELİR'));
     document.getElementById('caPlayDown').addEventListener('click', () => playCryptoRound(caState.symbol, 'DÜŞER'));
+    document.getElementById('caFastUp').addEventListener('click', () => playCryptoRound(caState.symbol, 'YÜKSELİR', true));
+    document.getElementById('caFastDown').addEventListener('click', () => playCryptoRound(caState.symbol, 'DÜŞER', true));
 
     function patchCryptoCardsInPlace() {
       state.cryptos.forEach(c => {

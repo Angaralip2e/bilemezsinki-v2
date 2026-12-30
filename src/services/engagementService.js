@@ -15,7 +15,8 @@ export function playAndSettleCryptoRound(store, {
   startPrice = 92500,
   closePrice = 92800,
   use2xTurbo = false,
-  turboSource = 'rewarded_video' // 'rewarded_video' | 'burn_ch'
+  turboSource = 'rewarded_video', // 'rewarded_video' | 'burn_ch'
+  fast = false // 5 dk Hizli Tur: odul yarim
 }) {
   if (eventId && store.processedEvents.has(eventId)) {
     return { duplicate: true, eventId };
@@ -48,7 +49,8 @@ export function playAndSettleCryptoRound(store, {
   const outcome = settleCryptoPrediction({ startPrice, closePrice, pick });
   if (eventId) store.processedEvents.add(eventId);
 
-  const gainedPower = outcome.won && turboApplied ? outcome.gainedPower * 2 : outcome.gainedPower;
+  const basePower = outcome.won && turboApplied ? outcome.gainedPower * 2 : outcome.gainedPower;
+  const gainedPower = fast ? Math.round(basePower * 0.5) : basePower;
   if (gainedPower > 0) {
     addPowerLedger(store, {
       userId,
@@ -60,7 +62,7 @@ export function playAndSettleCryptoRound(store, {
 
   if (outcome.won) {
     user.overclockPct = Math.min(50, (user.overclockPct || 0) + outcome.gainedOverclockPct);
-    user.chPoints += 3;
+    user.chPoints += fast ? 1 : 3;
   }
 
   return {

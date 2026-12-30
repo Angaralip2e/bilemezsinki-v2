@@ -1087,9 +1087,9 @@ export function createAddonServer({
         const { json } = await readJsonBody(req);
         const actor = requireUserActor(req, json.userId || 'u_demo');
         if (!actor.ok) return sendJson(res, actor.statusCode, actor, {}, req);
-        const lock = lockCryptoRoundSlot(store, { userId: actor.userId, symbol: json.symbol || 'BTC' });
-        if (!lock.ok) return sendJson(res, 429, lock, {}, req);
-        const result = playAndSettleCryptoRound(store, { ...json, userId: actor.userId });
+        const lock = lockCryptoRoundSlot(store, { userId: actor.userId, symbol: json.symbol || 'BTC', fast: json.fast === true });
+        if (!lock.ok) return sendJson(res, lock.statusCode || 429, lock, {}, req);
+        const result = playAndSettleCryptoRound(store, { ...json, userId: actor.userId, fast: json.fast === true });
         persist();
         return sendJson(res, 200, { ...result, roundLock: lock, treasury: getTreasurySummary(store) }, {}, req);
       }

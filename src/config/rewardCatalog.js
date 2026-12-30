@@ -131,6 +131,30 @@ export const BILEMEZSINKI_REWARD_CATALOG = [
     supplierCostUsd: 0,
     minGrossRevenueBackedUsd: 0,
     delivery: 'ANINDA_KOZMETIK'
+  },
+  {
+    id: 'cos_title_cirak',
+    category: 'cosmetic',
+    cosmeticSlot: 'title',
+    cosmeticValue: 'Çaylak Kâhin',
+    title: 'Başlangıç Unvanı: Çaylak Kâhin',
+    costCh: 100,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'ANINDA_KOZMETIK'
+  },
+  {
+    id: 'cos_title_btc',
+    category: 'cosmetic',
+    cosmeticSlot: 'title',
+    cosmeticValue: 'BTC Avcısı',
+    title: 'Özel Unvan: BTC Avcısı',
+    costCh: 150,
+    costUsdt: 0,
+    supplierCostUsd: 0,
+    minGrossRevenueBackedUsd: 0,
+    delivery: 'ANINDA_KOZMETIK'
   }
 ];
 
