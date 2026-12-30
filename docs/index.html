@@ -1033,7 +1033,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-sm font-bold text-white">Dijital Ödül Kataloğu, Sanal KP → CH &amp; +18 KYC</h2>
-              <p class="text-xs text-slate-400">KP şu an %100 sanaldır (1 KP = 10 CH · 1.000 CH = $1 baz, E-Pinler %25 kasa marjlı ve 4× gelir kilitli).</p>
+              <p class="text-xs text-slate-400">CH puanlarınla kozmetik, çekiliş bileti ve dijital ödüller alabilirsin. KP şu an sanaldır (1 KP = 10 CH).</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button id="btnConvert25" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer">25 KP → 250 CH</button>
@@ -1045,7 +1045,7 @@
               <button type="button" data-sfilter="ALL" class="sfilter-btn px-3 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Tümü (11)</button>
               <button type="button" data-sfilter="epin" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Oyun E-Pin</button>
               <button type="button" data-sfilter="gift" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Hediye &amp; Yayın</button>
-              <button type="button" data-sfilter="cosmetic" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-cyan-300 hover:border-cyan-400 font-medium cursor-pointer transition">Kozmetik ($0)</button>
+              <button type="button" data-sfilter="cosmetic" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-cyan-300 hover:border-cyan-400 font-medium cursor-pointer transition">Kozmetik</button>
               <button type="button" data-sfilter="special" class="sfilter-btn px-3 py-1 rounded-lg bg-[#0e1324] border border-slate-700 text-slate-300 hover:border-slate-500 font-medium cursor-pointer transition">Çekiliş &amp; PRO</button>
             </div>
             <span id="shopVisibleCount" class="text-[11px] font-mono text-slate-400">11 ürün</span>
@@ -1056,7 +1056,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-white">Teslim Alınan E-Pin Kodlarım</h3>
-              <p class="text-xs text-slate-400">Satın aldığın anlık dijital kodlar yalnızca sana özel bu kutuda saklanır. Audit kayıtlarında maskelenir.</p>
+              <p class="text-xs text-slate-400">Satın aldığın anlık dijital kodlar yalnızca sana özel bu kutuda güvenle saklanır.</p>
             </div>
             <span id="deliveredCodesCount" class="px-2.5 py-1 rounded-full bg-[#0e1324] border border-slate-700 text-[11px] font-mono text-cyan-300">0 kod</span>
           </div>
@@ -1444,11 +1444,35 @@
       <div class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white">Kuponum</h2>
-          <span id="slipCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-300">0 seçim</span>
+          <span id="slipCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-300">0/10 seçim</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0e1324] border border-slate-800 text-[11px]">
+          <button id="btnSlipModeFree" type="button" data-slip-mode="free" class="slip-mode-btn py-1.5 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition">Ücretsiz</button>
+          <button id="btnSlipModeCh" type="button" data-slip-mode="ch" class="slip-mode-btn py-1.5 rounded-lg text-slate-300 hover:text-white font-medium cursor-pointer transition">CH Kuponu</button>
         </div>
 
         <div id="slipItems" class="space-y-2 text-xs text-slate-400">
           Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.
+        </div>
+
+        <div id="slipStakeBox" class="hidden p-2.5 rounded-xl bg-[#0e1324] border border-slate-800 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <label for="slipStakeInput" class="text-slate-300 font-semibold">CH Miktarı</label>
+            <span class="font-mono text-[11px] text-cyan-300">Bakiye: <strong id="slipChBal">1.400 CH</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="slipStakeInput" type="number" min="10" max="500" step="5" value="25" class="w-full px-2.5 py-1.5 rounded-lg bg-[#12172b] border border-slate-700 focus:border-teal-400 focus:outline-none font-mono font-bold text-white text-xs" />
+            <span class="text-[11px] font-mono text-slate-400 shrink-0">CH</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1 text-[10.5px] font-mono">
+            <button type="button" data-stake="10" class="stake-preset-btn py-1 rounded-lg bg-[#12172b] border border-slate-700 hover:border-teal-400 text-slate-200 cursor-pointer transition">10</button>
+            <button type="button" data-stake="25" class="stake-preset-btn py-1 rounded-lg bg-[#12172b] border border-slate-700 hover:border-teal-400 text-slate-200 cursor-pointer transition">25</button>
+            <button type="button" data-stake="50" class="stake-preset-btn py-1 rounded-lg bg-[#12172b] border border-slate-700 hover:border-teal-400 text-slate-200 cursor-pointer transition">50</button>
+            <button type="button" data-stake="100" class="stake-preset-btn py-1 rounded-lg bg-[#12172b] border border-slate-700 hover:border-teal-400 text-slate-200 cursor-pointer transition">100</button>
+            <button type="button" data-stake="MAX" class="stake-preset-btn py-1 rounded-lg bg-teal-500/15 border border-teal-500/35 hover:border-teal-400 text-cyan-300 font-semibold cursor-pointer transition">Maks</button>
+          </div>
+          <div class="text-[10px] text-slate-400">En az 10 CH, en fazla 500 CH (mevcut CH bakiyenle sınırlı).</div>
         </div>
 
         <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer text-xs">
@@ -1465,17 +1489,17 @@
             <strong id="slipOdds" class="font-mono text-white">1.00x</strong>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-400">Tahmin Puanı (Ücretsiz)</span>
-            <strong class="font-mono text-cyan-300">3–15 CH</strong>
+            <span id="slipRuleLabel" class="text-slate-400">Günlük Ücretsiz Hak</span>
+            <strong id="slipRuleVal" class="font-mono text-cyan-300">5 / 5 hak</strong>
           </div>
           <div class="flex justify-between">
             <span class="text-slate-400">Olası Kazanç</span>
-            <strong id="slipPotential" class="font-mono text-emerald-400">0 GP + 0 CH</strong>
+            <strong id="slipPotential" class="font-mono text-emerald-400">0 GP</strong>
           </div>
         </div>
 
         <button id="btnPlayCoupon" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs transition cursor-pointer">
-          Kuponu Onayla (Ücretsiz)
+          Ücretsiz Kuponu Onayla (0 CH)
         </button>
       </div>
 
@@ -1600,7 +1624,7 @@
             <span data-i18n="fTrustTitle" class="font-bold text-white">%100 ÜCRETSİZ ARENA</span>
             <span class="text-amber-400 font-mono text-[11px] tracking-tighter">★★★★★</span>
           </div>
-          <div data-i18n="fTrustSub" class="text-[10px] font-mono text-emerald-400">ŞEFFAF 10 DK HAVUZ · ZERO_THIRD_PARTY_LOGOS</div>
+          <div data-i18n="fTrustSub" class="text-[10px] font-mono text-emerald-400">ŞEFFAF 10 DK HAVUZ · ÖZGÜN TASARIM</div>
         </div>
 
         <div class="flex lg:justify-end">
@@ -2096,7 +2120,7 @@
       <div id="legalModalSections" class="space-y-2.5"></div>
 
       <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-        <span>Bilemezsinki 2.0 · %100 Ücretsiz · Yatırımsız · ZERO_THIRD_PARTY_LOGOS</span>
+        <span>Bilemezsinki 2.0 · %100 Ücretsiz · Yatırımsız · Özgün Tasarım · Telifsiz</span>
         <span>İletişim: <strong class="text-slate-200">destek@bilemezsinki.com</strong></span>
       </div>
     </div>
@@ -2319,18 +2343,20 @@
         { name: 'CyberHash', members: 9, power: 11200, rewardKp: 1500 }
       ],
       shop: [
-        { id: 'vp', cat: 'epin', title: 'Valorant 375 VP', mode: 'ch', price: 3500, supplierCostUsd: 2.80, tag: 'Anında Kod · 4× Kasa Korumalı' },
-        { id: 'uc', cat: 'epin', title: 'PUBG Mobile 60 UC', mode: 'ch', price: 1250, supplierCostUsd: 0.99, tag: 'Mobil Oyun E-Pin · 4× Kasa Korumalı' },
-        { id: 'steam', cat: 'gift', title: 'Steam $5 Kodu', mode: 'ch', price: 6250, supplierCostUsd: 5.00, tag: 'Anında Dijital Kod · 4× Kasa Korumalı' },
-        { id: 'media', cat: 'gift', title: 'Dijital Yayın & Müzik 1 Ay', mode: 'ch', price: 4400, supplierCostUsd: 3.50, tag: 'Anında Hediye Kodu · 4× Kasa Korumalı' },
-        { id: 'tkt', cat: 'special', title: 'Haftalık Çekiliş Bileti', mode: 'ch', price: 50, supplierCostUsd: 0, tag: 'CH Yakımı ($0 Maliyet)' },
-        { id: 'mini_tkt', cat: 'special', title: 'Günlük Mini E-Pin Çekilişi', mode: 'ch', price: 25, supplierCostUsd: 0, tag: 'Hızlı CH Yakımı ($0 Maliyet)' },
-        { id: 'cos_frame_teal', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'teal', title: 'Zümrüt Neon Çerçeve', mode: 'ch', price: 250, supplierCostUsd: 0, tag: 'Profil & Sıralama Kozmetiği ($0 Maliyet)' },
-        { id: 'cos_frame_gold', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'gold', title: 'Altın Arena Çerçevesi', mode: 'ch', price: 350, supplierCostUsd: 0, tag: 'Profil & Sıralama Kozmetiği ($0 Maliyet)' },
-        { id: 'cos_name_gold', cat: 'cosmetic', cosmeticSlot: 'nameColor', cosmeticValue: 'gold', title: 'Altın İsim Rengi', mode: 'ch', price: 300, supplierCostUsd: 0, tag: 'Sıralamada Öne Çık ($0 Maliyet)' },
-        { id: 'cos_title_kahin', cat: 'cosmetic', cosmeticSlot: 'title', cosmeticValue: 'Derbi Kahini', title: 'Unvan: Derbi Kahini', mode: 'ch', price: 450, supplierCostUsd: 0, tag: 'Özel Profil Unvanı ($0 Maliyet)' },
+        { id: 'vp', cat: 'epin', title: 'Valorant 375 VP', mode: 'ch', price: 3500, supplierCostUsd: 2.80, tag: 'Anında Dijital E-Pin Kodu' },
+        { id: 'uc', cat: 'epin', title: 'PUBG Mobile 60 UC', mode: 'ch', price: 1250, supplierCostUsd: 0.99, tag: 'Anında Mobil Oyun E-Pin Kodu' },
+        { id: 'steam', cat: 'gift', title: 'Steam $5 Kodu', mode: 'ch', price: 6250, supplierCostUsd: 5.00, tag: 'Anında Dijital Cüzdan Kodu' },
+        { id: 'media', cat: 'gift', title: 'Dijital Yayın & Müzik 1 Ay', mode: 'ch', price: 4400, supplierCostUsd: 3.50, tag: 'Anında Dijital Hediye Kodu' },
+        { id: 'tkt', cat: 'special', title: 'Haftalık Çekiliş Bileti', mode: 'ch', price: 50, supplierCostUsd: 0, tag: 'Haftalık Çekiliş Katılımı' },
+        { id: 'mini_tkt', cat: 'special', title: 'Günlük Mini E-Pin Çekilişi', mode: 'ch', price: 25, supplierCostUsd: 0, tag: 'Günlük Mini Çekiliş Katılımı' },
+        { id: 'cos_frame_teal', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'teal', title: 'Zümrüt Neon Çerçeve', mode: 'ch', price: 250, supplierCostUsd: 0, tag: 'Profil & Sıralama Çerçevesi' },
+        { id: 'cos_frame_gold', cat: 'cosmetic', cosmeticSlot: 'frame', cosmeticValue: 'gold', title: 'Altın Arena Çerçevesi', mode: 'ch', price: 350, supplierCostUsd: 0, tag: 'Profil & Sıralama Çerçevesi' },
+        { id: 'cos_name_gold', cat: 'cosmetic', cosmeticSlot: 'nameColor', cosmeticValue: 'gold', title: 'Altın İsim Rengi', mode: 'ch', price: 300, supplierCostUsd: 0, tag: 'Sıralamada Özel İsim Rengi' },
+        { id: 'cos_title_kahin', cat: 'cosmetic', cosmeticSlot: 'title', cosmeticValue: 'Derbi Kahini', title: 'Unvan: Derbi Kahini', mode: 'ch', price: 450, supplierCostUsd: 0, tag: 'Özel Profil Unvanı' },
         { id: 'kp_pack', cat: 'special', title: 'Özel PRO Rozet & 500 CH', mode: 'kp', price: 100, supplierCostUsd: 0, tag: 'Sanal KP Mağaza Paketi' }
-      ]
+      ],
+      slipMode: 'free',
+      slipStake: 25
     };
 
     const me = () => state.users.find(u => u.isMe);
@@ -2913,6 +2939,11 @@
         row.querySelectorAll('.pick-btn').forEach(b => {
           b.addEventListener('click', () => {
             const existsSame = state.slip.some(s => s.matchId === m.id && s.k === b.dataset.k);
+            const hasMatch = state.slip.some(s => s.matchId === m.id);
+            if (!existsSame && !hasMatch && state.slip.length >= 10) {
+              toast('Bir kuponda en fazla 10 seçim yapılabilir.');
+              return;
+            }
             state.slip = state.slip.filter(s => s.matchId !== m.id);
             if (!existsSame) {
               state.slip.push({ matchId: m.id, title: m.title, k: b.dataset.k, o: Number(b.dataset.o) });
@@ -3122,13 +3153,59 @@
       // Kategoriye göre filtrelenmiş, aramalı, sıralı ve istatistikli Maçlar
       renderMatchesList();
 
-      // Kuponum (Tek Tıkla Seçim Kaldırma + Ferah Boş Durum)
-      document.getElementById('slipCount').textContent = `${state.slip.length} seçim`;
+      // Kuponum (Tek Tıkla Seçim Kaldırma + Ücretsiz / CH Kuponu Modları + 10 Seçim & 15x Oran Tavanı)
+      document.getElementById('slipCount').textContent = `${state.slip.length}/10 seçim`;
+      document.querySelectorAll('.slip-mode-btn').forEach(btn => {
+        const active = btn.dataset.slipMode === state.slipMode;
+        btn.className = active
+          ? 'slip-mode-btn py-1.5 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer transition'
+          : 'slip-mode-btn py-1.5 rounded-lg text-slate-300 hover:text-white font-medium cursor-pointer transition';
+      });
+      const stakeBoxEl = document.getElementById('slipStakeBox');
+      if (stakeBoxEl) stakeBoxEl.classList.toggle('hidden', state.slipMode !== 'ch');
+      const maxStake = Math.min(500, Math.max(0, Math.floor(u.ch || 0)));
+      const slipChBalEl = document.getElementById('slipChBal');
+      if (slipChBalEl) slipChBalEl.textContent = `${Math.floor(u.ch || 0).toLocaleString('tr-TR')} CH`;
+      if (maxStake >= 10) {
+        state.slipStake = Math.min(maxStake, Math.max(10, Math.floor(Number(state.slipStake) || 25)));
+      }
+      const stakeInp = document.getElementById('slipStakeInput');
+      if (stakeInp) {
+        stakeInp.max = String(Math.max(10, maxStake));
+        if (document.activeElement !== stakeInp) {
+          stakeInp.value = String(maxStake >= 10 ? state.slipStake : 0);
+        }
+      }
+
       const odds = state.slip.reduce((a, s) => a * s.o, 1);
-      document.getElementById('slipOdds').textContent = `${odds.toFixed(2)}x`;
-      document.getElementById('slipPotential').textContent = state.slip.length
-        ? `+${Math.round(100 * odds)} GP + ${Math.min(15, Math.max(2, Math.round(odds * 3)))} CH`
-        : '0 GP + 0 CH';
+      const safeOdds = Math.min(15, Math.max(1, odds));
+      const comboFactor = 1 + Math.max(0, state.slip.length - 1) * 0.08;
+      const potGp = state.slip.length ? Math.round(100 * safeOdds * comboFactor) : 0;
+      document.getElementById('slipOdds').textContent = odds > 15 ? `${odds.toFixed(2)}x (tavan 15x)` : `${odds.toFixed(2)}x`;
+
+      const slipRuleLbl = document.getElementById('slipRuleLabel');
+      const slipRuleVal = document.getElementById('slipRuleVal');
+      const slipBtnEl = document.getElementById('btnPlayCoupon');
+      if (state.slipMode === 'free') {
+        const freeLimit = DAILY_LIMITS.freeCoupons || 5;
+        const usedFree = typeof dailyFreeCoupons !== 'undefined' ? dailyFreeCoupons : 0;
+        const freeLeft = Math.max(0, freeLimit - usedFree);
+        if (slipRuleLbl) slipRuleLbl.textContent = 'Günlük Ücretsiz Hak';
+        if (slipRuleVal) slipRuleVal.textContent = realRuleMode ? `${freeLeft} / ${freeLimit} hak` : 'Limitsiz (Test)';
+        document.getElementById('slipPotential').textContent = state.slip.length
+          ? `+${potGp.toLocaleString('tr-TR')} GP (0 CH)`
+          : '0 GP';
+        if (slipBtnEl) slipBtnEl.textContent = 'Ücretsiz Kuponu Onayla (0 CH)';
+      } else {
+        const activeStake = maxStake >= 10 ? Math.min(maxStake, Math.max(10, Math.floor(Number(state.slipStake) || 25))) : 0;
+        const potCh = (state.slip.length && activeStake >= 10) ? Math.min(2500, Math.round(activeStake * safeOdds)) : 0;
+        if (slipRuleLbl) slipRuleLbl.textContent = 'Seçilen CH Miktarı';
+        if (slipRuleVal) slipRuleVal.textContent = `${activeStake} CH`;
+        document.getElementById('slipPotential').textContent = state.slip.length
+          ? `+${potCh.toLocaleString('tr-TR')} CH · +${potGp.toLocaleString('tr-TR')} GP`
+          : '0 CH · 0 GP';
+        if (slipBtnEl) slipBtnEl.textContent = activeStake >= 10 ? `CH Kuponunu Onayla (${activeStake} CH)` : 'Yetersiz CH (En az 10 CH)';
+      }
       const slipEl = document.getElementById('slipItems');
       if (state.slip.length) {
         slipEl.innerHTML = state.slip.map((s, idx) => `
@@ -3189,7 +3266,7 @@
             addXp(35);
             toast(res.holdDays > 0
               ? `Görev (API) alındı! +${directKp} KP güvenlik onayında (${res.holdDays} gün Hold) bekletiliyor.`
-              : `Görev (API) onaylandı! +${directKp} KP ve %60 kasa kârı işlendi.`);
+              : `Görev onaylandı! +${directKp} KP hesabına eklendi.`);
             await syncFromServer();
             return;
           }
@@ -3298,7 +3375,7 @@
       const SHOP_CAT_LABELS = {
         epin: 'Oyun E-Pin',
         gift: 'Hediye & Yayın',
-        cosmetic: 'Kozmetik ($0)',
+        cosmetic: 'Kozmetik',
         special: 'Çekiliş & PRO'
       };
       document.querySelectorAll('.sfilter-btn').forEach(btn => {
@@ -3379,11 +3456,11 @@
             if (res.ok && isCosmetic) {
               state.ownedCosmetics = res.ownedCosmetics || [...(state.ownedCosmetics || []), item.id];
               state.equippedCosmetics = res.equippedCosmetics || state.equippedCosmetics;
-              toast(`${item.title} açıldı ve profiline takıldı ($0 kasa maliyeti)!`);
+              toast(`${item.title} açıldı ve profiline takıldı!`);
             } else if (res.ok && res.redemption && res.redemption.deliveredCode) {
               toast(`${item.title} kodu teslim edildi! "Teslim Alınan E-Pin Kodlarım" kutusundan kopyalayabilirsin.`);
             } else {
-              toast(res.ok ? `${item.title} (API) onaylandı ve teslim edildi!` : res.reason);
+              toast(res.ok ? `${item.title} onaylandı ve teslim edildi!` : res.reason);
             }
             if (res.ok && typeof pushTickerEvent === 'function') pushTickerEvent(me().name || 'Sen', `${item.title} aldı`, `${item.price} CH`, 'text-cyan-400');
             await syncFromServer();
@@ -3392,7 +3469,7 @@
           if (item.mode === 'ch') {
             if (u.ch < item.price) { toast(`Yetersiz CH (${item.price} CH gerekli).`); return; }
             if (item.supplierCostUsd > 0 && (state.treasury.chFundUsd || 0) < item.supplierCostUsd) {
-              toast('Kasa koruması: CH ödül fonu şu an bu E-Pin maliyetini karşılamıyor; yeni dış gelirle otomatik açılır.');
+              toast('Bu E-Pin ödülü şu an stok yenilenmesinde; kısa süre içinde yeniden açılır.');
               return;
             }
             let assignedCode = null;
@@ -3417,7 +3494,7 @@
             }
             state.logs.unshift(`[SHOP] ${item.title} (${item.price} CH) teslim edildi${assignedCode ? ` · ${maskCodeClient(assignedCode)}` : ''}.`);
             if (typeof pushTickerEvent === 'function') pushTickerEvent(u.name || 'Sen', `${item.title} aldı`, `${item.price} CH`, 'text-cyan-400');
-            toast(isCosmetic ? `${item.title} açıldı ve profil/sıralamada aktif edildi ($0 maliyet)!` : (assignedCode ? `${item.title} teslim edildi! Kodun aşağıda "Teslim Alınan E-Pin Kodlarım" kutusunda.` : `${item.title} teslim edildi!`));
+            toast(isCosmetic ? `${item.title} açıldı ve profil/sıralamada aktif edildi!` : (assignedCode ? `${item.title} teslim edildi! Kodun aşağıda "Teslim Alınan E-Pin Kodlarım" kutusunda.` : `${item.title} teslim edildi!`));
           } else {
             if (u.kp < item.price) { toast(`Yetersiz KP (${item.price} KP gerekli).`); return; }
             u.kp -= item.price;
@@ -3571,7 +3648,8 @@
     let apiConnected = false;
     let adminUnlocked = false;
     let adminApiKey = '';
-    const DAILY_LIMITS = { wheel: 5, video: 15, cooldownSec: 120 };
+    const DAILY_LIMITS = { wheel: 5, video: 15, freeCoupons: 5, cooldownSec: 120 };
+    let dailyFreeCoupons = 0;
     let lastVideoAtMs = 0;
     let lastWheelAtMs = 0;
 
@@ -3959,8 +4037,97 @@
       }
     });
 
+    document.querySelectorAll('.slip-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.slipMode = btn.dataset.slipMode === 'ch' ? 'ch' : 'free';
+        render();
+      });
+    });
+
+    function clampSlipStakeInput() {
+      const u = me();
+      const maxStake = Math.min(500, Math.max(0, Math.floor(u.ch || 0)));
+      const inp = document.getElementById('slipStakeInput');
+      if (!inp) return;
+      const raw = Math.floor(Number(inp.value) || 0);
+      if (maxStake < 10) {
+        state.slipStake = 0;
+        inp.value = '0';
+      } else {
+        const clamped = Math.min(maxStake, Math.max(10, raw));
+        state.slipStake = clamped;
+        inp.value = String(clamped);
+      }
+      const odds = state.slip.reduce((a, s) => a * s.o, 1);
+      const safeOdds = Math.min(15, Math.max(1, odds));
+      const comboFactor = 1 + Math.max(0, state.slip.length - 1) * 0.08;
+      const potGp = state.slip.length ? Math.round(100 * safeOdds * comboFactor) : 0;
+      const potCh = (state.slip.length && state.slipStake >= 10) ? Math.min(2500, Math.round(state.slipStake * safeOdds)) : 0;
+      const rv = document.getElementById('slipRuleVal');
+      const sp = document.getElementById('slipPotential');
+      const pb = document.getElementById('btnPlayCoupon');
+      if (rv) rv.textContent = `${state.slipStake} CH`;
+      if (sp) sp.textContent = state.slip.length ? `+${potCh.toLocaleString('tr-TR')} CH · +${potGp.toLocaleString('tr-TR')} GP` : '0 CH · 0 GP';
+      if (pb) pb.textContent = state.slipStake >= 10 ? `CH Kuponunu Onayla (${state.slipStake} CH)` : 'Yetersiz CH (En az 10 CH)';
+    }
+
+    const slipStakeInpEl = document.getElementById('slipStakeInput');
+    if (slipStakeInpEl) {
+      slipStakeInpEl.addEventListener('input', () => {
+        const maxStake = Math.min(500, Math.max(0, Math.floor(me().ch || 0)));
+        const raw = Math.floor(Number(slipStakeInpEl.value) || 0);
+        if (raw > maxStake) slipStakeInpEl.value = String(maxStake);
+        if (raw < 0) slipStakeInpEl.value = '0';
+        const effective = maxStake >= 10 ? Math.min(maxStake, Math.max(10, Math.floor(Number(slipStakeInpEl.value) || 10))) : 0;
+        state.slipStake = effective;
+        const odds = state.slip.reduce((a, s) => a * s.o, 1);
+        const safeOdds = Math.min(15, Math.max(1, odds));
+        const comboFactor = 1 + Math.max(0, state.slip.length - 1) * 0.08;
+        const potGp = state.slip.length ? Math.round(100 * safeOdds * comboFactor) : 0;
+        const potCh = (state.slip.length && effective >= 10) ? Math.min(2500, Math.round(effective * safeOdds)) : 0;
+        const rv = document.getElementById('slipRuleVal');
+        const sp = document.getElementById('slipPotential');
+        const pb = document.getElementById('btnPlayCoupon');
+        if (rv) rv.textContent = `${effective} CH`;
+        if (sp) sp.textContent = state.slip.length ? `+${potCh.toLocaleString('tr-TR')} CH · +${potGp.toLocaleString('tr-TR')} GP` : '0 CH · 0 GP';
+        if (pb) pb.textContent = effective >= 10 ? `CH Kuponunu Onayla (${effective} CH)` : 'Yetersiz CH (En az 10 CH)';
+      });
+      slipStakeInpEl.addEventListener('change', clampSlipStakeInput);
+    }
+
+    document.querySelectorAll('.stake-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const maxStake = Math.min(500, Math.max(0, Math.floor(me().ch || 0)));
+        const preset = btn.dataset.stake === 'MAX' ? maxStake : Number(btn.dataset.stake);
+        state.slipStake = maxStake >= 10 ? Math.min(maxStake, Math.max(10, Math.floor(preset || 10))) : 0;
+        if (slipStakeInpEl) slipStakeInpEl.value = String(state.slipStake);
+        render();
+      });
+    });
+
     document.getElementById('btnPlayCoupon').addEventListener('click', async () => {
       if (!state.slip.length) { toast('Önce ortadaki maçlardan en az 1 seçim yap.'); return; }
+      const u = me();
+      const mode = state.slipMode === 'ch' ? 'ch' : 'free';
+      let stake = 0;
+      if (mode === 'free') {
+        const freeLimit = DAILY_LIMITS.freeCoupons || 5;
+        if (realRuleMode && dailyFreeCoupons >= freeLimit) {
+          toast(`Günlük ${freeLimit} ücretsiz kupon hakkın doldu. CH Kuponu sekmesinden kendi CH puanınla devam edebilirsin.`);
+          return;
+        }
+      } else {
+        stake = Math.floor(Number(document.getElementById('slipStakeInput')?.value ?? state.slipStake) || 0);
+        if (stake < 10 || stake > 500) {
+          toast('CH Kuponu için 10 ile 500 CH arasında bir miktar gir.');
+          return;
+        }
+        if (stake > (u.ch || 0)) {
+          toast(`Yetersiz CH bakiyesi (Mevcut: ${u.ch} CH).`);
+          return;
+        }
+      }
+
       state.quests.coupon = true;
       const selectionsSnapshot = state.slip.map(s => ({
         matchId: s.matchId,
@@ -3969,11 +4136,14 @@
         odds: s.o
       }));
       const odds = state.slip.reduce((a, s) => a * s.o, 1);
+      const safeOdds = Math.min(15, Math.max(1, odds));
+      const comboFactor = 1 + Math.max(0, state.slip.length - 1) * 0.08;
       const selCount = state.slip.length;
       const shield = document.getElementById('chkShield').checked;
       state.slip = [];
 
       if (apiConnected) {
+        if (mode === 'free') dailyFreeCoupons += 1;
         const res = await apiPost('/api/coupons/play', {
           userId: API_USER_ID,
           totalOdds: Number(odds.toFixed(2)),
@@ -3982,24 +4152,38 @@
           shieldedByVideo: shield
         });
         addXp(30);
-        if (typeof pushTickerEvent === 'function') pushTickerEvent(me().name || 'Sen', `Kupon (${res.effectiveStatus})`, `+${res.gainedPower} GP`, res.effectiveStatus === 'WON' ? 'text-emerald-400' : 'text-cyan-400');
-        toast(`Kupon (API · ${res.effectiveStatus}): +${res.gainedPower} GP işlendi!`);
+        if (typeof pushTickerEvent === 'function') pushTickerEvent(u.name || 'Sen', `Kupon (${res.effectiveStatus})`, `+${res.gainedPower} GP`, res.effectiveStatus === 'WON' ? 'text-emerald-400' : 'text-cyan-400');
+        toast(`Kupon (${res.effectiveStatus}): +${res.gainedPower} GP işlendi!`);
         await syncFromServer();
         return;
       }
-      const u = me();
+
       if (shield) addRevenue('rewarded_video', 0.015);
       const won = Math.random() > 0.45;
       const effectiveStatus = won ? 'WON' : (shield ? 'SHIELDED' : 'LOST');
-      const gp = won ? Math.round(100 * odds) : (shield ? 85 : 15);
-      const gainedCh = won ? Math.min(15, Math.max(2, Math.round(odds * 3))) : 0;
-      u.power += gp;
-      if (won) u.ch += gainedCh;
+      const gp = won ? Math.round(100 * safeOdds * comboFactor) : (shield ? 85 : 15);
+      let gainedCh = 0;
+
+      if (mode === 'free') {
+        dailyFreeCoupons += 1;
+        u.power += gp;
+      } else {
+        u.ch -= stake;
+        u.power += gp;
+        if (won) {
+          gainedCh = Math.min(2500, Math.round(stake * safeOdds));
+          u.ch += gainedCh;
+        } else if (shield) {
+          gainedCh = Math.round(stake * 0.5);
+          u.ch += gainedCh;
+        }
+      }
+
       const nowIso = new Date().toISOString();
       state.userCoupons.unshift({
         id: `cpn_local_${Date.now()}`,
         status: effectiveStatus,
-        totalOdds: Number(odds.toFixed(2)),
+        totalOdds: Number(safeOdds.toFixed(2)),
         selectionCount: selCount,
         selections: selectionsSnapshot,
         shieldedByVideo: shield,
@@ -4010,7 +4194,15 @@
       });
       addXp(30);
       if (typeof pushTickerEvent === 'function') pushTickerEvent(u.name || 'Sen', won ? 'Kupon tutturdu' : (shield ? 'Kalkanla korudu' : 'Kupon oynadı'), `+${gp} GP`, won ? 'text-emerald-400' : 'text-cyan-400');
-      toast(won ? `Kupon TUTTU! +${gp} GP kazandın!` : (shield ? `🛡️ Kupon Kalkanı korudu! +85 GP` : `Kupon tutmadı, +15 GP katılım eklendi.`));
+      if (mode === 'free') {
+        toast(won
+          ? `Ücretsiz kupon TUTTU! +${gp.toLocaleString('tr-TR')} GP kazandın!`
+          : (shield ? `Kupon Kalkanı korudu! +85 GP eklendi.` : `Kupon tutmadı, +15 GP katılım eklendi.`));
+      } else {
+        toast(won
+          ? `Kupon TUTTU! ${stake} CH → +${gainedCh} CH ve +${gp.toLocaleString('tr-TR')} GP kazandın!`
+          : (shield ? `Kupon Kalkanı korudu! ${gainedCh} CH iade + 85 GP eklendi.` : `Kupon tutmadı (${stake} CH harcandı), +15 GP katılım puanı eklendi.`));
+      }
       render();
     });
 
@@ -6778,7 +6970,7 @@
             return;
           }
           const fakeCid = `cpa_${Math.random().toString(16).slice(2, 10)}`;
-          toast(`Önizleme CPA Tıklaması: ${fakeCid} — canlıda partner S2S dönüşümü %60 net kasa kârı yazar.`);
+          toast(`Önizleme görevi açıldı: ${fakeCid}`);
         });
       });
     }
@@ -6790,7 +6982,7 @@
       });
     });
 
-    // Günlük Mini Çekiliş (25 CH) & Video Çekiliş Bileti ($0 Maliyet)
+    // Günlük Mini Çekiliş (25 CH) & Video Çekiliş Bileti
     const btnMini = document.getElementById('btnBuyMiniRaffle');
     if (btnMini) {
       btnMini.addEventListener('click', async () => {
@@ -6800,7 +6992,7 @@
           if (!res.ok) { toast(res.reason); return; }
           state.raffleTickets += 1;
           document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
-          toast('Günlük Mini Çekiliş bileti alındı (25 CH yakıldı · $0 kasa maliyeti)!');
+          toast('Günlük Mini Çekiliş bileti alındı (25 CH)!');
           await syncFromServer();
           return;
         }
@@ -6808,7 +7000,7 @@
         u.ch -= 25;
         state.raffleTickets += 1;
         document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
-        toast('Günlük Mini Çekiliş bileti alındı (25 CH yakıldı · $0 maliyet)!');
+        toast('Günlük Mini Çekiliş bileti alındı (25 CH)!');
         render();
       });
     }
@@ -6822,14 +7014,14 @@
           if (!res.ok) { toast(res.reason || 'Video limiti aktif.'); return; }
           state.raffleTickets += 1;
           document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
-          toast('Video izlendi → +1 Ücretsiz Çekiliş Bileti ($0 maliyet · %65 kasa kârı)!');
+          toast('Video izlendi → +1 Ücretsiz Çekiliş Bileti eklendi!');
           await syncFromServer();
           return;
         }
         addRevenue('rewarded_video', 0.015);
         state.raffleTickets += 1;
         document.getElementById('raffleTicketBadge').textContent = `Biletin: ${state.raffleTickets}`;
-        toast('Video izlendi → +1 Ücretsiz Çekiliş Bileti ($0 ek maliyet · %65 net kasa kârı)!');
+        toast('Video izlendi → +1 Ücretsiz Çekiliş Bileti eklendi!');
         render();
       });
     }
@@ -6843,12 +7035,12 @@
           const res = await apiPost('/api/growth/unlock-signal', { eventId: `vsig_${Date.now()}`, userId: activeUserId(), symbol: caState.symbol || 'BTC' });
           if (!res.ok) { toast(res.reason || 'Video limiti aktif.'); return; }
           state.signalUnlockedUntil = res.signalUnlockedUntil || (Date.now() + 15 * 60 * 1000);
-          toast('Teknik sinyal 15 dk açıldı (%65 video geliri kasaya eklendi)!');
+          toast('Teknik sinyal 15 dakika boyunca açıldı!');
           await syncFromServer();
         } else {
           addRevenue('rewarded_video', 0.015);
           state.signalUnlockedUntil = Date.now() + 15 * 60 * 1000;
-          toast('Teknik sinyal 15 dk açıldı ($0 CH maliyeti · %65 net video kârı)!');
+          toast('Teknik sinyal 15 dakika boyunca açıldı!');
           render();
         }
         const ov = document.getElementById('caSignalLockOverlay');
@@ -6942,7 +7134,7 @@
         fPredict: 'Tahmin Et', fTournaments: 'Turnuvalar', fEarnHub: 'Kazanç Merkezi', fRaffles: 'Günlük Çekilişler',
         fHistory: 'Puan Geçmişi', fProfile: 'Profilim',
         fTagline: 'Tahmin et. Puan topla. Ödülleri keşfet.',
-        fTrustTitle: '%100 ÜCRETSİZ ARENA', fTrustSub: 'ŞEFFAF 10 DK HAVUZ · ZERO_THIRD_PARTY_LOGOS',
+        fTrustTitle: '%100 ÜCRETSİZ ARENA', fTrustSub: 'ŞEFFAF 10 DK HAVUZ · ÖZGÜN TASARIM',
         fCopyright: '© 2026 Bilemezsinki. Tüm hakları saklıdır.',
         fDisclaimer: 'CH ve KP, platformun sanal puanlarıdır. Gerçek para kullanılmaz.',
         blkTitle: 'Canlı Blok Ödül Sistemi', blkBoost: 'Güç Artır', blkHistory: 'Blok Geçmişi',
@@ -6973,7 +7165,7 @@
         fPredict: 'Predict', fTournaments: 'Tournaments', fEarnHub: 'Earn Hub', fRaffles: 'Daily Raffles',
         fHistory: 'Points History', fProfile: 'Profile',
         fTagline: 'Predict. Earn points. Explore rewards.',
-        fTrustTitle: '100% FREE ARENA', fTrustSub: 'TRANSPARENT 10M POOL · ZERO_THIRD_PARTY_LOGOS',
+        fTrustTitle: '100% FREE ARENA', fTrustSub: 'TRANSPARENT 10M POOL · ORIGINAL DESIGN',
         fCopyright: '© 2026 Bilemezsinki. All rights reserved.',
         fDisclaimer: 'CH and KP are virtual platform points. No real money is used.',
         blkTitle: 'Live Block Rewards', blkBoost: 'Boost Power', blkHistory: 'Block History',
@@ -7100,7 +7292,7 @@
           { heading: '1. Ücretsiz Tahmin & Kupon Oluştur', body: '7/24 Kripto Arenası (BTC, ETH, SOL, TON) veya spor/döviz bülteninden seçim yapıp tek tıkla ücretsiz kuponunu oyna. Gerçek para yatırmak yok.' },
           { heading: '2. Güç (GP), CH ve Sanal KP Kazan', body: 'Günlük çark, ödüllü video, partner görevleri, turnuvalar ve tutan tahminlerle Güç Puanı (GP), Cep Harçlığı (CH) ve sanal KP biriktir.' },
           { heading: '3. 10 Dakikada Bir Havuz Dağıtımı', body: 'Gerçekleşen reklam, görev ve sponsor gelirlerinden ayrılan havuz her 10 dakikada bir aktif oyunculara güç payına göre dağıtılır.' },
-          { heading: '4. Ödül Mağazası & Çekilişler', body: 'CH puanlarını sıfır maliyetli kozmetik çerçeve/unvanlarda, günlük mini çekilişlerde ve stok kilidi uygun E-Pin ödüllerinde kullanabilirsin.' }
+          { heading: '4. Ödül Mağazası & Çekilişler', body: 'CH puanlarını kozmetik çerçeve/unvanlarda, günlük çekilişlerde ve dijital ödüllerde kullanabilirsin.' }
         ]
       },
       sss: {
@@ -7145,12 +7337,12 @@
       uyum: {
         slug: 'uyum',
         title: 'Adil Oyun, Uyum & Telif Garantisi',
-        badge: 'ZERO_THIRD_PARTY_LOGOS',
+        badge: 'ÖZGÜN TASARIM · TELİFSİZ',
         updatedAt: '2026-12-29',
         summary: 'Uluslararası dijital varlık ve adil oyun ilkelerine uyumlu sıfır depozito modeliyle ve üçüncü taraf logosu içermeyen özgün görsellerle çalışır.',
         sections: [
           { heading: '1. Uluslararası Dijital Varlık & Adil Oyun Çerçevesi', body: 'Tasarım, uluslararası dijital varlık ve adil oyun mevzuatına uygundur. Sıfır kullanıcı depozitosu nedeniyle klasik şans oyunu yerine reklam destekli ücretsiz tahmin modeli uygulanır.' },
-          { heading: '2. ZERO_THIRD_PARTY_LOGOS Telif Garantisi', body: 'Üçüncü taraf spor kulübü, lig, federasyon veya ticari marka logoları kullanılmaz. Tüm kapak görselleri, ikonlar ve vektörler platforma özel özgün tasarımlardır.' },
+          { heading: '2. Özgün Tasarım ve Telif Garantisi', body: 'Üçüncü taraf spor kulübü, lig, federasyon veya ticari marka logoları kullanılmaz. Tüm kapak görselleri, ikonlar ve vektörler platforma özel özgün tasarımlardır.' },
           { heading: '3. Kasa Zırhı ve Ödeme Gücü İlkesi', body: 'Ödüller yalnızca gerçekleşmiş dış reklam, Offerwall, CPA ve sponsor gelirinden finanse edilir. E-Pin teslimatında 4× brüt gelir + canlı %7.5 CH fonu + canlı stok kilidi uygulanır.' },
           { heading: '4. Adil Oyun ve Şeffaf Blok Dağıtımı', body: 'Küresel havuz her 10 dakikada bir otomatik zamanlayıcıyla şeffaf güç payına göre dağıtılır.' }
         ]
