@@ -220,7 +220,7 @@
   <!-- ADBLOCK NAZİK KALKANI (REKLAM GELİRİ KORUMASI) -->
   <div id="adBlockBanner" class="hidden bg-amber-500/15 border-b border-amber-400/35 px-4 py-2 text-xs text-amber-200">
     <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span><strong>Reklam Engelleyici Algılandı:</strong> Ücretsiz ödüller reklam gelirinden ödenir. Video/Çark ödülleri için engelleyiciyi kapat veya <strong>Yüksek CPA Partner Görevlerini</strong> kullan.</span>
+      <span><strong>Reklam Engelleyici Algılandı:</strong> Ücretsiz ödüller reklam gelirinden ödenir. Video/Çark ödülleri için engelleyiciyi kapat veya <strong>Anket &amp; Partner Görevlerini</strong> kullan.</span>
       <button id="btnRecheckAdBlock" type="button" class="px-3 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 font-semibold cursor-pointer transition">Tekrar Kontrol Et</button>
     </div>
   </div>
@@ -763,25 +763,26 @@
           </div>
         </div>
 
-        <!-- PARTNER GÖREVLERİ & MARKA KAMPANYALARI (GERÇEK ANLAŞMALARLA AÇILIR) -->
+        <!-- ANKET & PARTNER GÖREV MERKEZİ -->
         <div id="partnerOffersCard" class="bg-[#12172b] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1 max-w-xl">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-sm sm:text-base font-bold text-white">Partner Görevleri &amp; Marka Kampanyaları</h2>
-                <span class="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35 text-[10px] font-mono font-semibold text-cyan-300">Yakında · Onaylı Ağlar</span>
+                <h2 data-i18n="surveyHubTitle" class="text-sm sm:text-base font-bold text-white">Anket &amp; Partner Görev Merkezi</h2>
+                <span data-i18n="surveyHubBadge" class="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35 text-[10px] font-mono font-semibold text-cyan-300">Anket · Oyun · Kampanya</span>
               </div>
-              <p class="text-xs text-slate-400 leading-relaxed">Anlaşmalı marka kampanyaları ve onaylı görevler canlıya alındığında burada otomatik olarak listelenir. Gerçekleşmemiş görev veya sabit ödül vaadi gösterilmez.</p>
+              <p data-i18n="surveyHubSub" class="text-xs text-slate-400 leading-relaxed">Görüş bildirdiğin marka anketleri, mobil oyun keşifleri ve partner kampanyalarıyla KP ve GP kazan.</p>
             </div>
-            <button id="btnPartnerOfferApply" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+            <button id="btnPartnerOfferApply" data-i18n="partnerApplyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap">
               Marka / Partner Başvurusu
             </button>
           </div>
+          <div id="earnTasks" class="space-y-2.5"></div>
           <div id="userHoldsSection" class="hidden pt-3 border-t border-slate-800 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-xs sm:text-sm font-bold text-amber-300">Onay Bekleyen Ödüller</h3>
-                <p class="text-[11px] text-slate-400">Partner onayı bekleyen ödüller doğrulandığında kullanılabilir KP bakiyene aktarılır.</p>
+                <h3 data-i18n="pendingRewardsTitle" class="text-xs sm:text-sm font-bold text-amber-300">Onay Bekleyen Ödüller</h3>
+                <p data-i18n="pendingRewardsSub" class="text-[11px] text-slate-400">Partner onayı bekleyen ödüller doğrulandığında kullanılabilir KP bakiyene aktarılır.</p>
               </div>
               <span id="userPendingKpBadge" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono font-bold text-amber-300">Bekleyen: 0 KP</span>
             </div>
@@ -2329,9 +2330,10 @@
         { id: 'm10', cat: 'Döviz', closingSoon: true, closesInMin: 48, participants: 1820, league: 'Altın & Emtia · 48 dk kaldı', title: 'Ons Altın $2.750 Üstünü Görür mü?', homeForm: ['▲','▲','▲','▼','▲'], awayForm: [], sentLeft: 67, sentLeftLabel: 'EVET', sentRightLabel: 'HAYIR', statLine: 'Haftalık trend: +%1.9 · Yüksek talep', options: [{ k: 'EVET', o: 1.74 }, { k: 'HAYIR', o: 2.08 }] }
       ],
       tasks: [
-        { id: 't1', title: 'Mobil Oyun: 5. Seviyeye Ulaş (Offerwall)', gross: 3.00, gp: 150, done: false },
-        { id: 't2', title: '3 Dakikalık Marka Anketi (Survey Wall)', gross: 1.50, gp: 90, done: false },
-        { id: 't3', title: 'VPN / Dijital Ürün Cashback Görevi', gross: 6.00, gp: 260, done: false }
+        { id: 't2', kind: 'survey', catTr: 'Anket', catEn: 'Survey', title: 'Marka & Ürün Değerlendirme Anketi', titleEn: 'Brand & Product Feedback Survey', descTr: 'Kısa tüketici görüş formu · Doğrulama sonrası anında puan', descEn: 'Short consumer feedback form · Instant credit upon verification', gross: 1.50, gp: 90, done: false },
+        { id: 't4', kind: 'survey', catTr: 'Görüş Anketi', catEn: 'Opinion Survey', title: 'Dijital Alışveriş & Oyun Alışkanlıkları Anketi', titleEn: 'Digital Shopping & Gaming Habits Survey', descTr: 'Tercih ve deneyim anketi · Doğrulama sonrası anında puan', descEn: 'Preference & experience survey · Instant credit upon verification', gross: 1.80, gp: 110, done: false },
+        { id: 't1', kind: 'game', catTr: 'Oyun Görevi', catEn: 'Game Task', title: 'Mobil Oyun Keşif Görevi (5. Seviye)', titleEn: 'Mobile Game Discovery Task (Level 5)', descTr: 'Anlaşmalı mobil oyunda 5. seviyeye ulaş · 14 gün onay süresi', descEn: 'Reach Level 5 in partner mobile game · 14-day verification', gross: 3.00, gp: 150, done: false },
+        { id: 't3', kind: 'campaign', catTr: 'Kampanya', catEn: 'Campaign', title: 'Dijital Uygulama & Cashback Kampanyası', titleEn: 'Digital App & Cashback Campaign', descTr: 'Partner uygulama aktivasyonu · 30 gün onay süresi', descEn: 'Partner app activation · 30-day verification', gross: 6.00, gp: 260, done: false }
       ],
       copyCoupons: [
         { id: 'c1', authorId: 'u1', author: 'GoaldirMaster', title: 'Derbi + BTC 3\'lü Kombo', odds: 5.10, copies: 48 },
@@ -3227,28 +3229,48 @@
         slipEl.innerHTML = '<div class="p-3 rounded-xl bg-[#0e1324] border border-dashed border-slate-700 text-center text-xs text-slate-400">Ortadaki maçlardan seçim yaparak ücretsiz kuponunu oluştur.</div>';
       }
 
-      // Görevler (14-30 Gün Hold Korumalı — yalnızca duvar aktifken çizilir)
+      // Anketler & Partner Görevleri (onay süreli görev korumalı)
       const et = document.getElementById('earnTasks');
       if (et) {
+      const isEnTask = state.lang === 'en';
       et.innerHTML = '';
       state.tasks.forEach(tk => {
         const directKp = Math.round(tk.gross * SPLITS.offerwall.kpPool * 0.60 * KP_PER_USD);
         const holdDays = resolveHoldDaysClient(tk.gross);
+        const isSurvey = tk.kind === 'survey';
+        const iconSvg = isSurvey ? UI_ICONS.clipboard : (tk.kind === 'game' ? UI_ICONS.gamepad : UI_ICONS.gift);
+        const iconTone = isSurvey
+          ? 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300'
+          : (tk.kind === 'game'
+            ? 'bg-indigo-500/15 border-indigo-500/30 text-indigo-300'
+            : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300');
+        const taskTitle = isEnTask ? (tk.titleEn || tk.title) : tk.title;
+        const taskCat = isEnTask ? (tk.catEn || tk.catTr || 'Task') : (tk.catTr || 'Görev');
+        const taskDesc = isEnTask ? (tk.descEn || tk.descTr || '') : (tk.descTr || '');
         const holdBadge = holdDays > 0
-          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono text-[10px] font-semibold">${holdDays} Gün Güvenlik Beklemesi (Hold)</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[10px] font-semibold">Anında Onay</span>`;
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono text-[10px] font-semibold">${isEnTask ? `${holdDays}d Verification` : `${holdDays} Gün Onay Süreli`}</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-[10px] font-semibold">${isEnTask ? 'Instant Approval' : 'Anında Onay'}</span>`;
+        const catBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px] font-semibold">${taskCat}</span>`;
+        const btnLabel = tk.done
+          ? (isEnTask ? 'Completed ✓' : 'Tamamlandı ✓')
+          : (isSurvey ? (isEnTask ? 'Take Survey' : 'Ankete Katıl') : (isEnTask ? 'Start Task' : 'Görevi Başlat'));
         const div = document.createElement('div');
-        div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap items-center justify-between gap-2';
+        div.className = 'p-3.5 rounded-xl bg-[#0e1324] border border-slate-800 hover:border-slate-600 transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-3';
         div.innerHTML = `
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="text-[13px] font-semibold text-white">${tk.title}</div>
-              ${holdBadge}
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${iconTone}">${iconSvg}</span>
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="text-[13px] font-semibold text-white leading-snug">${taskTitle}</div>
+                ${catBadge}
+                ${holdBadge}
+              </div>
+              ${taskDesc ? `<div class="text-[11px] text-slate-400 leading-snug">${taskDesc}</div>` : ''}
+              <div class="text-xs text-slate-400">${isEnTask ? 'Reward' : 'Ödül'}: <strong class="text-cyan-400">+${directKp} KP</strong> · <strong class="text-slate-200">+${tk.gp} GP</strong></div>
             </div>
-            <div class="text-xs text-slate-400">Ödül: <strong class="text-cyan-400">+${directKp} KP</strong> + <strong class="text-slate-200">${tk.gp} GP</strong></div>
           </div>
-          <button type="button" class="do-task px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${tk.done ? 'bg-slate-800 text-slate-500' : 'bg-teal-600 hover:bg-teal-500 text-white'}" ${tk.done ? 'disabled' : ''}>
-            ${tk.done ? 'Tamamlandı ✓' : 'Görevi Yap'}
+          <button type="button" class="do-task shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${tk.done ? 'bg-slate-800 text-slate-400 cursor-default' : 'bg-teal-600 hover:bg-teal-500 text-white'}" ${tk.done ? 'disabled' : ''}>
+            ${btnLabel}
           </button>
         `;
         div.querySelector('.do-task').addEventListener('click', async () => {
@@ -3265,8 +3287,12 @@
             });
             addXp(35);
             toast(res.holdDays > 0
-              ? `Görev (API) alındı! +${directKp} KP güvenlik onayında (${res.holdDays} gün Hold) bekletiliyor.`
-              : `Görev onaylandı! +${directKp} KP hesabına eklendi.`);
+              ? (isEnTask
+                ? `Task recorded! +${directKp} KP (${res.holdDays}-day verification) and +${tk.gp} GP added.`
+                : `Görev kaydı alındı! +${directKp} KP (${res.holdDays} gün onay sürecine) ve +${tk.gp} GP eklendi.`)
+              : (isEnTask
+                ? `${isSurvey ? 'Survey' : 'Task'} completed! +${directKp} KP and +${tk.gp} GP credited.`
+                : `${isSurvey ? 'Anket' : 'Görev'} tamamlandı! +${directKp} KP ve +${tk.gp} GP hesabına eklendi.`));
             await syncFromServer();
             return;
           }
@@ -3285,9 +3311,13 @@
               createdAt: new Date().toISOString(),
               releaseAt: new Date(Date.now() + holdDays * 86400000).toISOString()
             });
-            toast(`Görev alındı! +${directKp} KP güvenlik onayına (${holdDays} gün Hold) alındı.`);
+            toast(isEnTask
+              ? `Task recorded! +${directKp} KP (${holdDays}-day verification) and +${tk.gp} GP added.`
+              : `Görev kaydı alındı! +${directKp} KP (${holdDays} gün onay sürecine) ve +${tk.gp} GP eklendi.`);
           } else {
-            toast(`Görev onaylandı! +${directKp} Sanal KP + ${tk.gp} GP eklendi.`);
+            toast(isEnTask
+              ? `${isSurvey ? 'Survey' : 'Task'} completed! +${directKp} KP and +${tk.gp} GP credited.`
+              : `${isSurvey ? 'Anket' : 'Görev'} tamamlandı! +${directKp} KP ve +${tk.gp} GP hesabına eklendi.`);
           }
           u.power += tk.gp;
           addXp(35);
@@ -3541,6 +3571,8 @@
       const mcEl = document.getElementById('monetizationChannelsGrid');
       if (mcEl) {
         const wLeftMc = Math.max(0, DAILY_LIMITS.wheel - dailySpins);
+        const openSurveys = state.tasks.filter(tk => tk.kind === 'survey' && !tk.done).length;
+        const openPartnerTasks = state.tasks.filter(tk => tk.kind !== 'survey' && !tk.done).length;
         const channels = [
           {
             id: 'mc_video', icon: UI_ICONS.play, tone: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
@@ -3557,6 +3589,20 @@
             action: () => document.getElementById('quickWheel').click()
           },
           {
+            id: 'mc_survey', icon: UI_ICONS.clipboard, tone: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
+            title: isEnUi ? 'Survey Center' : 'Anket & Görüş Merkezi',
+            reward: isEnUi ? 'Share feedback, earn KP' : 'Görüş bildir, KP kazan',
+            meta: openSurveys > 0 ? (isEnUi ? `${openSurveys} surveys ready` : `${openSurveys} aktif anket`) : (isEnUi ? 'All done' : 'Tamamlandı'),
+            action: () => { const pCard = document.getElementById('partnerOffersCard'); if (pCard) pCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          },
+          {
+            id: 'mc_tasks', icon: UI_ICONS.gamepad, tone: 'bg-amber-500/15 border-amber-500/30 text-amber-300',
+            title: isEnUi ? 'Partner Tasks' : 'Partner Görevleri',
+            reward: isEnUi ? 'Game & campaign rewards' : 'Oyun & kampanya ödülü',
+            meta: openPartnerTasks > 0 ? (isEnUi ? `${openPartnerTasks} tasks ready` : `${openPartnerTasks} aktif görev`) : (isEnUi ? 'All done' : 'Tamamlandı'),
+            action: () => { const pCard = document.getElementById('partnerOffersCard'); if (pCard) pCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          },
+          {
             id: 'mc_turbo', icon: UI_ICONS.zap, tone: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
             title: isEnUi ? '2x Turbo & Shield' : '2x Turbo & Kalkan',
             reward: isEnUi ? 'In-pick power boost' : 'Tahmin içi güç artışı',
@@ -3569,20 +3615,6 @@
             reward: isEnUi ? 'CH or video ticket' : 'CH veya video ile bilet',
             meta: isEnUi ? `Tickets: ${state.raffleTickets}` : `Biletin: ${state.raffleTickets}`,
             action: () => { const rCard = document.getElementById('raffleCenterCard'); if (rCard) rCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-          },
-          {
-            id: 'mc_season', icon: UI_ICONS.award, tone: 'bg-amber-500/15 border-amber-500/30 text-amber-300',
-            title: isEnUi ? 'Free Season Pass' : 'Ücretsiz Sezon Yolu',
-            reward: isEnUi ? 'Level up via picks' : 'Tahminle seviye atla',
-            meta: isEnUi ? `Lv. ${state.seasonLevel} / 20` : `Sv. ${state.seasonLevel} / 20`,
-            action: () => { const sCard = document.getElementById('seasonPassCard'); if (sCard) sCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-          },
-          {
-            id: 'mc_partner', icon: UI_ICONS.users, tone: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
-            title: isEnUi ? 'Invite Friends' : 'Arkadaşını Davet Et',
-            reward: isEnUi ? '3%–7% partner share' : '%3–%7 ortaklık payı',
-            meta: isEnUi ? `${u.refs || 0} invites` : `${u.refs || 0} davet`,
-            action: () => { const pCard = document.getElementById('partnerProgramCard'); if (pCard) pCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
           }
         ];
         mcEl.innerHTML = '';
@@ -6578,16 +6610,18 @@
       const pendingKp = (apiConnected && state.serverHolds)
         ? state.serverHolds.pendingKp
         : active.reduce((s, h) => s + (h.kpAmount || 0), 0);
-      badgeEl.textContent = `Bekleyen: ${pendingKp} KP`;
+      const isEnHold = state.lang === 'en';
+      badgeEl.textContent = isEnHold ? `Pending: ${pendingKp} KP` : `Bekleyen: ${pendingKp} KP`;
       if (!active.length) {
         listEl.innerHTML = '';
         return;
       }
+      const dateLocale = isEnHold ? 'en-US' : 'tr-TR';
       listEl.innerHTML = active.map(h => `
         <div class="p-2.5 rounded-xl bg-[#0e1324] border border-amber-500/35 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="font-semibold text-white">${escapeHtml(h.offerTitle)}</div>
-            <div class="text-[11px] font-mono text-slate-400">${h.holdDays}g Hold · Açılış: ${new Date(h.releaseAt).toLocaleDateString('tr-TR')}</div>
+            <div class="text-[11px] font-mono text-slate-400">${isEnHold ? `${h.holdDays}d verification · Est. release:` : `${h.holdDays} gün onay süresi · Planlanan açılış:`} ${new Date(h.releaseAt).toLocaleDateString(dateLocale)}</div>
           </div>
           <span class="font-mono font-bold text-amber-300">+${h.kpAmount} KP</span>
         </div>
@@ -7146,7 +7180,8 @@
         themeLight: 'Aydınlık', themeDark: 'Koyu', apiLive: '● Canlı', apiPreview: '● Önizleme',
         blkColNo: 'Blok #', blkColTime: 'Saat', blkColPool: 'Dağıtılan Havuz', blkColUsers: 'Katılımcı', blkColMine: 'Senin Payın',
         fIconTournaments: 'Turnuvalar', fIconCommunity: 'Topluluk & Sıralama', fIconSponsor: 'Sponsorluk & Destek', fIconAlerts: 'Bildirimler',
-        mySpaceTitle: 'Benim Alanım', qaCoupons: 'Kuponlarım', qaBadges: 'Rozetler & PRO', qaCosmetics: 'Profil Görünümü', qaRef: 'Davet Kodum', qaWheel: 'Günlük Çark', qaConvert: 'KP → CH Çevir'
+        mySpaceTitle: 'Benim Alanım', qaCoupons: 'Kuponlarım', qaBadges: 'Rozetler & PRO', qaCosmetics: 'Profil Görünümü', qaRef: 'Davet Kodum', qaWheel: 'Günlük Çark', qaConvert: 'KP → CH Çevir',
+        surveyHubTitle: 'Anket & Partner Görev Merkezi', surveyHubBadge: 'Anket · Oyun · Kampanya', surveyHubSub: 'Görüş bildirdiğin marka anketleri, mobil oyun keşifleri ve partner kampanyalarıyla KP ve GP kazan.', partnerApplyBtn: 'Marka / Partner Başvurusu', pendingRewardsTitle: 'Onay Bekleyen Ödüller', pendingRewardsSub: 'Partner onayı bekleyen ödüller doğrulandığında kullanılabilir KP bakiyene aktarılır.'
       },
       en: {
         tahmin: 'Predict', turnuva: 'Tournaments', kazan: 'Earn', topluluk: 'Ranking', oduller: 'Rewards', profil: 'Profile',
@@ -7177,7 +7212,8 @@
         themeLight: 'Light', themeDark: 'Dark', apiLive: '● Live', apiPreview: '● Preview',
         blkColNo: 'Block #', blkColTime: 'Time', blkColPool: 'Distributed Pool', blkColUsers: 'Players', blkColMine: 'Your Share',
         fIconTournaments: 'Tournaments', fIconCommunity: 'Community & Ranking', fIconSponsor: 'Sponsorship & Support', fIconAlerts: 'Alerts',
-        mySpaceTitle: 'My Space', qaCoupons: 'My Slips', qaBadges: 'Badges & PRO', qaCosmetics: 'Appearance', qaRef: 'Invite Code', qaWheel: 'Daily Wheel', qaConvert: 'Convert KP → CH'
+        mySpaceTitle: 'My Space', qaCoupons: 'My Slips', qaBadges: 'Badges & PRO', qaCosmetics: 'Appearance', qaRef: 'Invite Code', qaWheel: 'Daily Wheel', qaConvert: 'Convert KP → CH',
+        surveyHubTitle: 'Survey & Partner Task Hub', surveyHubBadge: 'Surveys · Games · Campaigns', surveyHubSub: 'Earn KP and GP by completing brand surveys, mobile game milestones, and partner campaigns.', partnerApplyBtn: 'Brand / Partner Apply', pendingRewardsTitle: 'Pending Approval Rewards', pendingRewardsSub: 'Rewards awaiting partner verification are credited to your available KP balance once confirmed.'
       }
     };
     function applyLanguage(lang) {
